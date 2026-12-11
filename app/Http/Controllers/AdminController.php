@@ -134,7 +134,7 @@ class AdminController extends Controller
     }
 
     /**
-     * Mengupdate detail user (Email/Nama/Telepon).
+     * Mengupdate detail user (Email/Nama/Telepon) serta kontrol lisensi (Lifetime / Trial / Bundle).
      */
     public function updateUser(Request $request, $id)
     {
@@ -143,6 +143,8 @@ class AdminController extends Controller
             'email' => 'required|email|unique:users,email,'.$id,
             'phone' => 'nullable|string|max:255',
             'features' => 'nullable|array',
+            'features.*.access_type' => 'nullable|in:none,trial,lifetime',
+            'features.*.expires_at' => 'nullable|date',
         ]);
 
         $user = User::findOrFail($id);
@@ -152,45 +154,65 @@ class AdminController extends Controller
             'phone' => $request->phone,
         ]);
 
-        $features = ['pcc', 'vcp', 'de'];
+        $features = ['pcc', 'de', 'vcp'];
         $submittedFeatures = $request->input('features', []);
 
         foreach ($features as $feature) {
-            $access = \App\Models\UserAccess::where('user_id', $user->id)
-                ->where('feature_code', $feature)
+            $access = UserAccess::where('user_id', $user->id)
+                ->whereRaw('LOWER(feature_code) = ?', [$feature])
                 ->first();
 
             $featureData = $submittedFeatures[$feature] ?? [];
-            $isTrialSubmitted = isset($featureData['is_trial']);
-            $expiresAt = $isTrialSubmitted && !empty($featureData['expires_at']) ? $featureData['expires_at'] : null;
+            $accessType = $featureData['access_type'] ?? null;
 
-            if ($access) {
-                if (!$access->is_trial) {
-                    // Lifetime access remains untouched
-                    continue;
-                }
+            // Backward compatibility if only is_trial checkbox is submitted
+            if (!$accessType) {
+                $accessType = isset($featureData['is_trial']) ? 'trial' : ($access && !$access->is_trial ? 'lifetime' : 'none');
+            }
 
-                if ($isTrialSubmitted) {
+            if ($accessType === 'lifetime') {
+                if ($access) {
                     $access->update([
-                        'is_trial' => true,
-                        'expires_at' => $expiresAt,
+                        'feature_code' => $feature,
+                        'is_trial' => false,
+                        'expires_at' => null,
                     ]);
                 } else {
-                    $access->delete();
-                }
-            } else {
-                if ($isTrialSubmitted) {
-                    \App\Models\UserAccess::create([
+                    UserAccess::create([
                         'user_id' => $user->id,
+                        'feature_code' => $feature,
+                        'is_trial' => false,
+                        'expires_at' => null,
+                        'granted_at' => now(),
+                    ]);
+                }
+            } elseif ($accessType === 'trial') {
+                $expiresAt = !empty($featureData['expires_at']) ? $featureData['expires_at'] : null;
+
+                if ($access) {
+                    $access->update([
                         'feature_code' => $feature,
                         'is_trial' => true,
                         'expires_at' => $expiresAt,
                     ]);
+                } else {
+                    UserAccess::create([
+                        'user_id' => $user->id,
+                        'feature_code' => $feature,
+                        'is_trial' => true,
+                        'expires_at' => $expiresAt,
+                        'granted_at' => now(),
+                    ]);
+                }
+            } else {
+                // 'none' -> hapus akses fitur
+                if ($access) {
+                    $access->delete();
                 }
             }
         }
 
-        return redirect()->back()->with('success', 'User details updated successfully.');
+        return redirect()->back()->with('success', 'Data pengguna & akses lisensi berhasil diperbarui.');
     }
 
     /**
