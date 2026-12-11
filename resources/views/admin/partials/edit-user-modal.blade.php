@@ -1,5 +1,100 @@
 {{-- Shared Admin Edit User Modal (Profile + Lifetime / Trial / Bundle Access Controls) --}}
 <style>
+    .admin-modal-overlay {
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 9999 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 1rem !important;
+    }
+    .admin-modal-backdrop {
+        position: fixed !important;
+        inset: 0 !important;
+        background: rgba(15, 23, 42, 0.78) !important;
+        backdrop-filter: blur(4px) !important;
+    }
+    .admin-modal-dialog {
+        position: relative !important;
+        z-index: 10 !important;
+        width: 100% !important;
+        max-width: 760px !important;
+        max-height: 86vh !important;
+        display: flex !important;
+        flex-direction: column !important;
+        border-radius: 1.5rem !important;
+        overflow: hidden !important;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45) !important;
+        background: #ffffff !important;
+        border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    }
+    .dark .admin-modal-dialog {
+        background: #0f172a !important;
+        border-color: rgba(255, 255, 255, 0.1) !important;
+    }
+    .admin-modal-header {
+        flex-shrink: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 1rem 1.5rem !important;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+        background: #f8fafc !important;
+    }
+    .dark .admin-modal-header {
+        background: #020617 !important;
+        border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    .admin-modal-body {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        padding: 1.25rem 1.5rem !important;
+    }
+    .admin-modal-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 1.25rem !important;
+    }
+    @media (min-width: 768px) {
+        .admin-modal-grid {
+            grid-template-columns: 1fr 1.15fr !important;
+            gap: 1.5rem !important;
+        }
+    }
+    .admin-modal-footer {
+        flex-shrink: 0 !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 0.75rem !important;
+        padding: 0.9rem 1.5rem !important;
+        border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+        background: #f8fafc !important;
+    }
+    .dark .admin-modal-footer {
+        background: #020617 !important;
+        border-top-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    .admin-modal-close-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 2rem !important;
+        height: 2rem !important;
+        border-radius: 0.65rem !important;
+        background: rgba(148, 163, 184, 0.14) !important;
+        color: #64748b !important;
+        cursor: pointer !important;
+        transition: all 0.15s ease !important;
+    }
+    .admin-modal-close-btn:hover {
+        background: rgba(239, 68, 68, 0.15) !important;
+        color: #ef4444 !important;
+    }
+
     .bundle-quick-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -10,8 +105,8 @@
         flex-direction: column;
         align-items: flex-start;
         text-align: left;
-        padding: 0.65rem 0.75rem;
-        border-radius: 0.85rem;
+        padding: 0.55rem 0.7rem;
+        border-radius: 0.75rem;
         border: 1px solid #e2e8f0;
         background: #ffffff;
         transition: all 0.15s ease;
@@ -23,7 +118,6 @@
     }
     .bundle-quick-btn:hover {
         border-color: #f97316;
-        transform: translateY(-1px);
     }
     .bundle-quick-btn.bundle-active {
         border-color: #10b981;
@@ -39,16 +133,16 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 0.25rem;
         background: rgba(15, 23, 42, 0.05);
-        padding: 0.25rem;
-        border-radius: 0.75rem;
-        margin-top: 0.65rem;
+        padding: 0.2rem;
+        border-radius: 0.65rem;
+        margin-top: 0.5rem;
     }
     .dark .access-mode-group {
         background: rgba(255, 255, 255, 0.05);
     }
     .access-mode-btn {
-        padding: 0.4rem 0.5rem;
-        border-radius: 0.55rem;
+        padding: 0.35rem 0.45rem;
+        border-radius: 0.5rem;
         font-size: 10px;
         font-weight: 800;
         text-transform: uppercase;
@@ -93,83 +187,87 @@
 </style>
 
 <!-- Edit Modal -->
-<div x-show="editModal" class="fixed inset-0 z-50 flex items-center justify-center p-4" x-cloak>
-    <div class="absolute inset-0 bg-navy/80 backdrop-blur-sm" @click="editModal = false"></div>
-    <div class="bg-white dark:bg-navy-900 w-full max-w-4xl rounded-[32px] overflow-hidden relative shadow-2xl scale-in transition-colors max-h-[90vh] flex flex-col"
-         @click.away="editModal = false"
-         x-transition:enter="transition ease-out duration-300"
+<div x-show="editModal"
+     @keydown.escape.window="editModal = false"
+     class="admin-modal-overlay"
+     style="display: none;"
+     x-cloak>
+    <div class="admin-modal-backdrop" @click="editModal = false"></div>
+
+    <div class="admin-modal-dialog"
+         x-transition:enter="transition ease-out duration-200"
          x-transition:enter-start="opacity-0 scale-95"
          x-transition:enter-end="opacity-100 scale-100">
         
-        <!-- Modal Header -->
-        <div class="bg-gray-50 dark:bg-navy-950 px-8 py-5 border-b border-gray-100 dark:border-white/5 flex justify-between items-center shrink-0">
+        <!-- Modal Header (Fixed Top) -->
+        <div class="admin-modal-header">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-gradient-orange rounded-xl flex items-center justify-center shadow-md">
-                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-9 h-9 bg-gradient-orange rounded-xl flex items-center justify-center shadow-md shrink-0">
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                     </svg>
                 </div>
                 <div>
-                    <h2 class="text-xl font-black text-navy dark:text-white">Edit Data Pengguna</h2>
-                    <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Perbarui profil dan kontrol lisensi Lifetime, Trial, atau Bundle</p>
+                    <h2 class="text-base font-black text-navy dark:text-white leading-tight">Edit Data Pengguna</h2>
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400 font-medium">Kelola profil & akses Lifetime / Trial / Bundle</p>
                 </div>
             </div>
-            <button type="button" @click="editModal = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-white transition-all transform hover:rotate-90 duration-200">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            <button type="button" @click="editModal = false" class="admin-modal-close-btn" title="Tutup" aria-label="Tutup">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
                 </svg>
             </button>
         </div>
 
-        <!-- Modal Body (Scrollable form) -->
-        <form :action="'/admin/users/' + selectedUser.id" method="POST" id="edit-user-form" class="flex-1 overflow-y-auto p-8">
+        <!-- Modal Body (Scrollable Middle) -->
+        <form :action="'/admin/users/' + selectedUser.id" method="POST" id="edit-user-form" class="admin-modal-body">
             @csrf
             @method('PUT')
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="admin-modal-grid">
                 
                 <!-- Left Column: Personal Info & Metadata -->
-                <div class="space-y-5">
-                    <h3 class="text-xs font-black text-orange-500 uppercase tracking-widest border-b border-gray-100 dark:border-white/5 pb-2">Informasi Profil</h3>
+                <div class="space-y-3.5">
+                    <h3 class="text-[11px] font-black text-orange-500 uppercase tracking-widest border-b border-gray-100 dark:border-white/5 pb-1.5">Informasi Profil</h3>
                     
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1.5 ml-1">Nama Lengkap</label>
+                        <label class="block text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1 ml-1">Nama Lengkap</label>
                         <input type="text" name="name" x-model="selectedUser.name" required
-                               class="w-full bg-gray-50 dark:bg-navy-950 border border-gray-100 dark:border-white/5 rounded-2xl px-4 py-3 text-sm font-bold text-navy dark:text-white focus:bg-white focus:border-orange-500 focus:ring-0 transition-all">
+                               class="w-full bg-gray-50 dark:bg-navy-950 border border-gray-200 dark:border-white/10 rounded-xl px-3.5 py-2 text-xs font-bold text-navy dark:text-white focus:border-orange-500 focus:ring-0 transition-all">
                     </div>
  
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1.5 ml-1">Alamat Email</label>
+                        <label class="block text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1 ml-1">Alamat Email</label>
                         <input type="email" name="email" x-model="selectedUser.email" required
-                               class="w-full bg-gray-50 dark:bg-navy-950 border border-gray-100 dark:border-white/5 rounded-2xl px-4 py-3 text-sm font-bold text-navy dark:text-white focus:bg-white focus:border-orange-500 focus:ring-0 transition-all">
+                               class="w-full bg-gray-50 dark:bg-navy-950 border border-gray-200 dark:border-white/10 rounded-xl px-3.5 py-2 text-xs font-bold text-navy dark:text-white focus:border-orange-500 focus:ring-0 transition-all">
                     </div>
 
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1.5 ml-1">No Telepon</label>
+                        <label class="block text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1 ml-1">No Telepon</label>
                         <input type="text" name="phone" x-model="selectedUser.phone" placeholder="-"
-                               class="w-full bg-gray-50 dark:bg-navy-950 border border-gray-100 dark:border-white/5 rounded-2xl px-4 py-3 text-sm font-bold text-navy dark:text-white focus:bg-white focus:border-orange-500 focus:ring-0 transition-all">
+                               class="w-full bg-gray-50 dark:bg-navy-950 border border-gray-200 dark:border-white/10 rounded-xl px-3.5 py-2 text-xs font-bold text-navy dark:text-white focus:border-orange-500 focus:ring-0 transition-all">
                     </div>
 
-                    <div class="grid grid-cols-2 gap-4 pt-2">
+                    <div class="grid grid-cols-2 gap-3 pt-1">
                         <div>
-                            <span class="block text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1.5 ml-1">Terdaftar Pada</span>
-                            <div class="bg-gray-50 dark:bg-navy-950 rounded-2xl px-4 py-3 text-xs font-bold text-navy dark:text-slate-300 border border-gray-100 dark:border-white/5" x-text="selectedUser.created_at"></div>
+                            <span class="block text-[9px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1 ml-1">Terdaftar Pada</span>
+                            <div class="bg-gray-50 dark:bg-navy-950 rounded-xl px-3 py-2 text-[11px] font-bold text-navy dark:text-slate-300 border border-gray-100 dark:border-white/5" x-text="selectedUser.created_at"></div>
                         </div>
                         <div>
-                            <span class="block text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1.5 ml-1">Akses Saat Ini</span>
-                            <div class="bg-gray-50 dark:bg-navy-950 rounded-2xl px-4 py-3 flex flex-wrap gap-1.5 text-navy dark:text-white border border-gray-100 dark:border-white/5" x-html="selectedUser.products_html || '<span class=\'text-gray-400 dark:text-gray-600 italic font-bold text-[10px]\'>Tidak Ada</span>'"></div>
+                            <span class="block text-[9px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1 ml-1">Akses Saat Ini</span>
+                            <div class="bg-gray-50 dark:bg-navy-950 rounded-xl px-3 py-2 flex flex-wrap gap-1 text-navy dark:text-white border border-gray-100 dark:border-white/5" x-html="selectedUser.products_html || '<span class=\'text-gray-400 dark:text-gray-600 italic font-bold text-[10px]\'>Tidak Ada</span>'"></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Right Column: Lifetime, Bundle & Trial Access Controls -->
-                <div class="space-y-4">
-                    <h3 class="text-xs font-black text-orange-500 uppercase tracking-widest border-b border-gray-100 dark:border-white/5 pb-2">Kontrol Akses Paket & Bundle</h3>
+                <div class="space-y-3">
+                    <h3 class="text-[11px] font-black text-orange-500 uppercase tracking-widest border-b border-gray-100 dark:border-white/5 pb-1.5">Kontrol Akses Paket & Bundle</h3>
 
                     <!-- Quick Bundle Activation -->
-                    <div class="bg-gray-50 dark:bg-navy-950 p-3.5 rounded-2xl border border-gray-100 dark:border-white/5">
+                    <div class="bg-gray-50 dark:bg-navy-950 p-3 rounded-xl border border-gray-100 dark:border-white/5">
                         <div class="flex items-center justify-between mb-2">
-                            <span class="text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest">Aktifkan Cepat Bundle (Lifetime)</span>
+                            <span class="text-[9px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest">Aktifkan Cepat Bundle (Lifetime)</span>
                             <button type="button"
                                     @click="if(selectedUser.accesses) { ['pcc','de','vcp'].forEach(f => { if(selectedUser.accesses[f]) { selectedUser.accesses[f].access_type = 'none'; selectedUser.accesses[f].expires_at = ''; } }); }"
                                     class="text-[9px] font-black text-red-500 hover:underline uppercase tracking-wider cursor-pointer">
@@ -206,26 +304,26 @@
                     @endphp
 
                     @foreach($adminPackageList as $pkgCode => $pkgMeta)
-                    <div class="bg-gray-50 dark:bg-navy-950 p-4 rounded-2xl border border-gray-100 dark:border-white/5">
+                    <div class="bg-gray-50 dark:bg-navy-950 p-3 rounded-xl border border-gray-100 dark:border-white/5">
                         <input type="hidden"
                                name="features[{{ $pkgCode }}][access_type]"
                                :value="selectedUser.accesses && selectedUser.accesses.{{ $pkgCode }} ? selectedUser.accesses.{{ $pkgCode }}.access_type : 'none'">
 
                         <div class="flex items-center justify-between gap-2">
                             <div>
-                                <div class="text-xs font-extrabold text-navy dark:text-white tracking-wide">{{ $pkgMeta['title'] }}</div>
-                                <div class="text-[10px] font-medium text-gray-400 dark:text-gray-500">{{ $pkgMeta['subtitle'] }}</div>
+                                <div class="text-xs font-extrabold text-navy dark:text-white leading-tight">{{ $pkgMeta['title'] }}</div>
+                                <div class="text-[9px] font-medium text-gray-400 dark:text-gray-500">{{ $pkgMeta['subtitle'] }}</div>
                             </div>
 
                             <!-- Live Status Pill -->
                             <template x-if="selectedUser.accesses && selectedUser.accesses.{{ $pkgCode }} && selectedUser.accesses.{{ $pkgCode }}.access_type === 'lifetime'">
-                                <span class="text-[9px] font-black text-green-600 dark:text-green-400 bg-green-500/10 px-2.5 py-1 rounded-lg uppercase tracking-wider border border-green-500/20">LIFETIME</span>
+                                <span class="text-[9px] font-black text-green-600 dark:text-green-400 bg-green-500/10 px-2 py-0.5 rounded-md uppercase tracking-wider border border-green-500/20">LIFETIME</span>
                             </template>
                             <template x-if="selectedUser.accesses && selectedUser.accesses.{{ $pkgCode }} && selectedUser.accesses.{{ $pkgCode }}.access_type === 'trial'">
-                                <span class="text-[9px] font-black text-orange-500 bg-orange-500/10 px-2.5 py-1 rounded-lg uppercase tracking-wider border border-orange-500/20">TRIAL</span>
+                                <span class="text-[9px] font-black text-orange-500 bg-orange-500/10 px-2 py-0.5 rounded-md uppercase tracking-wider border border-orange-500/20">TRIAL</span>
                             </template>
                             <template x-if="!selectedUser.accesses || !selectedUser.accesses.{{ $pkgCode }} || selectedUser.accesses.{{ $pkgCode }}.access_type === 'none'">
-                                <span class="text-[9px] font-black text-gray-400 dark:text-gray-500 bg-gray-200/60 dark:bg-white/5 px-2.5 py-1 rounded-lg uppercase tracking-wider">NONAKTIF</span>
+                                <span class="text-[9px] font-black text-gray-400 dark:text-gray-500 bg-gray-200/60 dark:bg-white/5 px-2 py-0.5 rounded-md uppercase tracking-wider">NONAKTIF</span>
                             </template>
                         </div>
 
@@ -253,7 +351,7 @@
 
                         <!-- Trial Expiry Date Input -->
                         <template x-if="selectedUser.accesses && selectedUser.accesses.{{ $pkgCode }} && selectedUser.accesses.{{ $pkgCode }}.access_type === 'trial'">
-                            <div class="mt-3" x-transition>
+                            <div class="mt-2.5" x-transition>
                                 <label class="block text-[9px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1 ml-1">Batas Akhir Trial</label>
                                 <input type="date" name="features[{{ $pkgCode }}][expires_at]" x-model="selectedUser.accesses.{{ $pkgCode }}.expires_at" 
                                        class="w-full bg-white dark:bg-navy-900 border border-gray-200 dark:border-white/10 rounded-xl px-3 py-1.5 text-xs font-semibold text-navy dark:text-white focus:border-orange-500 focus:ring-0 transition-all">
@@ -265,27 +363,26 @@
             </div>
         </form>
 
-        <!-- Modal Footer Actions -->
-        <div class="bg-gray-50 dark:bg-navy-950 px-8 py-5 border-t border-gray-100 dark:border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4 shrink-0">
+        <!-- Modal Footer Actions (Fixed Bottom) -->
+        <div class="admin-modal-footer">
             <!-- Delete Button (Left Aligned) -->
             <form :action="'/admin/users/' + selectedUser.id" method="POST" 
-                  onsubmit="return confirm('Apakah Anda yakin ingin menghapus akun ini? Semua data terkait (HPP, brief, dll) akan terhapus permanen.')" 
-                  class="w-full sm:w-auto">
+                  onsubmit="return confirm('Apakah Anda yakin ingin menghapus akun ini? Semua data terkait (HPP, brief, dll) akan terhapus permanen.')">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="w-full sm:w-auto px-6 py-2.5 bg-red-500/10 hover:bg-red-500 border border-red-500/20 text-red-500 hover:text-white text-[10px] font-black uppercase tracking-widest rounded-2xl transition-all">
+                <button type="submit" class="px-4 py-2 bg-red-500/10 hover:bg-red-500 border border-red-500/20 text-red-500 hover:text-white text-[10px] font-black uppercase tracking-widest rounded-xl transition-all cursor-pointer">
                     Hapus Akun
                 </button>
             </form>
 
             <!-- Save / Cancel Buttons (Right Aligned) -->
-            <div class="flex items-center gap-3 w-full sm:w-auto">
+            <div class="flex items-center gap-2.5">
                 <button type="button" @click="editModal = false" 
-                        class="w-full sm:w-auto px-6 py-2.5 bg-gray-100 hover:bg-gray-200 dark:bg-navy-800 dark:hover:bg-navy-700 text-gray-500 dark:text-gray-400 text-[10px] font-black uppercase tracking-widest rounded-2xl transition-all">
-                    Cancel
+                        class="px-5 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-navy-800 dark:hover:bg-navy-700 text-gray-500 dark:text-gray-300 text-[10px] font-black uppercase tracking-widest rounded-xl transition-all cursor-pointer">
+                    Tutup
                 </button>
                 <button type="submit" form="edit-user-form" 
-                        class="w-full sm:w-auto px-8 py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-[10px] font-black uppercase tracking-widest rounded-2xl shadow-lg shadow-orange-500/20 transition-all">
+                        class="px-6 py-2 bg-orange-500 hover:bg-orange-600 text-white text-[10px] font-black uppercase tracking-widest rounded-xl shadow-lg shadow-orange-500/20 transition-all cursor-pointer">
                     Simpan Perubahan
                 </button>
             </div>
