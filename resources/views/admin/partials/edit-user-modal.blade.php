@@ -1,10 +1,13 @@
 {{-- Shared Admin Edit User Modal (Profile + Lifetime / Trial / Bundle Access Controls) --}}
 <style>
+    [x-cloak] {
+        display: none !important;
+    }
     .admin-modal-overlay {
         position: fixed !important;
         inset: 0 !important;
         z-index: 9999 !important;
-        display: flex !important;
+        display: flex;
         align-items: center !important;
         justify-content: center !important;
         padding: 1rem !important;
