@@ -1,0 +1,1354 @@
+{
+ "schema": "CLARITY-CONTENT-1.0",
+ "version": "CH01-V01.0",
+ "status": "BATCH B1 PROOF — editorial production from manuscript V01 with logged corrections; not approved for publication",
+ "data_ref": "04_INCOME_SIMULATIONS/06_INCOME_SIMULATION_MASTER_DATA_V01.json",
+ "formula_ref": "04_INCOME_SIMULATIONS/engine/clarity-calc.mjs",
+ "derived_from": "03_MASTER_CONTENT/PART_I/CH01/16_CH01_MAKING_MONEY_IN_FASHION_MANUSCRIPT_V01.md",
+ "chapter": {
+  "id": "CH01",
+  "number": "01",
+  "part": "I",
+  "title": "Making Money in Fashion",
+  "title_id": "Menghasilkan dari Fashion",
+  "framework": [
+   "CF01"
+  ],
+  "stage": "DISCOVER",
+  "paths": [
+   "A",
+   "B",
+   "C"
+  ],
+  "page_range": [
+   7,
+   16
+  ],
+  "customer_question": "Bagaimana fashion bisa menjadi sumber penghasilan?",
+  "output": "Income Opportunity Card (peta peluang penghasilan)",
+  "kit": "KIT-01",
+  "next": {
+   "id": "CH02",
+   "title": "Choose Your Business Model",
+   "page": 17
+  }
+ },
+ "sections": [
+  {
+   "content_id": "CH01.01",
+   "title": "Fashion sebagai peluang penghasilan",
+   "short": "Peluang",
+   "pages": [
+    7,
+    8
+   ]
+  },
+  {
+   "content_id": "CH01.02",
+   "title": "Dari produk ke revenue: value chain dan model",
+   "short": "Value chain & model",
+   "pages": [
+    9,
+    10
+   ]
+  },
+  {
+   "content_id": "CH01.03",
+   "title": "Omzet, laba, kas dan penarikan owner",
+   "short": "Omzet, laba, kas",
+   "pages": [
+    11,
+    12
+   ]
+  },
+  {
+   "content_id": "CH01.04",
+   "title": "Target penghasilan vs modal, waktu dan kemampuan",
+   "short": "Target vs kapasitas",
+   "pages": [
+    13,
+    14
+   ]
+  },
+  {
+   "content_id": "CH01.05",
+   "title": "Reality check dan opportunity card",
+   "short": "Reality check",
+   "pages": [
+    15,
+    16
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "id": "MOD-01A",
+   "sim": "SIM02",
+   "name": "Fashion Income Planner",
+   "page": 13,
+   "scope": "P0 Income Planner (brief §17); engine CALC-1.1.0"
+  },
+  {
+   "id": "MOD-01B",
+   "sim": null,
+   "name": "Income Opportunity Card",
+   "page": 16,
+   "scope": "P0 form/checklist; kosong ≠ nol; salin/ekspor"
+  }
+ ],
+ "pages": [
+  {
+   "page": 7,
+   "content_id": "CH01.01",
+   "layout": "T01",
+   "layout_name": "Chapter opener",
+   "opener": {
+    "photo": {
+     "asset": "PH02_bag_zipper",
+     "caption": "Foto ilustratif (CC0). Bukan produk CASE-A/B/C."
+    },
+    "headline": "Sebelum desain dan logo: dari mana uangnya akan datang?",
+    "intro": [
+     "Reseller produk pilihan, pemilik brand tas, dan bisnis apparel dengan pelanggan tetap sama-sama ada di industri fashion. Tapi cara mereka menciptakan nilai, mengeluarkan modal dan mendapat untung berbeda.",
+     "Peluang nggak selalu datang dari produk yang benar-benar baru. Produk bisa lebih relevan, lebih mudah didapat, lebih pas untuk kebutuhan tertentu, atau pengalaman belinya lebih baik. Ketertarikan pada produk belum jadi bisnis sampai ada transaksi yang menghasilkan kontribusi dan bisa dipenuhi secara bertanggung jawab."
+    ],
+    "pull": "Mulai dari nilai yang ingin diberikan, bukan jumlah produk yang ingin dibuat."
+   },
+   "lower": {
+    "left": [
+     {
+      "type": "outputs",
+      "title": "Empat kategori, manfaat berbeda",
+      "items": [
+       "Apparel · fungsi, kenyamanan, identitas, gaya",
+       "Bags · mobilitas, organisasi barang, aktivitas tertentu",
+       "Footwear · kenyamanan, fungsi, gaya",
+       "Accessories · fungsi tambahan, personalisasi, pelengkap aktivitas"
+      ]
+     },
+     {
+      "type": "promise",
+      "text": "Contoh manfaat, bukan klaim demand per kategori. Contoh peluang: mengkurasi aksesori untuk pengguna transportasi umum. Bukan membuat setiap komponen sendiri, tapi memahami kebutuhan membawa barang kecil dan memilih barang yang sesuai."
+     }
+    ],
+    "right": [
+     {
+      "type": "toc"
+     },
+     {
+      "type": "outputs",
+      "title": "Output bab",
+      "items": [
+       "Income Opportunity Card (KIT-01)",
+       "Target laba yang diterjemahkan jadi unit, modal dan waktu"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "page": 8,
+   "content_id": "CH01.01",
+   "layout": "T03S",
+   "layout_name": "Data dashboard & narrowing",
+   "kicker": "01.01 — UNDERSTANDING THE MARKET OPPORTUNITY",
+   "title": "Industri besar belum berarti produk lo punya pembeli.",
+   "dek": "Data makro berguna untuk orientasi. Bukti permintaan untuk produk lo tetap harus dicari sendiri.",
+   "rows": [
+    {
+     "mt": 7,
+     "blocks": [
+      {
+       "type": "stats",
+       "col": "1/13",
+       "items": [
+        {
+         "value": "3,55%",
+         "label": "Pertumbuhan industri TPT 2025 (yoy)",
+         "scope": "Tekstil & produk tekstil. Kemenperin.",
+         "src": "SRC-CH01-01"
+        },
+        {
+         "value": "US$12,08 mlr",
+         "label": "Ekspor TPT 2025",
+         "scope": "Kemenperin.",
+         "src": "SRC-CH01-01"
+        },
+        {
+         "value": "US$7,27 mlr",
+         "label": "Ekspor pakaian jadi dari tekstil 2025 (2024: US$7,08 mlr; ±2,7%)",
+         "scope": "Data BPS dikutip Kemenperin; tabel primer BPS belum diperiksa.",
+         "src": "SRC-CH01-02"
+        },
+        {
+         "value": "1.825",
+         "label": "Sentra IKM fesyen (data 2025)",
+         "scope": "Diolah Ditjen IKMA. Jumlah sentra, bukan jumlah usaha.",
+         "src": "SRC-CH01-03"
+        }
+       ],
+       "caption": "Cakupan tiap indikator berbeda; jangan dijumlahkan. Bukan ukuran permintaan konsumen domestik atau seluruh kategori fashion. Konteks perdagangan digital: BPS, Statistik E-Commerce 2024 [SRC-CH01-04]. Semua sumber berstatus NEEDS_RECHECK."
+      }
+     ]
+    },
+    {
+     "mt": 7,
+     "blocks": [
+      {
+       "type": "p",
+       "col": "1/7",
+       "size": "lg",
+       "texts": [
+        "Ekspor tidak membuktikan ada demand untuk produk baru di kota lo. Pertumbuhan industri tidak menjamin laba bisnis individual.",
+        "Pakai data makro untuk orientasi, lalu cari bukti yang spesifik untuk customer dan produk lo."
+       ]
+      },
+      {
+       "type": "pull",
+       "col": "7/13",
+       "text": "Data industri menjawab “seberapa besar sektornya”, bukan “siapa yang akan membeli produk gue”."
+      }
+     ]
+    },
+    {
+     "mt": 8,
+     "blocks": [
+      {
+       "type": "nodes",
+       "col": "1/13",
+       "title": "Menyempitkan peluang · contoh hipotesis",
+       "items": [
+        [
+         "INDUSTRY",
+         "Fashion"
+        ],
+        [
+         "CATEGORY",
+         "Tas & aksesori"
+        ],
+        [
+         "SEGMENT",
+         "Urban commuters"
+        ],
+        [
+         "NEED",
+         "Membawa barang sehari-hari"
+        ],
+        [
+         "TESTABLE OPPORTUNITY",
+         "Aksesori untuk kebutuhan tertentu"
+        ]
+       ],
+       "caption": "Contoh ini hipotesis, bukan hasil riset demand."
+      }
+     ]
+    },
+    {
+     "mt": 7,
+     "blocks": [
+      {
+       "type": "action",
+       "col": "1/9",
+       "text": "Tulis satu kategori, satu kelompok pengguna, satu kebutuhan, dan satu bukti yang perlu dicari. Bandingkan produk yang sudah ada sebelum menetapkan ide."
+      }
+     ]
+    }
+   ],
+   "note": "Sumber eksternal SRC-CH01-01…04 di hlm. 16. NEEDS_RECHECK: dicek penulis naskah 17 Des 2026, belum diverifikasi ulang untuk rilis (X12)."
+  },
+  {
+   "page": 9,
+   "content_id": "CH01.02",
+   "layout": "T07V",
+   "layout_name": "Value chain",
+   "kicker": "01.02 — FOLLOW THE MONEY",
+   "title": "Ikuti uangnya, dari bahan sampai pembeli.",
+   "dek": "Sebelum tas sampai ke pembeli, ada yang menyediakan bahan, mengembangkan desain, memproduksi, mengelola stok, memasarkan dan memenuhi pesanan. Semuanya butuh biaya, dan semuanya bisa menciptakan nilai.",
+   "rows": [
+    {
+     "mt": 7,
+     "blocks": [
+      {
+       "type": "nodes",
+       "col": "1/13",
+       "items": [
+        [
+         "01",
+         "Material"
+        ],
+        [
+         "02",
+         "Development"
+        ],
+        [
+         "03",
+         "Manufacturing"
+        ],
+        [
+         "04",
+         "Brand & merchandising"
+        ],
+        [
+         "05",
+         "Sales & distribution"
+        ],
+        [
+         "06",
+         "Customer experience"
+        ]
+       ],
+       "caption": "Penyederhanaan konseptual. Informasi mengalir dua arah: feedback customer kembali ke development dan merchandising."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "head": [
+        "Tahap",
+        "Aktivitas",
+        "Nilai yang ditawarkan",
+        "Biaya / risiko utama"
+       ],
+       "rows": [
+        [
+         "Material",
+         "Kain, webbing, zipper, hardware",
+         "Komponen sesuai kebutuhan",
+         "MOQ, konsistensi, pengiriman"
+        ],
+        [
+         "Development",
+         "Desain, pattern, sample, pengujian",
+         "Spesifikasi dan solusi produk",
+         "Revisi, waktu, sample gagal"
+        ],
+        [
+         "Manufacturing",
+         "Cutting, sewing, assembly, QC",
+         "Barang sesuai spesifikasi",
+         "Tenaga kerja, cacat, kapasitas"
+        ],
+        [
+         "Brand & merchandising",
+         "Kurasi, positioning, pricing",
+         "Pilihan dan identitas",
+         "Stok, pengembangan, diferensiasi"
+        ],
+        [
+         "Sales & distribution",
+         "Listing, promosi, fulfillment",
+         "Akses dan kemudahan membeli",
+         "Fee, akuisisi, retur"
+        ],
+        [
+         "Customer experience",
+         "Penggunaan, layanan, feedback",
+         "Pengalaman dan kepercayaan",
+         "Komplain, koreksi, layanan"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 7,
+     "blocks": [
+      {
+       "type": "p",
+       "col": "1/7",
+       "texts": [
+        "Tidak semua bisnis mengerjakan semuanya. Reseller membeli barang jadi. Private label memakai produk dasar vendor. Original brand mengendalikan spesifikasi dan bisa mengalihdayakan produksi.",
+        "Makin banyak aktivitas yang lo ambil, makin besar kontrolnya, tapi juga biaya dan tanggung jawabnya. Nilai yang diciptakan tidak otomatis berarti margin tinggi."
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "7/13",
+       "blocks": [
+        {
+         "type": "action",
+         "text": "Tandai setiap tahap: dikerjakan sendiri, dikerjakan mitra, atau belum ada penanggung jawab."
+        },
+        {
+         "type": "boxLine",
+         "label": "MANA YANG LO KERJAKAN?",
+         "text": "Reseller: 04–06 · Private label: 04–06, sebagian 02 · Original brand: 02–06, produksi bisa lewat vendor."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Value chain ini model belajar Clarity Lab, bukan standar industri."
+  },
+  {
+   "page": 10,
+   "content_id": "CH01.02",
+   "layout": "T05M",
+   "layout_name": "Model cards",
+   "kicker": "01.02 — DIFFERENT WAYS TO MAKE MONEY",
+   "title": "Enam cara menghasilkan dari fashion.",
+   "dek": "Model bisa beririsan. Yang penting, lo tahu dari mana nilai dan pendapatan datang, dan pertanyaan apa yang harus dijawab duluan.",
+   "rows": [
+    {
+     "mt": 7,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 3,
+       "items": [
+        {
+         "tag": "MODEL 1",
+         "title": "Reselling & curated products",
+         "body": "Selisih harga jual dan biaya, ditambah nilai kurasi, akses dan layanan.",
+         "q": "Bisakah gue menemukan barang dan pembeli yang cocok?"
+        },
+        {
+         "tag": "MODEL 2",
+         "title": "Private label",
+         "body": "Produk dasar vendor dengan identitas dan penyesuaian sendiri.",
+         "q": "Diferensiasinya cukup, dan MOQ-nya terjangkau?"
+        },
+        {
+         "tag": "MODEL 3",
+         "title": "Pre-order",
+         "body": "Penjualan dengan pemenuhan sesuai jadwal yang dijelaskan ke pembeli.",
+         "q": "Pemasok, waktu, pengembalian dana dan komunikasi sudah siap?"
+        },
+        {
+         "tag": "MODEL 4",
+         "title": "Made-to-order",
+         "body": "Produk dikerjakan setelah pesanan masuk, sesuai ketentuan.",
+         "q": "Kapasitas, biaya dan lead time per pesanan terkendali?"
+        },
+        {
+         "tag": "MODEL 5",
+         "title": "Original development",
+         "body": "Produk dengan spesifikasi sendiri.",
+         "q": "Biaya sample, pengujian dan produksi layak?"
+        },
+        {
+         "tag": "JALUR PERBAIKAN",
+         "title": "Existing optimization",
+         "body": "Memperbaiki kontribusi dan efisiensi bisnis yang sudah berjalan. Ini jalur perbaikan, bukan cara memenuhi pesanan.",
+         "q": "Di mana kebocoran untung atau kas?",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/13",
+       "label": "PRE-ORDER",
+       "text": "Jangan ambil dana pre-order kalau rencana fulfillment dan pengembalian dana belum jelas."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "p",
+       "col": "1/7",
+       "texts": [
+        "Model bisa digabung: original brand bisa memakai pre-order, private label bisa menjual ready stock. Pemilihan model dibahas di CH02."
+       ]
+      },
+      {
+       "type": "boxLine",
+       "col": "7/13",
+       "label": "TIGA CASE DI BUKU INI",
+       "text": "CASE-A: kurasi phone lanyard untuk kebutuhan urban. CASE-B: tas harian original. CASE-C: apparel yang memperbaiki biaya jual. Semuanya fiktif, bukan testimoni. Pendapatan belum berarti laba."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "pull",
+       "col": "1/10",
+       "text": "Mulai dari model bisnis, bukan dari logo."
+      }
+     ]
+    }
+   ],
+   "note": "Enam pilihan kerja dalam playbook ini; daftar ini bukan klasifikasi resmi industri."
+  },
+  {
+   "page": 11,
+   "content_id": "CH01.03",
+   "layout": "T02U",
+   "layout_name": "Definitions & unit economics",
+   "kicker": "01.03 — REVENUE IS NOT YOUR INCOME",
+   "title": "Omzet bukan penghasilan lo.",
+   "dek": "Waktu customer membayar {{A.price}}, sebagian besar uang itu dipakai untuk barang, biaya jual dan operasional.",
+   "rows": [
+    {
+     "mt": 7,
+     "blocks": [
+      {
+       "type": "defs",
+       "col": "1/13",
+       "items": [
+        [
+         "Omzet",
+         "Revenue",
+         "Nilai penjualan bersih setelah diskon dan retur yang relevan, tanpa pajak yang dipungut untuk pihak lain."
+        ],
+        [
+         "Laba",
+         "Profit",
+         "Pendapatan dikurangi biaya yang relevan dalam satu periode."
+        ],
+        [
+         "Kas",
+         "Cash",
+         "Uang yang benar-benar ada setelah penerimaan dan pembayaran aktual."
+        ],
+        [
+         "Penarikan owner",
+         "Owner draw",
+         "Dana yang ditarik pemilik untuk kebutuhan pribadi. Pada usaha perseorangan bukan biaya operasional; gaji, dividen dan pajak bergantung bentuk usaha."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 8,
+     "blocks": [
+      {
+       "type": "chain",
+       "col": "1/13",
+       "cls": "light",
+       "items": [
+        {
+         "label": "Harga jual bersih",
+         "token": "A.price"
+        },
+        {
+         "label": "Biaya produk",
+         "token": "A.product",
+         "minus": true
+        },
+        {
+         "label": "Biaya jual",
+         "token": "A.selling",
+         "minus": true
+        },
+        {
+         "label": "Kontribusi / unit",
+         "token": "A.contribution",
+         "hi": true
+        }
+       ],
+       "caption": "CASE-A per unit. Kontribusi = yang tersisa untuk menutup biaya tetap, lalu laba."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/5",
+       "title": "Biaya produk",
+       "cls": "tight",
+       "head": [
+        "Komponen",
+        "Rp/unit"
+       ],
+       "rows": [
+        [
+         "Barang dari supplier",
+         "{{A.bom.supplier_goods}}"
+        ],
+        [
+         "Packaging",
+         "{{A.bom.packaging}}"
+        ],
+        [
+         "Ongkir masuk",
+         "{{A.bom.inbound_freight}}"
+        ],
+        [
+         "Total",
+         "{{A.product}}"
+        ]
+       ]
+      },
+      {
+       "type": "matrix",
+       "col": "5/9",
+       "title": "Biaya jual",
+       "cls": "tight",
+       "head": [
+        "Komponen",
+        "Rp/unit"
+       ],
+       "rows": [
+        [
+         "Fee channel",
+         "{{A.sell.channel_fee}}"
+        ],
+        [
+         "Akuisisi",
+         "{{A.sell.acquisition}}"
+        ],
+        [
+         "Handling",
+         "{{A.sell.handling}}"
+        ],
+        [
+         "Total",
+         "{{A.selling}}"
+        ]
+       ]
+      },
+      {
+       "type": "p",
+       "col": "9/13",
+       "texts": [
+        "Kontribusi menutup biaya tetap dulu, baru sisanya jadi laba [SRC-CH01-05]. Dengan biaya tetap {{A.fixed}}/bulan, break-even CASE-A adalah {{A.be}} unit, dibulatkan ke atas.",
+        "Biaya tetap jangan dikurangkan dua kali lewat alokasi overhead. Detailnya di CH06."
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "action",
+       "col": "1/9",
+       "text": "Tulis harga jual bersih, biaya produk dan biaya jual untuk satu SKU. Biaya yang belum diketahui ditandai “belum diketahui”, bukan nol."
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-A fiktif, dari Income Simulation Master Data V01. Fee channel adalah asumsi kasus, bukan tarif platform."
+  },
+  {
+   "page": 12,
+   "content_id": "CH01.03",
+   "layout": "T06L",
+   "layout_name": "Profit vs cash bridge",
+   "cls": "paper",
+   "kicker": "01.03 — PROFIT VS CASH · SIM01",
+   "title": "Rugi, tapi uangnya masih ada.",
+   "dek": "CASE-A membeli {{A.qty}} unit dan menjual {{A.base.sold}}. Semua penerimaan dan pembayaran selesai dalam periode; tanpa pajak, utang atau penarikan owner.",
+   "rows": [
+    {
+     "mt": 7,
+     "blocks": [
+      {
+       "type": "ledger",
+       "col": "1/7",
+       "title": "Hitungan laba",
+       "lines": [
+        [
+         "Omzet {{A.base.sold}} × {{A.price}}",
+         "{{A.base.revenue}}",
+         false
+        ],
+        [
+         "Harga pokok terjual {{A.base.sold}} × {{A.product}}",
+         "{{A.base.cogs}}",
+         true
+        ],
+        [
+         "Biaya jual {{A.base.sold}} × {{A.selling}}",
+         "{{A.base.sellCost}}",
+         true
+        ],
+        [
+         "Biaya tetap",
+         "{{A.fixed}}",
+         true
+        ]
+       ],
+       "total": [
+        "Laba / rugi operasional",
+        "{{A.base.profit}}"
+       ]
+      },
+      {
+       "type": "ledger",
+       "col": "7/13",
+       "title": "Hitungan kas",
+       "lines": [
+        [
+         "Kas awal",
+         "{{A.capital}}",
+         false
+        ],
+        [
+         "Beli seluruh {{A.qty}} unit",
+         "{{A.stockCost}}",
+         true
+        ],
+        [
+         "Penerimaan penjualan",
+         "{{A.base.revenue}}",
+         false
+        ],
+        [
+         "Biaya jual",
+         "{{A.base.sellCost}}",
+         true
+        ],
+        [
+         "Biaya tetap",
+         "{{A.fixed}}",
+         true
+        ]
+       ],
+       "total": [
+        "Kas akhir",
+        "{{A.base.cash}}"
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 7,
+     "blocks": [
+      {
+       "type": "units",
+       "col": "1/6",
+       "total": 20,
+       "on": 12,
+       "label": "{{A.base.sold}} unit terjual (gelap) · {{A.base.unsold}} unit tersisa"
+      },
+      {
+       "type": "p",
+       "col": "6/13",
+       "texts": [
+        "Sisa {{A.base.unsold}} unit bernilai biaya {{A.base.stock}}. Kas + stok = {{A.base.cashPlusStock}}: kurang dari modal awal persis sebesar rugi periode ini.",
+        "Stok bukan uang tunai. Harga pokok barang yang terjual masuk hitungan laba; pembayaran seluruh stok masuk hitungan kas. Nilai stok bisa turun kalau rusak atau tidak laku di harga yang memadai."
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 7,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/13",
+       "label": "JANGAN TARIK SEMUA LABA",
+       "text": "Bisnis bisa rugi tapi masih punya uang di rekening. Sebaliknya, bisnis yang untung bisa kekurangan kas kalau settlement tertunda atau tagihan datang lebih cepat. Hitung kewajiban, modal kerja, cadangan dan pajak sebelum menarik laba. Timeline kas dibahas di CH07."
+      }
+     ]
+    }
+   ],
+   "note": "SIM01 · BUSINESS SIMULATION · CASE-A fiktif, dari Income Simulation Master Data V01. Pencatatan disederhanakan untuk belajar, bukan laporan akuntansi formal."
+  },
+  {
+   "page": 13,
+   "content_id": "CH01.04",
+   "layout": "T06I",
+   "layout_name": "Income ladder",
+   "kicker": "01.04 — REVERSE YOUR INCOME GOAL · SIM02",
+   "title": "Balik target penghasilan jadi jumlah unit.",
+   "dek": "Pakai target laba operasional bulanan sebelum pajak. Bukan omzet, dan bukan uang yang langsung bisa diambil owner.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "formulas",
+       "col": "1/13",
+       "items": [
+        [
+         "Kontribusi / unit",
+         "harga jual bersih − biaya produk/unit − biaya jual variabel/unit"
+        ],
+        [
+         "Break-even unit",
+         "⌈ biaya tetap ÷ kontribusi/unit ⌉"
+        ],
+        [
+         "Target unit",
+         "⌈ (target laba + biaya tetap) ÷ kontribusi/unit ⌉"
+        ]
+       ],
+       "caption": "⌈ ⌉ = dibulatkan ke atas. Berlaku kalau kontribusi positif. Asumsi: satu SKU, volume dan biaya dalam periode yang sama, biaya per unit konstan [SRC-CH01-06]."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/8",
+       "cls": "tight",
+       "head": [
+        "Target laba",
+        "Kontribusi/unit",
+        "Biaya tetap/bln",
+        "Unit/bln",
+        "Rata-rata/hari"
+       ],
+       "rows": [
+        [
+         "{{L1.target|w}}",
+         "{{L1.contribution}}",
+         "{{L1.fixed|w}}",
+         "{{L1.units}}",
+         "{{L1.perDay}}"
+        ],
+        [
+         "{{L2.target|w}}",
+         "{{L2.contribution}}",
+         "{{L2.fixed|w}}",
+         "{{L2.units}}",
+         "{{L2.perDay}}"
+        ],
+        [
+         "{{L3.target|w}}",
+         "{{L3.contribution}}",
+         "{{L3.fixed|w}}",
+         "{{L3.units}}",
+         "{{L3.perDay}}"
+        ],
+        [
+         "{{L4.target|w}}",
+         "{{L4.contribution}}",
+         "{{L4.fixed|w}}",
+         "{{L4.units}}",
+         "{{L4.perDay}}"
+        ],
+        [
+         "{{L5.target|w}}",
+         "{{L5.contribution}}",
+         "{{L5.fixed|w}}",
+         "{{L5.units}}",
+         "{{L5.perDay}}"
+        ]
+       ]
+      },
+      {
+       "type": "bars",
+       "col": "8/13",
+       "items": [
+        {
+         "label": "{{L1.target|w}}",
+         "token": "L1.units",
+         "suffix": " unit",
+         "hi": false
+        },
+        {
+         "label": "{{L2.target|w}}",
+         "token": "L2.units",
+         "suffix": " unit",
+         "hi": true
+        },
+        {
+         "label": "{{L3.target|w}}",
+         "token": "L3.units",
+         "suffix": " unit",
+         "hi": false
+        },
+        {
+         "label": "{{L4.target|w}}",
+         "token": "L4.units",
+         "suffix": " unit",
+         "hi": false
+        },
+        {
+         "label": "{{L5.target|w}}",
+         "token": "L5.units",
+         "suffix": " unit",
+         "hi": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "p",
+       "col": "1/13",
+       "texts": [
+        "Lima skenario independen, bukan jenjang pertumbuhan satu bisnis dan bukan ramalan demand. Kontribusi dan biaya tetapnya berbeda-beda. Rata-rata harian bukan kewajiban jualan tiap hari. Bandingkan volume target dengan demand, kapasitas, stok dan kas."
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/7",
+       "label": "KONTRIBUSI NOL ATAU NEGATIF?",
+       "text": "Rumus target tidak berlaku. Perbaiki struktur biaya dan harga dulu."
+      },
+      {
+       "type": "boxLine",
+       "col": "7/13",
+       "label": "TARGET LABA ≠ UANG PRIBADI",
+       "text": "Kalau lo ingin uang pribadi Rp3 juta, hitung juga pajak, cadangan, utang dan reinvestasi."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "module",
+       "col": "1/9",
+       "id": "MOD-01A",
+       "text": "Isi harga, biaya, biaya tetap dan target; unit target dibulatkan ke atas, dan kontribusi ≤ 0 tidak menghasilkan target."
+      }
+     ]
+    }
+   ],
+   "note": "SIM02 · BUSINESS SIMULATION · income_ladder, Income Simulation Master Data V01. Baris kedua = CASE-A."
+  },
+  {
+   "page": 14,
+   "content_id": "CH01.04",
+   "layout": "T06C",
+   "layout_name": "Capital & capacity",
+   "kicker": "01.04 — CAPITAL, TIME & CAPABILITY",
+   "title": "Target harus muat di modal dan waktu lo.",
+   "dek": "Target laba CASE-A {{A.target|w}} per bulan. Begini angka yang mengikutinya.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "chain",
+       "col": "1/13",
+       "cls": "light",
+       "items": [
+        {
+         "label": "Unit / bulan",
+         "value": "{{A.targetUnits}} unit"
+        },
+        {
+         "label": "Omzet",
+         "token": "A.targetRevenue"
+        },
+        {
+         "label": "Laba pada 88 unit",
+         "token": "A.targetProfit"
+        },
+        {
+         "label": "Biaya barang 88 unit",
+         "token": "A.targetGoods",
+         "hi": true
+        }
+       ],
+       "caption": "Laba pada volume yang dibulatkan ke atas sedikit di atas target."
+      }
+     ]
+    },
+    {
+     "mt": 7,
+     "blocks": [
+      {
+       "type": "bars",
+       "col": "1/8",
+       "title": "Modal vs biaya barang untuk target",
+       "items": [
+        {
+         "label": "Modal tersedia",
+         "token": "A.capital"
+        },
+        {
+         "label": "Biaya barang {{A.targetUnits}} unit",
+         "token": "A.targetGoods",
+         "hi": true
+        }
+       ],
+       "caption": "Hanya biaya barang; belum termasuk biaya jual dan biaya tetap."
+      },
+      {
+       "type": "p",
+       "col": "8/13",
+       "texts": [
+        "Selisih {{A.goodsGap}} bukan otomatis jumlah pinjaman yang dibutuhkan. Jadwal pembelian, penjualan, settlement, kewajiban dan cadangan yang menentukan kebutuhan modal kerja sebenarnya."
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 7,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/7",
+       "label": "ALTERNATIF · TES TERBATAS",
+       "text": "Batch kecil {{A.qty}} unit dengan anggaran yang muat di modal {{A.capital|w}}, termasuk cadangan, menguji pasar tanpa membeli {{A.targetUnits}} unit sekaligus. Alokasi lengkap dan skenario terjual 8, 12 dan 20 unit: CH07 hlm. 93."
+      },
+      {
+       "type": "boxLine",
+       "col": "7/13",
+       "label": "WAKTU JUGA BATAS",
+       "text": "{{A.targetUnits}} unit per 30 hari setara ±{{A.targetPerWeek}} unit per minggu. Hitung berapa order yang benar-benar sanggup lo penuhi per minggu, termasuk komplain dan retur. Caranya di CH02 hlm. 25–26."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "p",
+       "col": "1/13",
+       "texts": [
+        "Kalau target lebih besar dari modal, waktu atau kemampuan, ubah salah satunya sebelum menaikkan komitmen: kecilkan target, perpanjang waktu, ubah proses, atau cari bantuan operasional. Jangan ambil order di luar kemampuan fulfillment."
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "action",
+       "col": "1/9",
+       "text": "Catat batas modal, batas rugi, cadangan, jam kerja per minggu dan kemampuan inti lo. Pilih satu hambatan yang harus beres sebelum tes."
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-A fiktif, dari Income Simulation Master Data V01."
+  },
+  {
+   "page": 15,
+   "content_id": "CH01.05",
+   "layout": "T10R",
+   "layout_name": "Reality check",
+   "kicker": "01.05 — THE OPPORTUNITY REALITY CHECK",
+   "title": "Menarik belum tentu cocok dengan kondisi lo.",
+   "dek": "Uji lima dimensi. Skor total tidak boleh menutupi bukti kritis yang belum ada.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 5,
+       "items": [
+        {
+         "tag": "01",
+         "title": "Kebutuhan customer",
+         "body": "Bukti masalahnya ada, dan alternatif yang dipakai sekarang."
+        },
+        {
+         "tag": "02",
+         "title": "Akses produk",
+         "body": "Supplier, atau kemampuan membuat."
+        },
+        {
+         "tag": "03",
+         "title": "Economics",
+         "body": "Kontribusi awal per unit positif dan masuk akal."
+        },
+        {
+         "tag": "04",
+         "title": "Modal & waktu",
+         "body": "Modal, cadangan dan kapasitas cukup."
+        },
+        {
+         "tag": "05",
+         "title": "Testability",
+         "body": "Bisa diuji kecil, dengan batas rugi dan tanggal review."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "cls": "tight",
+       "head": [
+        "Jalur",
+        "Pertanyaan",
+        "Tindakan eksplorasi"
+       ],
+       "rows": [
+        [
+         "A · Start Small",
+         "Kelompok customer bisa dijangkau, dan barang bisa didapat dalam batch terbatas?",
+         "Bandingkan supplier, wawancara calon pembeli, hitung biaya awal"
+        ],
+        [
+         "B · Build Your Brand",
+         "Kebutuhannya memang butuh spesifikasi baru, dan development-nya muat di modal?",
+         "Buat brief awal, cek feasibility dan quotation indikatif sebelum sample"
+        ],
+        [
+         "C · Grow Your Profit",
+         "SKU mana yang memberi kontribusi, dan mana yang menahan kas?",
+         "Audit data transaksi, biaya, stok dan kewajiban aktual"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "decisions",
+       "col": "1/13",
+       "items": [
+        [
+         "GO",
+         "Eksplorasi dalam lingkup dan anggaran yang ditetapkan.",
+         "Wawancara, bandingkan supplier, quotation. Tanpa komitmen produksi massal."
+        ],
+        [
+         "REVISE",
+         "Rencana tidak cocok dengan modal, waktu atau biaya.",
+         "Kecilkan batch, ubah model atau harga."
+        ],
+        [
+         "HOLD",
+         "Bukti, target atau batas risiko belum ada.",
+         "Tetapkan batas rugi dan cari bukti dulu."
+        ],
+        [
+         "STOP",
+         "Melampaui batas yang sanggup ditanggung, atau tidak bisa dipenuhi secara bertanggung jawab.",
+         "Catat alasannya untuk review berikutnya."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "boxLine",
+       "col": "1/13",
+       "label": "PREVIEW · CASE-C",
+       "text": "Dengan volume tetap {{Copt.units}} unit, menurunkan biaya jual dari {{Copt.sellBefore}} ke {{Copt.sellAfter}} per unit menaikkan laba dari {{Copt.before|w}} (sebelum optimasi) ke {{Copt.after|w}} (kanonik). Ilustrasi; penghematan aktual bisa memengaruhi demand. Pembahasan lengkap di CH11 hlm. 146."
+      }
+     ]
+    }
+   ],
+   "note": "Catat setiap keputusan bersama alasan dan tanggal review. Tidak ada persetujuan otomatis. CASE-C fiktif."
+  },
+  {
+   "page": 16,
+   "content_id": "CH01.05",
+   "layout": "T09",
+   "layout_name": "Opportunity card",
+   "cls": "paper",
+   "kicker": "01.05 — INCOME OPPORTUNITY CARD",
+   "title": "Bikin peluang lo bisa diukur.",
+   "dek": "Satu kartu per peluang, simpan di KIT-01. Angka yang belum diketahui jangan diisi nol; tulis sumber, tanggal dan asumsinya.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Income Opportunity Card · cetak atau salin",
+       "rows": [
+        "Project ID · tanggal · jalur belajar",
+        "Kategori dan model yang dieksplorasi",
+        "Customer, kebutuhan, alternatif saat ini",
+        "Nilai yang akan diberikan",
+        "Bukti yang ada · level bukti (E01–E06)",
+        "Target laba / bulan (sebelum pajak)",
+        "Harga bersih · biaya produk · biaya jual",
+        "Kontribusi · biaya tetap · target unit",
+        "Modal · cadangan minimum · batas rugi",
+        "Waktu tersedia · kapasitas indikatif",
+        "Asumsi terbesar yang belum diuji",
+        "Eksperimen berikutnya · budget maksimum",
+        "Kriteria evaluasi · tanggal review",
+        "GO / REVISE / HOLD / STOP · alasan"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "boxLine",
+         "label": "CONTOH · CASE-A",
+         "text": "Urban commuters · hipotesis: butuh cara praktis membawa ponsel · curated lanyard · target laba {{A.target|w}} · harga {{A.price}}, biaya produk {{A.product}}, biaya jual {{A.selling}}, kontribusi {{A.contribution}} · biaya tetap {{A.fixed}} · target {{A.targetUnits}} unit · modal {{A.capital|w}} · bukti demand: E01 (asumsi) · batas rugi dan waktu belum ditentukan. Status: HOLD untuk pembelian batch; eksplorasi tanpa biaya boleh jalan dengan lingkup jelas."
+        },
+        {
+         "type": "module",
+         "id": "MOD-01B",
+         "text": "Kartu bisa diisi dan disalin."
+        },
+        {
+         "type": "sources"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "pull",
+       "col": "1/13",
+       "text": "Target laba adalah alat untuk merancang bisnis, bukan bukti bahwa pasar akan membeli."
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "next",
+       "col": "1/13",
+       "text": "Setelah tahu kondisi dan peluang lo, pilih model bisnis yang cocok dengan modal dan waktu."
+      }
+     ]
+    }
+   ],
+   "note": "Level bukti E01–E06 mengikuti evidence ladder CH00 hlm. 5. Tidak ada transaksi CASE-A yang diasumsikan sudah terjadi."
+  }
+ ],
+ "sources": [
+  {
+   "id": "SRC-CH01-01",
+   "org": "Kemenperin, BBSPJI Tekstil",
+   "title": "Bangun Sinergi, Menperin Optimistis Industri TPT Tetap Jadi Sektor Sunrise",
+   "url": "https://bbt.kemenperin.go.id/bangun-sinergi-menperin-optimistis-industri-tpt-tetap-jadi-sektor-sunrise/",
+   "use": "Pertumbuhan TPT 2025 3,55% yoy; ekspor US$12,08 mlr. Konteks sektor saja.",
+   "status": "NEEDS_RECHECK",
+   "accessed": "2026-12-17 (penulis naskah V01; belum diverifikasi ulang)"
+  },
+  {
+   "id": "SRC-CH01-02",
+   "org": "Kemenperin, Ditjen IKMA",
+   "title": "Kemenperin Perkuat Ekosistem Industri Pendukung Gaya Hidup Aktif dan Sehat",
+   "url": "https://ikm.kemenperin.go.id/kemenperin-perkuat-ekosistem-industri-pendukung-gaya-hidup-aktif-dan-sehat",
+   "use": "Data BPS dikutip kementerian: ekspor pakaian jadi 2024 US$7,08 mlr, 2025 US$7,27 mlr. Atribusi sekunder; tabel primer BPS belum diperiksa.",
+   "status": "NEEDS_RECHECK",
+   "accessed": "2026-12-17 (penulis naskah V01)"
+  },
+  {
+   "id": "SRC-CH01-03",
+   "org": "Kemenperin, BBSPJI Tekstil",
+   "title": "Menperin Resmikan Gedung BPIFK, Perkuat Daya Saing Industri Fesyen dan Kriya",
+   "url": "https://bbt.kemenperin.go.id/menperin-resmikan-gedung-bpifk-perkuat-daya-saing-industri-fesyen-dan-kriya/",
+   "use": "1.825 sentra IKM fesyen (data 2025, Ditjen IKMA). Bukan jumlah usaha.",
+   "status": "NEEDS_RECHECK",
+   "accessed": "2026-12-17 (penulis naskah V01)"
+  },
+  {
+   "id": "SRC-CH01-04",
+   "org": "BPS",
+   "title": "Statistik E-Commerce 2024",
+   "url": "https://www.bps.go.id/id/publication/2025/11/28/647323224ecc656c2933571b/e-commerce-statistics-2024.html",
+   "use": "Cakupan publikasi saja; tidak ada klaim angka.",
+   "status": "NEEDS_RECHECK",
+   "accessed": "2026-12-17 (penulis naskah V01)"
+  },
+  {
+   "id": "SRC-CH01-05",
+   "org": "OpenStax",
+   "title": "Principles of Accounting Vol. 2 §3.1 Contribution margin",
+   "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-1-explain-contribution-margin-and-calculate-contribution-margin-per-unit-contribution-margin-ratio-and-total-contribution-margin",
+   "use": "Konsep kontribusi.",
+   "status": "NEEDS_RECHECK",
+   "accessed": "2026-12-17 (penulis naskah V01)"
+  },
+  {
+   "id": "SRC-CH01-06",
+   "org": "OpenStax",
+   "title": "Principles of Accounting Vol. 2 §3.2 Break-even point",
+   "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-2-calculate-a-break-even-point-in-units-and-dollars",
+   "use": "Rumus break-even dan target laba.",
+   "status": "NEEDS_RECHECK",
+   "accessed": "2026-12-17 (penulis naskah V01)"
+  }
+ ],
+ "corrections": [
+  {
+   "id": "COR-CH01-01",
+   "page": 7,
+   "ref": "XC-06",
+   "change": "Headline “Lo nggak harus punya brand untuk mulai menghasilkan dari fashion” diganti agar tidak mengulang headline CH00 hlm. 1."
+  },
+  {
+   "id": "COR-CH01-02",
+   "page": "8–16",
+   "ref": "DL-001 / konvensi CH06",
+   "change": "Kicker berbahasa Inggris dari naskah dipertahankan; judul halaman berbahasa Indonesia ditambahkan (naskah hanya punya kicker)."
+  },
+  {
+   "id": "COR-CH01-03",
+   "page": 10,
+   "ref": "DL-001",
+   "change": "Takeaway “Start with the business model, not the logo.” → “Mulai dari model bisnis, bukan dari logo.”"
+  },
+  {
+   "id": "COR-CH01-04",
+   "page": 14,
+   "ref": "DL-016",
+   "change": "Alokasi tes 20 unit (barang, biaya tetap, biaya jual, cadangan) dan skenario 8/20 unit dipersingkat jadi satu kalimat + rujukan CH07 hlm. 93."
+  },
+  {
+   "id": "COR-CH01-05",
+   "page": 14,
+   "ref": "DL-016",
+   "change": "Contoh kapasitas waktu (600 menit, 12 menit/order, 20 order) dipindah ke halaman rumah CH02 hlm. 25–26; di sini satu kalimat + rujukan."
+  },
+  {
+   "id": "COR-CH01-06",
+   "page": 15,
+   "ref": "DL-016 / DL-017",
+   "change": "Preview CASE-C dipersingkat, label “sebelum optimasi”/“kanonik”, rujukan CH11 hlm. 146."
+  },
+  {
+   "id": "COR-CH01-07",
+   "page": 16,
+   "ref": "DL-016",
+   "change": "Contoh kartu CASE-A: cadangan Rp320.000 dihapus (alokasi ada di CH07); kode E01 dipertahankan dan dirujuk ke evidence ladder CH00 hlm. 5."
+  },
+  {
+   "id": "COR-CH01-08",
+   "page": 16,
+   "ref": "DL-001",
+   "change": "Judul “Make your opportunity measurable.” → “Bikin peluang lo bisa diukur.”"
+  },
+  {
+   "id": "COR-CH01-09",
+   "page": 8,
+   "ref": "XC-02",
+   "change": "Semua sumber eksternal ditampilkan berstatus NEEDS_RECHECK; angka makro tidak diubah."
+  },
+  {
+   "id": "COR-CH01-10",
+   "page": 9,
+   "ref": "XC-15",
+   "change": "Copy-fitting; pemetaan model ke tahap value chain ditambahkan sebagai ringkasan dari teks naskah."
+  }
+ ]
+}

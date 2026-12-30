@@ -1,0 +1,87 @@
+{
+ "schema": "CLARITY-CONTENT-1.0",
+ "version": "SHARED-V01",
+ "status": "Shared blocks for all chapters. tools_access is a verbatim copy of the approved CH06 V02 block (DL-011, DL-012, DL-022); the build fails if they diverge.",
+ "tools_access": {
+  "url": "https://claritylab.id/register",
+  "label": "Daftar akun Clarity Lab",
+  "note": "Satu akun untuk VCP, PCC dan DE. Daftar dengan email yang sama dengan email pembelian, lalu kirim konfirmasi via WhatsApp; aktivasi ketiga tools saat ini dilakukan manual oleh tim Clarity Lab.",
+  "decision": "DL-011",
+  "steps": [
+   "Daftar akun di claritylab.id/register dengan email yang sama dengan email pembelian.",
+   "Kirim konfirmasi registrasi via WhatsApp ke 0857-9724-5448 dengan format di bawah.",
+   "Tim Clarity Lab mengaktifkan VCP, PCC dan DE secara manual untuk akun tersebut."
+  ],
+  "confirm": {
+   "channel": "whatsapp",
+   "number": "6285797245448",
+   "display": "0857-9724-5448",
+   "template": [
+    "Halo Clarity Lab, saya sudah daftar akun di claritylab.id untuk aktivasi produk.",
+    "Nama: ",
+    "Email akun (sama dengan email pembelian): ",
+    "No. order (jika ada): ",
+    "Produk: The Fashion Business Playbook 2027",
+    "Tambahan: Bump 01 tools 30 hari / Bump 02 Playbook App / tidak ada"
+   ],
+   "url": "https://wa.me/6285797245448?text=Halo%20Clarity%20Lab%2C%20saya%20sudah%20daftar%20akun%20di%20claritylab.id%20untuk%20aktivasi%20produk.%0ANama%3A%20%0AEmail%20akun%20%28sama%20dengan%20email%20pembelian%29%3A%20%0ANo.%20order%20%28jika%20ada%29%3A%20%0AProduk%3A%20The%20Fashion%20Business%20Playbook%202027%0ATambahan%3A%20Bump%2001%20tools%2030%20hari%20/%20Bump%2002%20Playbook%20App%20/%20tidak%20ada"
+  }
+ },
+ "access_short": "Paket utama termasuk akses VCP, PCC dan DE selama 14 hari sejak aktivasi (30 hari total dengan Bump 01). Daftar dan kirim konfirmasi paling lambat hari ke-30, dihitung dari tanggal pembayaran sebagai hari ke-1. PDF dan lima kit tetap bisa dipakai manual tanpa aplikasi.",
+ "stages": [
+  [
+   "CF01",
+   "DISCOVER"
+  ],
+  [
+   "CF02",
+   "DEFINE"
+  ],
+  [
+   "CF03",
+   "DEVELOP"
+  ],
+  [
+   "CF04",
+   "CALCULATE"
+  ],
+  [
+   "CF05",
+   "VALIDATE"
+  ],
+  [
+   "CF06",
+   "LAUNCH"
+  ],
+  [
+   "CF07",
+   "GROW"
+  ]
+ ],
+ "paths": [
+  {
+   "code": "A",
+   "name": "START SMALL"
+  },
+  {
+   "code": "B",
+   "name": "BUILD YOUR BRAND"
+  },
+  {
+   "code": "C",
+   "name": "GROW YOUR PROFIT"
+  }
+ ],
+ "parts": {
+  "I": "PART I — The Income Opportunity",
+  "II": "PART II — Build the Product",
+  "III": "PART III — Build the Profit",
+  "IV": "PART IV — Get the Sales",
+  "V": "PART V — Grow the Business"
+ },
+ "labels": {
+  "sim": "BUSINESS SIMULATION · FIKTIF",
+  "conceptual": "KONSEPTUAL — fitur aktual tools belum diaudit"
+ },
+ "parts_source": "TOC V02 (00_MASTER_STRATEGY)"
+}

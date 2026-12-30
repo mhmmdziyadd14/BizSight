@@ -1,0 +1,19 @@
+// Offline-first service worker for the Playbook App. Cache name changes whenever any file changes (tools/sync-app.mjs).
+importScripts('precache.js');
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(self.CL_CACHE).then((c) => c.addAll(self.CL_PRECACHE)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => (k.startsWith('cl-app-') || k.startsWith('cl-part1-')) && k !== self.CL_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  if (req.mode === 'navigate') {
+    // only the app entry ("./") is refreshed from navigations; other pages in scope (e.g. a staging portal) are never stored under the app key
+    const sp = new URL(self.registration.scope).pathname, pn = new URL(req.url).pathname; const isEntry = pn === sp || pn === sp + 'index.html'; // deploy: entry is index.html (Laravel turns "/playbook/" into "/playbook")
+    e.respondWith(fetch(req).then((r) => { if (isEntry && r.ok && !r.redirected) { const copy = r.clone(); caches.open(self.CL_CACHE).then((c) => c.put('./index.html', copy)); } return r; }).catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match('./index.html'))));
+    return;
+  }
+  e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req)));
+});

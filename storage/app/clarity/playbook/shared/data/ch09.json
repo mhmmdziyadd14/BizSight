@@ -1,0 +1,1694 @@
+{
+ "schema": "CLARITY-CONTENT-1.0",
+ "version": "CH09-V01.0",
+ "status": "BATCH B4 PROOF — editorial production from manuscript V01 with logged corrections; not approved for publication",
+ "data_ref": "04_INCOME_SIMULATIONS/06_INCOME_SIMULATION_MASTER_DATA_V01.json",
+ "formula_ref": "04_INCOME_SIMULATIONS/engine/clarity-calc.mjs",
+ "derived_from": "03_MASTER_CONTENT/PART_IV/CH09/25_CH09_GETTING_YOUR_FIRST_CUSTOMERS_MANUSCRIPT_V01.md",
+ "chapter": {
+  "id": "CH09",
+  "number": "09",
+  "part": "IV",
+  "title": "Getting Your First Customers",
+  "title_id": "Mendapatkan Customer Pertama",
+  "framework": [
+   "CF06"
+  ],
+  "stage": "LAUNCH",
+  "paths": [
+   "A",
+   "B",
+   "C"
+  ],
+  "page_range": [
+   117,
+   128
+  ],
+  "customer_question": "Bagaimana mendapatkan pembeli pertama?",
+  "output": "Offer sheet, listing, rencana eksperimen penjualan pertama dan Launch Report",
+  "kit": "KIT-04",
+  "next": {
+   "id": "CH10",
+   "title": "Selling & Marketing System",
+   "page": 129
+  }
+ },
+ "sections": [
+  {
+   "content_id": "CH09.01",
+   "title": "Customer pertama dan channel awal",
+   "short": "Customer & channel",
+   "pages": [
+    117,
+    118
+   ]
+  },
+  {
+   "content_id": "CH09.02",
+   "title": "Offer: manfaat, harga, bukti dan objection",
+   "short": "Offer",
+   "pages": [
+    119,
+    120
+   ]
+  },
+  {
+   "content_id": "CH09.03",
+   "title": "Validasi lewat konten, outreach dan penjualan langsung",
+   "short": "Konten & percakapan",
+   "pages": [
+    121,
+    122
+   ]
+  },
+  {
+   "content_id": "CH09.04",
+   "title": "Foto, listing dan trust signals",
+   "short": "Foto & listing",
+   "pages": [
+    123,
+    124
+   ]
+  },
+  {
+   "content_id": "CH09.05",
+   "title": "Eksperimen penjualan kecil: budget, metrik, fulfillment",
+   "short": "SIM22 sales test",
+   "pages": [
+    125,
+    126
+   ]
+  },
+  {
+   "content_id": "CH09.06",
+   "title": "Order, feedback, retur dan keputusan penjualan pertama",
+   "short": "Evaluasi & keputusan",
+   "pages": [
+    127,
+    128
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "id": "MOD-01A",
+   "sim": "SIM17",
+   "name": "Fashion Income Planner",
+   "page": 120,
+   "scope": "Hitung ulang target unit dengan kontribusi setelah diskon (P0, modul yang sama dengan CH01)"
+  }
+ ],
+ "pages": [
+  {
+   "page": 117,
+   "content_id": "CH09.01",
+   "layout": "T01",
+   "layout_name": "Chapter opener",
+   "opener": {
+    "photo": {
+     "asset": "PH16_backpack_gear",
+     "caption": "Foto ilustratif (CC0). Bukan produk CASE-A atau foto customer."
+    },
+    "headline": "Cari customer pertama, bukan semua customer.",
+    "intro": [
+     "Produk yang siap dijual belum tentu punya pembeli. Jangan mulai dengan mencoba menjangkau semua orang. Pilih satu kelompok calon customer dengan kebutuhan yang cukup jelas, lalu cari tempat mereka biasa mencari solusi.",
+     "Untuk phone lanyard CASE-A, hipotesis awalnya: pengguna smartphone yang sering bepergian dan ingin akses perangkat lebih praktis. Ini bukan kesimpulan riset pasar. Lo perlu menguji apakah kebutuhannya benar, produknya cocok, dan orang mau bayar {{A.price}}."
+    ],
+    "pull": "Satu use case, satu offer, satu kelompok."
+   },
+   "lower": {
+    "left": [
+     {
+      "type": "outputs",
+      "title": "Pisahkan tiga peran",
+      "items": [
+       "Pengguna: yang memakai produk",
+       "Pembeli: yang membayar (tas sekolah dipakai anak, dibeli orang tua)",
+       "Pengambil keputusan: bisa orang lain lagi, misalnya pengadaan perusahaan"
+      ]
+     },
+     {
+      "type": "outputs",
+      "title": "Bawa dari CH08",
+      "items": [
+       "Decision Memo dengan scope launch yang disetujui",
+       "Batas budget, batas rugi, test quantity dan tanggal review"
+      ]
+     }
+    ],
+    "right": [
+     {
+      "type": "toc"
+     },
+     {
+      "type": "outputs",
+      "title": "Output bab",
+      "items": [
+       "Hipotesis customer dan offer sheet",
+       "Listing dan rencana eksperimen penjualan (KIT-04)",
+       "Launch Report dan keputusan berikutnya"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "page": 118,
+   "content_id": "CH09.01",
+   "layout": "T10C",
+   "layout_name": "Customer & channel",
+   "kicker": "09.01 — START WHERE THE CUSTOMER ALREADY IS",
+   "title": "Mulai dari tempat customer sudah berada.",
+   "dek": "Channel bukan sekadar tempat memasang produk. Channel menentukan bagaimana customer menemukan, memahami, membeli dan menerima produk. Semua pilihan punya biaya dan keterbatasan.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Hipotesis customer pertama",
+       "rows": [
+        "Siapa calon pembeli",
+        "Situasi penggunaan",
+        "Alternatif yang dipakai sekarang",
+        "Alasan memilih produk ini",
+        "Bukti yang sudah ada",
+        "Channel yang bisa lo akses",
+        "Asumsi yang belum diuji"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "boxNavy",
+         "label": "JANGAN PILIH KARENA MUDAH",
+         "text": "Jangan memilih audiens hanya karena mudah dijangkau kalau mereka tidak punya kebutuhan yang relevan."
+        },
+        {
+         "type": "action",
+         "text": "Tentukan satu use case, satu offer dan satu kelompok untuk eksperimen awal."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Channel awal · tanpa benchmark platform",
+       "head": [
+        "Channel awal",
+        "Cara menguji",
+        "Yang dicatat"
+       ],
+       "rows": [
+        [
+         "Marketplace",
+         "Listing satu SKU dengan informasi lengkap",
+         "Visit, order, biaya, settlement"
+        ],
+        [
+         "Social / direct",
+         "Demo dan percakapan dengan calon pembeli yang relevan",
+         "Pertanyaan, klik, order, waktu pelayanan"
+        ],
+        [
+         "Offline",
+         "Demo atau penawaran lewat acara yang relevan",
+         "Interaksi, transaksi, biaya tempat"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "boxLine",
+       "col": "1/7",
+       "label": "CASE-A",
+       "text": "Mulai dengan satu channel utama dan satu jalur komunikasi pendukung. Pilihan final mengikuti observasi customer, bukan asumsi bahwa semua pengguna smartphone ada di platform tertentu."
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "SATU SUMBER PER ORDER",
+       "text": "Tentukan cara mencatat sumber order supaya transaksi tidak terhitung dua kali. Jangan sebar budget ke banyak channel sebelum bisa mengukur hasilnya."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/9",
+       "title": "Channel lo · isi",
+       "cls": "blank tall",
+       "head": [
+        "Peran",
+        "Channel",
+        "Cara menguji",
+        "Biaya yang dicatat"
+       ],
+       "rows": [
+        [
+         "Utama",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Pendukung",
+         "",
+         "",
+         ""
+        ]
+       ]
+      },
+      {
+       "type": "pull",
+       "col": "9/13",
+       "text": "Satu channel utama dulu."
+      }
+     ]
+    }
+   ],
+   "note": "Tidak ada satu channel yang selalu paling murah atau paling efektif. CASE-A fiktif."
+  },
+  {
+   "page": 119,
+   "content_id": "CH09.02",
+   "layout": "T09O",
+   "layout_name": "Offer canvas",
+   "kicker": "09.02 — BUILD AN OFFER, NOT JUST A PRODUCT",
+   "title": "Bangun offer, bukan cuma produk.",
+   "dek": "Offer menjawab alasan membeli sekarang, apa yang diterima, harga yang dibayar, dan apa yang terjadi setelah pembayaran.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 3,
+       "title": "Feature → benefit → proof · contoh hipotetis phone lanyard",
+       "items": [
+        {
+         "tag": "FEATURE",
+         "title": "Panjang bisa diatur",
+         "body": "Spesifikasi: apa yang dimiliki produk."
+        },
+        {
+         "tag": "BENEFIT",
+         "title": "Posisi perangkat bisa disesuaikan",
+         "body": "Hasil yang relevan buat pengguna."
+        },
+        {
+         "tag": "PROOF",
+         "title": "Rentang panjang hasil ukur",
+         "body": "Dasar klaim: tunjukkan pengukurannya.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "formulas",
+       "col": "1/13",
+       "items": [
+        [
+         "Kalimat offer",
+         "Untuk [customer] yang membutuhkan [use case], produk [nama] memberi [manfaat] lewat [fitur relevan], dengan [bukti], pada [harga dan ketentuan]."
+        ]
+       ],
+       "caption": "Sebutkan isi paket, varian, kompatibilitas, waktu pengiriman dan prosedur kalau ada masalah."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Offer sheet",
+       "rows": [
+        "Customer",
+        "Masalah",
+        "Fitur",
+        "Manfaat",
+        "Bukti",
+        "Harga bersih",
+        "Isi paket",
+        "Ketentuan",
+        "CTA"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "warn",
+         "label": "JANGAN KLAIM SEMUA PERANGKAT",
+         "text": "Jangan menyatakan kompatibilitas dengan semua perangkat tanpa pengujian."
+        },
+        {
+         "type": "warn",
+         "label": "RENDER = KONSEP",
+         "text": "Kalau foto masih render, labeli sebagai konsep. Kalau stok belum ada, jangan tulis ready stock."
+        },
+        {
+         "type": "pull",
+         "text": "Offer = produk + harga + bukti + ketentuan."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Contoh offer sheet CASE-A · draf, belum boleh terbit",
+       "cls": "tight",
+       "head": [
+        "Bagian",
+        "Isi draf",
+        "Status"
+       ],
+       "rows": [
+        [
+         "Customer",
+         "Pengguna smartphone yang sering bepergian",
+         "Hipotesis"
+        ],
+        [
+         "Fitur → manfaat",
+         "Panjang bisa diatur → posisi perangkat bisa disesuaikan",
+         "Perlu bukti"
+        ],
+        [
+         "Bukti",
+         "Rentang panjang hasil ukur",
+         "Isi setelah verifikasi"
+        ],
+        [
+         "Harga",
+         "{{A.price}}",
+         "Dari cost sheet"
+        ],
+        [
+         "Isi paket · ketentuan",
+         "Isi setelah konfirmasi",
+         "Belum"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Contoh hipotetis. Format lengkap offer sheet ada di KIT-04."
+  },
+  {
+   "page": 120,
+   "content_id": "CH09.02",
+   "layout": "T06O",
+   "layout_name": "Objections & discount",
+   "kicker": "09.02 — REMOVE THE REASONS NOT TO BUY",
+   "title": "Hilangkan alasan untuk tidak membeli.",
+   "dek": "Customer bisa paham manfaatnya tapi belum yakin soal ukuran, material atau cara retur. Objection tidak selalu soal harga. Catat pertanyaannya, lalu perbaiki informasi atau produk sebelum menawarkan diskon.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Objection hipotetis",
+       "head": [
+        "Pertanyaan customer",
+        "Respons yang bisa diuji"
+       ],
+       "rows": [
+        [
+         "Cocok dengan perangkat gue?",
+         "Daftar kompatibilitas yang sudah diperiksa, plus batasannya"
+        ],
+        [
+         "Seberapa panjang strap-nya?",
+         "Ukuran minimum/maksimum hasil ukur"
+        ],
+        [
+         "Kapan barang sampai?",
+         "Estimasi pengiriman dan status persediaan aktual"
+        ],
+        [
+         "Kenapa harganya segini?",
+         "Isi paket, manfaat dan bukti, tanpa klaim palsu"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/8",
+       "title": "Diskon bukan solusi universal · CASE-A",
+       "head": [
+        "",
+        "Tanpa diskon",
+        "Diskon {{D120.disc}}"
+       ],
+       "rows": [
+        [
+         "Harga",
+         "{{A.price}}",
+         "{{D120.price}}"
+        ],
+        [
+         "Kontribusi per unit",
+         "{{A.contribution}}",
+         "{{D120.contribution}}"
+        ],
+        [
+         "Break-even",
+         "{{A.be}} unit",
+         "{{D120.be}} unit"
+        ],
+        [
+         "Target laba {{A.target|w}}",
+         "{{A.targetUnits}} unit",
+         "{{D120.tu}} unit"
+        ]
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "boxNavy",
+         "label": "VOLUME HARUS NAIK",
+         "text": "Diskon {{D120.disc}} memotong kontribusi jadi {{D120.contribution}}. Untuk target yang sama, unit naik dari {{A.targetUnits}} ke {{D120.tu}}. Uji apakah tambahan volume benar-benar menutup penurunan itu."
+        },
+        {
+         "type": "warn",
+         "label": "ASUMSI",
+         "text": "Biaya lain dianggap tetap. Kalau fee berubah mengikuti harga, hitung ulang."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "module",
+       "col": "1/13",
+       "id": "MOD-01A",
+       "text": "Masukkan kontribusi setelah diskon lo sendiri; target unit dihitung dengan rumus yang sama."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Objection lo · isi",
+       "cls": "blank tall",
+       "head": [
+        "Pertanyaan customer",
+        "Seberapa sering muncul",
+        "Perbaikan informasi / produk",
+        "Bukti yang dibutuhkan"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-A fiktif, variasi diskon independen dari baseline. Dihitung engine (targetUnits, breakEvenUnits)."
+  },
+  {
+   "page": 121,
+   "content_id": "CH09.03",
+   "layout": "T09S",
+   "layout_name": "Demo storyboard",
+   "kicker": "09.03 — MAKE THE PRODUCT UNDERSTANDABLE",
+   "title": "Bikin produknya gampang dipahami.",
+   "dek": "Konten pertama tidak harus kelihatan seperti iklan mahal. Yang penting calon pembeli paham produknya dan alasan memakainya. Buat satu demo untuk satu situasi nyata.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 4,
+       "title": "Script 20 detik · contoh CASE-A",
+       "items": [
+        {
+         "tag": "0–3 DETIK",
+         "title": "Konteks",
+         "body": "Pengguna mengambil smartphone saat bepergian."
+        },
+        {
+         "tag": "3–10 DETIK",
+         "title": "Demonstrasi",
+         "body": "Cara memasang strap sesuai petunjuk produk."
+        },
+        {
+         "tag": "10–15 DETIK",
+         "title": "Detail yang bisa dicek",
+         "body": "Ukuran, material, batasan kompatibilitas."
+        },
+        {
+         "tag": "15–20 DETIK",
+         "title": "Ajakan",
+         "body": "Lihat spesifikasi dan harga.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "p",
+       "col": "1/7",
+       "texts": [
+        "Pakai sample aktual, atau beri label ilustrasi yang jelas. Buat tiga versi dengan offer yang sama: problem, demonstration dan detail proof, supaya lo bisa membandingkan responsnya.",
+        "Versi yang berbeda hanya di satu hal lebih mudah dibaca hasilnya daripada versi yang berbeda di semua hal."
+       ]
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "JANGAN MENGARANG MANFAAT",
+       "text": "Jangan menggambarkan produk sebagai pencegah pencurian atau jatuh tanpa bukti."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Rencana konten pertama",
+       "rows": [
+        "Angle",
+        "Hook",
+        "Scene",
+        "Proof",
+        "CTA",
+        "Channel",
+        "Tanggal",
+        "Metrik",
+        "Biaya produksi konten"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "boxLine",
+         "label": "BIAYA KONTEN",
+         "text": "Catat biaya produksi konten, termasuk waktu lo sendiri. Konten gratis jarang benar-benar gratis."
+        },
+        {
+         "type": "pull",
+         "text": "Satu demo, satu situasi nyata."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Contoh script ilustratif. Storyboard memakai sample aktual atau ilustrasi berlabel."
+  },
+  {
+   "page": 122,
+   "content_id": "CH09.03",
+   "layout": "T09C",
+   "layout_name": "Conversations",
+   "kicker": "09.03 — START REAL CONVERSATIONS",
+   "title": "Mulai percakapan yang nyata.",
+   "dek": "Penjualan langsung membantu lo mendengar alasan customer membeli atau menolak. Hubungi orang yang relevan lewat kanal yang mereka izinkan. Jangan kirim pesan massal tanpa persetujuan, dan jangan memaksa pembelian.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "boxLine",
+       "col": "1/8",
+       "label": "CONTOH PESAN PEMBUKA",
+       "text": "“Hai, gue lagi menguji aksesori untuk orang yang sering bepergian. Kalau relevan, boleh gue kirim detail produknya? Gue pengin tahu apakah cara pakainya sesuai kebutuhan lo.”"
+      },
+      {
+       "type": "list",
+       "col": "8/13",
+       "style": "boxchk",
+       "title": "Kalau mereka tertarik",
+       "items": [
+        "Kirim foto, harga, ukuran, stok dan ketentuan yang jelas",
+        "Kalau belum tertarik, tutup dengan sopan",
+        "Catat feedback tanpa menyebarkan data pribadi"
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "nodes",
+       "col": "1/13",
+       "title": "Enam status yang berbeda",
+       "items": [
+        [
+         "01",
+         "Percakapan"
+        ],
+        [
+         "02",
+         "Minat"
+        ],
+        [
+         "03",
+         "Pesanan"
+        ],
+        [
+         "04",
+         "Pembayaran"
+        ],
+        [
+         "05",
+         "Pemenuhan"
+        ],
+        [
+         "06",
+         "Retur"
+        ]
+       ],
+       "caption": "Respons positif belum penjualan. Hitung penjualan hanya dari status yang benar-benar terjadi."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Outreach log · isi",
+       "cls": "blank tall",
+       "head": [
+        "Tanggal",
+        "Segmen",
+        "Izin kontak",
+        "Pertanyaan / objection",
+        "Tindak lanjut",
+        "Hasil",
+        "Sumber order"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "pull",
+       "col": "1/13",
+       "text": "Respons positif belum penjualan."
+      }
+     ]
+    }
+   ],
+   "note": "Contoh pesan ilustratif. Ikuti aturan kanal dan perlindungan data yang berlaku."
+  },
+  {
+   "page": 123,
+   "content_id": "CH09.04",
+   "layout": "T09P",
+   "layout_name": "Product photography",
+   "kicker": "09.04 — PRODUCT PHOTOGRAPHY AS INFORMATION",
+   "title": "Foto produk adalah informasi pembelian.",
+   "dek": "Setiap foto menjawab satu pertanyaan. Pakai warna dan proporsi yang tidak menyesatkan. Foto konsep atau aset ilustrasi bukan bukti kualitas barang nyata.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "cls": "tight",
+       "title": "Shot list minimum",
+       "head": [
+        "#",
+        "Shot",
+        "Menjawab"
+       ],
+       "rows": [
+        [
+         "1",
+         "Hero depan",
+         "Bentuk produk"
+        ],
+        [
+         "2",
+         "Belakang / samping",
+         "Konstruksi dari sisi lain"
+        ],
+        [
+         "3",
+         "Detail material",
+         "Material dan komponen"
+        ],
+        [
+         "4",
+         "Fungsi",
+         "Cara pakai"
+        ],
+        [
+         "5",
+         "Ukuran dengan alat ukur",
+         "Skala yang bisa dicek"
+        ],
+        [
+         "6",
+         "Isi paket",
+         "Apa yang diterima"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "photo",
+       "col": "1/5",
+       "asset": "PH01_satchel",
+       "caption": "Contoh komposisi hero shot. Foto ilustratif CC0, bukan produk CASE-A."
+      },
+      {
+       "type": "photo",
+       "col": "5/9",
+       "asset": "PH02_bag_zipper",
+       "caption": "Contoh detail shot. Foto ilustratif CC0."
+      },
+      {
+       "type": "matrix",
+       "col": "9/13",
+       "cls": "tight",
+       "title": "Tambahan per kategori",
+       "head": [
+        "Kategori",
+        "Tambahkan"
+       ],
+       "rows": [
+        [
+         "Apparel",
+         "Fit dan ukuran"
+        ],
+        [
+         "Footwear",
+         "Outsole, panduan ukuran"
+        ],
+        [
+         "Tas",
+         "Bukaan, kompartemen"
+        ],
+        [
+         "Aksesori",
+         "Attachment, kompatibilitas"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/7",
+       "label": "HAK PAKAI",
+       "text": "Pakai aset sendiri atau berlisensi, dan minta izin model kalau diperlukan."
+      },
+      {
+       "type": "boxLine",
+       "col": "7/13",
+       "label": "LIFESTYLE & PACKAGING",
+       "text": "Lifestyle shot menunjukkan konteks; packaging shot menjelaskan isi paket. Keduanya pelengkap, bukan pengganti foto fungsi dan ukuran."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Shot list lo · isi",
+       "cls": "blank",
+       "head": [
+        "Shot",
+        "Sudah ada?",
+        "Nama file",
+        "Hak pakai / izin",
+        "Catatan"
+       ],
+       "rows": [
+        [
+         "Hero depan",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Belakang / samping",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Detail material",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Fungsi",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Ukuran · isi paket",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Foto di halaman ini contoh jenis shot, bukan bukti produk."
+  },
+  {
+   "page": 124,
+   "content_id": "CH09.04",
+   "layout": "T09L",
+   "layout_name": "Listing",
+   "kicker": "09.04 — BUILD A LISTING THAT ANSWERS QUESTIONS",
+   "title": "Listing yang menjawab pertanyaan.",
+   "dek": "Judul: kategori + fitur yang relevan + varian, tanpa klaim yang tidak bisa dicek. Foto pertama menunjukkan barang yang dijual. Deskripsi menjelaskan manfaat, spesifikasi, ukuran, isi paket, cara pakai, kompatibilitas, batasan, status stok dan ketentuan transaksi.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "cls": "tight",
+       "title": "Struktur listing CASE-A · fiktif, belum boleh terbit",
+       "head": [
+        "Bagian",
+        "Isi",
+        "Status"
+       ],
+       "rows": [
+        [
+         "Judul",
+         "Urban Phone Lanyard",
+         "Draf"
+        ],
+        [
+         "Harga",
+         "{{A.price}}",
+         "Dari cost sheet"
+        ],
+        [
+         "Spesifikasi panjang & material",
+         "Isi setelah verifikasi",
+         "Belum"
+        ],
+        [
+         "Kompatibilitas",
+         "Isi setelah pengujian",
+         "Belum"
+        ],
+        [
+         "Isi paket",
+         "Isi setelah konfirmasi",
+         "Belum"
+        ],
+        [
+         "Pengiriman",
+         "Sesuai stok aktual",
+         "Belum"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "list",
+       "col": "1/7",
+       "style": "boxchk",
+       "title": "Cek sebelum publikasi",
+       "items": [
+        "Tidak ada placeholder yang ikut terbit",
+        "Total biaya checkout benar",
+        "Varian benar",
+        "Jalur pembayaran jalan",
+        "Konfirmasi pesanan terkirim",
+        "Customer tahu cara minta bantuan"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "7/13",
+       "blocks": [
+        {
+         "type": "boxNavy",
+         "label": "TRUST SIGNALS",
+         "text": "Identitas bisnis yang jelas, informasi yang konsisten, bukti yang sah, dan cara menghubungi penjual."
+        },
+        {
+         "type": "warn",
+         "label": "TANPA TESTIMONI FIKTIF",
+         "text": "Jangan membuat testimoni fiktif atau memakai ulasan produk lain."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "boxLine",
+       "col": "1/13",
+       "label": "CEK SUMBER RESMI",
+       "text": "Ketentuan platform dan perlindungan konsumen perlu diperiksa di sumber resmi yang berlaku sebelum publikasi. Buku ini tidak mencantumkan aturan platform tertentu."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Listing lo · isi",
+       "cls": "blank",
+       "head": [
+        "Bagian",
+        "Isi",
+        "Sumber verifikasi"
+       ],
+       "rows": [
+        [
+         "Judul",
+         "",
+         ""
+        ],
+        [
+         "Spesifikasi, ukuran, kompatibilitas",
+         "",
+         ""
+        ],
+        [
+         "Isi paket, stok, pengiriman",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Listing anotasi fiktif. Tidak ada screenshot platform."
+  },
+  {
+   "page": 125,
+   "content_id": "CH09.05",
+   "layout": "T06E",
+   "layout_name": "SIM22 sales test",
+   "kicker": "09.05 — SIM22: DESIGN THE FIRST SALES TEST",
+   "title": "Rancang tes penjualan pertama.",
+   "dek": "CASE-A: modal {{A.capital|w}}, {{A.qty}} unit stok dengan biaya {{A.stockCost|w}}, biaya tetap {{A.fixed}}, budget biaya jual {{D06.A.sellBudget}}, reserve {{D06.A.reserve}}. Alokasi lengkap di hlm. 93.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "chain",
+       "col": "1/13",
+       "items": [
+        {
+         "label": "Fee channel",
+         "token": "A.sell.channel_fee"
+        },
+        {
+         "label": "Acquisition",
+         "token": "A.sell.acquisition"
+        },
+        {
+         "label": "Handling",
+         "token": "A.sell.handling"
+        },
+        {
+         "label": "Biaya jual per unit",
+         "token": "A.selling",
+         "hi": true
+        }
+       ],
+       "caption": "Budget biaya jual {{D06.A.sellBudget}} = {{A.qty}} × {{A.selling}}. Iklan di luar angka ini butuh revisi model."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/7",
+       "label": "TUJUANNYA BELAJAR",
+       "text": "Tujuan eksperimen bukan mencapai target {{A.targetUnits}} unit dalam batch {{A.qty}}. Tujuannya mengetahui apakah offer, channel, kualitas dan kontribusi bisa diuji dalam batas risiko yang sudah ditetapkan."
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "IKLAN DIBAYAR DI DEPAN",
+       "text": "Kalau iklan dibayar di awal, pakai pengeluaran aktual walaupun order nol. Jangan anggap biaya akuisisi selalu ikut penjualan."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Rencana tes penjualan",
+       "rows": [
+        "SKU (satu)",
+        "Offer (satu)",
+        "Channel utama (satu)",
+        "Periode eksperimen",
+        "Batas belanja",
+        "Kriteria evaluasi, ditulis sebelum tes",
+        "Stok dan fulfillment terkonfirmasi",
+        "Tanggal review"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "boxLine",
+         "label": "CONTOH AMBANG BELAJAR",
+         "text": "Periksa minimal 5 percakapan yang relevan dan semua transaksi yang terjadi. Ini contoh ambang belajar, bukan benchmark."
+        },
+        {
+         "type": "action",
+         "text": "Eksekusi hanya setelah keputusan CF05 (CH08) sesuai scope."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "pull",
+       "col": "1/13",
+       "text": "Batas risiko ditulis sebelum tes, bukan sesudahnya."
+      }
+     ]
+    }
+   ],
+   "note": "SIM22 · BUSINESS SIMULATION · CASE-A fiktif. Rincian biaya jual dari data master."
+  },
+  {
+   "page": 126,
+   "content_id": "CH09.05",
+   "layout": "T06M",
+   "layout_name": "SIM22 results",
+   "kicker": "09.05 — MEASURE THE TEST, INCLUDING UNSOLD STOCK",
+   "title": "Ukur hasilnya, termasuk stok yang belum terjual.",
+   "dek": "Asumsi: semua penerimaan dan pembayaran selesai, biaya jual tetap per unit, tidak ada transaksi lain. Ini bukan forecast. Break-even {{A.be}} unit.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "testBatch",
+       "id": "VIS-CH09-10",
+       "caption": "Dua skenario pertama masih rugi walau kas akhir positif."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "head": [
+        "Skenario CASE-A",
+        "{{A.cons.sold}} terjual",
+        "{{A.base.sold}} terjual",
+        "{{A.up.sold}} terjual"
+       ],
+       "rows": [
+        [
+         "Pendapatan",
+         "{{A.cons.revenue}}",
+         "{{A.base.revenue}}",
+         "{{A.up.revenue}}"
+        ],
+        [
+         "Kontribusi",
+         "{{A.cons.contribution}}",
+         "{{A.base.contribution}}",
+         "{{A.up.contribution}}"
+        ],
+        [
+         "Laba operasional",
+         "{{A.cons.profit}}",
+         "{{A.base.profit}}",
+         "{{A.up.profit}}"
+        ],
+        [
+         "Kas akhir",
+         "{{A.cons.cash}}",
+         "{{A.base.cash}}",
+         "{{A.up.cash}}"
+        ],
+        [
+         "Sisa stok (nilai biaya)",
+         "{{A.cons.stock}}",
+         "{{A.base.stock}}",
+         "{{A.up.stock}}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/7",
+       "label": "KAS BUKAN LABA",
+       "text": "Skenario {{A.base.sold}} unit menyisakan kas {{A.base.cash|w}} tapi rugi {{A.base.profit}}. Jangan anggap stok tersisa sebagai laba."
+      },
+      {
+       "type": "list",
+       "col": "7/13",
+       "style": "qual",
+       "title": "Catat setiap order",
+       "items": [
+        "ID, tanggal, channel, SKU, unit",
+        "Harga bersih, fee, alokasi akuisisi",
+        "Status pembayaran, fulfillment, retur / refund, settlement"
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Order log · isi",
+       "cls": "blank",
+       "head": [
+        "Order ID",
+        "Tanggal",
+        "Channel",
+        "Unit",
+        "Harga bersih",
+        "Bayar",
+        "Kirim",
+        "Retur"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "SIM22 · BUSINESS SIMULATION · semua angka dari data master CASE-A, dicek ulang engine."
+  },
+  {
+   "page": 127,
+   "content_id": "CH09.06",
+   "layout": "T09F",
+   "layout_name": "Feedback loop",
+   "kicker": "09.06 — LEARN FROM EVERY ORDER AND RETURN",
+   "title": "Belajar dari setiap order dan retur.",
+   "dek": "Jangan berhenti mencatat setelah customer membayar. Periksa apakah barang benar-benar dikirim, diterima, sesuai ekspektasi dan tidak memicu komplain yang berulang.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "nodes",
+       "col": "1/13",
+       "title": "Dari feedback ke tindakan",
+       "items": [
+        [
+         "01",
+         "Catat feedback"
+        ],
+        [
+         "02",
+         "Cek produk & informasi"
+        ],
+        [
+         "03",
+         "Catat biaya penyelesaian"
+        ],
+        [
+         "04",
+         "Putuskan: revisi listing / tahan varian"
+        ],
+        [
+         "05",
+         "Review hasilnya"
+        ]
+       ],
+       "caption": "Pisahkan opini individual dari pola yang perlu diuji. Jangan hapus feedback yang bertentangan dengan hipotesis awal."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Log feedback · baris pertama contoh hipotetis",
+       "cls": "tall",
+       "head": [
+        "Tanggal",
+        "Order ID",
+        "Masalah",
+        "Sumber masalah",
+        "Biaya penyelesaian",
+        "Tindakan",
+        "Status"
+       ],
+       "rows": [
+        [
+         "—",
+         "—",
+         "Ukuran attachment tidak cocok",
+         "Produk / informasi kompatibilitas?",
+         "Catat aktual",
+         "Cek, lalu revisi listing atau tahan varian",
+         "Terbuka"
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/7",
+       "label": "KALAU ADA REFUND",
+       "text": "Koreksi pendapatan, biaya, kas dan persediaan berdasarkan kondisi barang. Stok rusak tidak otomatis kembali ke persediaan siap jual."
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "JANGAN HITUNG DUA KALI",
+       "text": "Jangan kurangi refund dua kali: sebagai pengurang pendapatan dan sebagai biaya penuh yang sama. Review kebijakan dan kewajiban yang berlaku."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/9",
+       "title": "Rekonsiliasi stok · isi",
+       "cls": "blank tall",
+       "head": [
+        "Diterima",
+        "Dikirim",
+        "Kembali",
+        "Rusak",
+        "Tersedia",
+        "Selisih"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      },
+      {
+       "type": "action",
+       "col": "9/13",
+       "text": "Diterima harus sama dengan dikirim + kembali + rusak + tersedia. Selisih bukan nol? Cari penyebabnya dulu."
+      }
+     ]
+    }
+   ],
+   "note": "Contoh hipotetis. Format log ada di KIT-04."
+  },
+  {
+   "page": 128,
+   "content_id": "CH09.06",
+   "layout": "T09R",
+   "layout_name": "Launch report",
+   "cls": "paper",
+   "kicker": "09.06 — YOUR FIRST SALES DECISION",
+   "title": "Keputusan penjualan pertama lo.",
+   "dek": "Isi Launch Report setelah periode tes selesai. Tidak ada persetujuan otomatis karena satu batch habis terjual.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "record",
+       "col": "1/8",
+       "title": "Launch Report · KIT-04",
+       "fields": [
+        "Project / SKU · periode · channel",
+        "Offer / versi",
+        "Batas biaya · pengeluaran aktual",
+        "Order dibayar · unit terkirim",
+        "Net revenue · kontribusi",
+        "Laba operasional",
+        "Kas dan kewajiban",
+        "Stok siap jual · retur",
+        "Bukti · counterevidence",
+        "Masalah utama",
+        "Eksperimen berikutnya",
+        "Owner · tanggal review"
+       ],
+       "decision": [
+        "GO",
+        "REVISE",
+        "HOLD",
+        "STOP"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "boxLine",
+         "label": "GO = EKSPERIMEN BERIKUTNYA",
+         "text": "GO hanya untuk eksperimen berikutnya dalam scope yang sudah dinilai, bukan izin untuk memperbesar semuanya."
+        },
+        {
+         "type": "pull",
+         "text": "Transaksi pertama bukan garis finis."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "decisions",
+       "col": "1/13",
+       "items": [
+        [
+         "GO",
+         "Lanjut ke eksperimen berikutnya dalam scope",
+         "Tes channel kedua dengan budget yang sama."
+        ],
+        [
+         "REVISE",
+         "Offer, produk atau economics perlu diubah",
+         "Perbaiki info kompatibilitas di listing."
+        ],
+        [
+         "HOLD",
+         "Bukti, kualitas, kas atau fulfillment belum siap",
+         "Tunggu stok pengganti varian bermasalah."
+        ],
+        [
+         "STOP",
+         "Risiko tidak bisa diterima",
+         "Kontribusi negatif setelah biaya aktual."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "next",
+       "col": "1/13",
+       "text": "Dari satu tes ke sistem: channel, konten, iklan dan metrik yang bisa diulang setiap minggu."
+      }
+     ]
+    }
+   ],
+   "note": "Transaksi pertama adalah bukti untuk memperbaiki keputusan berikutnya."
+  }
+ ],
+ "sources": [],
+ "corrections": [
+  {
+   "id": "COR-CH09-01",
+   "page": 117,
+   "ref": "XC-15",
+   "change": "Halaman 117 dijadikan opener; pembedaan pengguna / pembeli / pengambil keputusan jadi daftar. Worksheet hipotesis customer dipindah ke hlm. 118."
+  },
+  {
+   "id": "COR-CH09-02",
+   "page": 120,
+   "ref": "Engine CALC-1.1.0",
+   "change": "Variasi diskon CASE-A (kontribusi 30.000, target 117 unit) dihitung engine; break-even setelah diskon (17 unit) ditambahkan sebagai baris perbandingan, dari rumus yang sama."
+  },
+  {
+   "id": "COR-CH09-03",
+   "page": 120,
+   "ref": "XC-14 / brief §17",
+   "change": "Halaman 120 jadi mount Income Planner (MOD-01A, P0). Sell-through calculator dan sales log interaktif yang disebut spesifikasi manuskrip tidak dibuat (di luar P0, butuh persetujuan)."
+  },
+  {
+   "id": "COR-CH09-04",
+   "page": 125,
+   "ref": "DL-016",
+   "change": "Alokasi modal CASE-A tidak diulang lengkap; rujuk ke hlm. 93. Rincian biaya jual per unit (12.000 + 10.000 + 2.000) ditampilkan dari data master."
+  },
+  {
+   "id": "COR-CH09-05",
+   "page": 126,
+   "ref": "Editorial notes VIS-CH09-10",
+   "change": "Tabel SIM22 memakai skenario CASE-A dari data master; header diterjemahkan. VIS-CH09-10 dibuat sebagai diagram vektor original dari engine."
+  },
+  {
+   "id": "COR-CH09-06",
+   "page": "121, 123",
+   "ref": "Pedoman aset",
+   "change": "Storyboard dan contoh shot memakai teks dan foto stok CC0 berlabel ilustratif; tidak ada foto produk CASE-A atau screenshot platform."
+  },
+  {
+   "id": "COR-CH09-07",
+   "page": "117, 123",
+   "ref": "X9",
+   "change": "Opener memakai foto CC0 baru PH16_backpack_gear (StockSnap via Openverse). Foto final masih menunggu X9."
+  }
+ ]
+}

@@ -25,16 +25,20 @@
         .badge-vcp { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
         .badge-pcc { background: #fdf2f8; color: #db2777; border: 1px solid #fbcfe8; }
         .badge-de { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+        .badge-pwa { background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa; }
+        .badge-beta { background: #f5f3ff; color: #7c3aed; border: 1px solid #ddd6fe; }
         
         .dark .badge-vcp { background: rgba(37, 99, 235, 0.1); color: #60a5fa; border-color: rgba(37, 99, 235, 0.2); }
         .dark .badge-pcc { background: rgba(219, 39, 119, 0.1); color: #f472b6; border-color: rgba(219, 39, 119, 0.2); }
         .dark .badge-de { background: rgba(22, 163, 74, 0.1); color: #4ade80; border-color: rgba(22, 163, 74, 0.2); }
+        .dark .badge-pwa { background: rgba(249, 115, 22, 0.12); color: #fb923c; border-color: rgba(249, 115, 22, 0.25); }
+        .dark .badge-beta { background: rgba(124, 58, 237, 0.12); color: #a78bfa; border-color: rgba(124, 58, 237, 0.25); }
 
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         .fade-in-up { animation: fadeInUp 0.5s ease-out; }
     </style>
 
-    <div class="py-10 bg-gray-50 dark:bg-navy-950 min-h-screen transition-colors duration-500" x-data="{ editModal: false, selectedUser: {id: null, name: '', email: '', phone: '', created_at: '', products_html: '', accesses: []} }">
+    <div class="py-10 bg-gray-50 dark:bg-navy-950 min-h-screen transition-colors duration-500" x-data="{ editModal: false, selectedUser: {id: null, name: '', email: '', phone: '', created_at: '', products_html: '', accesses: {}, playbook: {pwa_2027: 'none', beta7: 'keep', beta7_state: 'none', beta7_exists: false, beta7_date: '', beta7_last_day: ''}} }">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <!-- Header -->
@@ -89,6 +93,13 @@
                                             <div class="flex flex-wrap gap-2">
                                                 @php
                                                     $userFeatures = $user->accesses->pluck('feature_code')->map(fn($f) => strtolower($f))->toArray();
+                                                    $pbInfo = $playbookGrantsByUser[(string) $user->id] ?? [
+                                                        'pwa_active' => false,
+                                                        'beta_state' => 'none',
+                                                        'beta_exists' => false,
+                                                        'beta_date' => now()->setTimezone('Asia/Jakarta')->toDateString(),
+                                                        'beta_last_day' => '',
+                                                    ];
                                                     $productsHtml = '';
                                                     if (in_array('vcp', $userFeatures)) {
                                                         $productsHtml .= "<span class='badge-feature badge-vcp'>Visual Pack</span>";
@@ -99,8 +110,14 @@
                                                     if (in_array('de', $userFeatures)) {
                                                         $productsHtml .= "<span class='badge-feature badge-de'>Decision Eng</span>";
                                                     }
+                                                    if ($pbInfo['pwa_active']) {
+                                                        $productsHtml .= "<span class='badge-feature badge-pwa'>Playbook App</span>";
+                                                    }
+                                                    if (in_array($pbInfo['beta_state'], ['active', 'scheduled'])) {
+                                                        $productsHtml .= "<span class='badge-feature badge-beta'>Beta 7D</span>";
+                                                    }
                                                 @endphp
-                                                @if(empty($userFeatures))
+                                                @if(empty($userFeatures) && !$pbInfo['pwa_active'] && !in_array($pbInfo['beta_state'], ['active', 'scheduled']))
                                                     <span class="text-[10px] text-gray-300 dark:text-gray-600 italic font-bold">No Purchases</span>
                                                 @else
                                                     {!! $productsHtml !!}
@@ -113,7 +130,7 @@
                                                     $trials = $user->accesses->where('is_trial', true);
                                                     $lifetimes = $user->accesses->where('is_trial', false);
                                                 @endphp
-                                                @if($trials->isEmpty() && $lifetimes->isEmpty())
+                                                @if($trials->isEmpty() && $lifetimes->isEmpty() && !$pbInfo['pwa_active'] && $pbInfo['beta_state'] === 'none')
                                                     <span class="text-xs text-gray-400 font-bold">-</span>
                                                 @else
                                                     @if($lifetimes->isNotEmpty())
@@ -124,6 +141,26 @@
                                                             <span class="text-navy dark:text-white font-bold">
                                                                 {{ $lifetimes->count() >= 3 ? 'Full Bundle' : $lifetimes->pluck('feature_code')->map(fn($c) => strtoupper($c))->implode(', ') }}
                                                             </span>
+                                                        </div>
+                                                    @endif
+                                                    @if($pbInfo['pwa_active'])
+                                                        <div class="flex items-center gap-1.5 text-xs">
+                                                            <span class="font-black uppercase tracking-wider text-[10px] text-orange-500">PWA:</span>
+                                                            <span class="text-navy dark:text-white font-bold">Full App</span>
+                                                        </div>
+                                                    @endif
+                                                    @if($pbInfo['beta_state'] !== 'none')
+                                                        <div class="flex items-center gap-1.5 text-xs">
+                                                            <span class="font-black uppercase tracking-wider text-[10px] {{ in_array($pbInfo['beta_state'], ['active','scheduled']) ? 'text-purple-500' : 'text-gray-400' }}">BETA7:</span>
+                                                            @if($pbInfo['beta_state'] === 'expired')
+                                                                <span class="text-red-500 font-bold">Expired</span>
+                                                            @elseif($pbInfo['beta_state'] === 'revoked')
+                                                                <span class="text-gray-400 font-bold">Revoked</span>
+                                                            @elseif($pbInfo['beta_state'] === 'scheduled')
+                                                                <span class="text-navy dark:text-white font-bold">Mulai {{ \Carbon\Carbon::parse($pbInfo['beta_date'])->format('d M Y') }}</span>
+                                                            @else
+                                                                <span class="text-navy dark:text-white font-bold">s/d {{ \Carbon\Carbon::parse($pbInfo['beta_last_day'])->format('d M Y') }}</span>
+                                                            @endif
                                                         </div>
                                                     @endif
                                                     @foreach($trials as $trial)
@@ -172,6 +209,14 @@
                                                 }
                                             }
                                             $accessesJson = json_encode($featureMap);
+                                            $playbookJson = json_encode([
+                                                'pwa_2027' => $pbInfo['pwa_active'] ? 'active' : 'none',
+                                                'beta7' => 'keep',
+                                                'beta7_state' => $pbInfo['beta_state'],
+                                                'beta7_exists' => $pbInfo['beta_exists'],
+                                                'beta7_date' => $pbInfo['beta_date'],
+                                                'beta7_last_day' => $pbInfo['beta_last_day'],
+                                            ]);
                                         @endphp
                                         <td class="px-8 py-6 text-right">
                                             <button @click="selectedUser = {
@@ -181,7 +226,8 @@
                                                         phone: {{ json_encode($user->phone ?? '') }},
                                                         created_at: {{ json_encode($user->created_at->format('d M Y H:i')) }},
                                                         products_html: {{ json_encode($productsHtml) }},
-                                                        accesses: {{ $accessesJson }}
+                                                        accesses: {{ $accessesJson }},
+                                                        playbook: {{ $playbookJson }}
                                                     }; editModal = true" 
                                                     class="bg-navy-900 dark:bg-navy-800 text-white text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-xl hover:bg-black transition-all">
                                                 Edit

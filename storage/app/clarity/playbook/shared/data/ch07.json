@@ -1,0 +1,1941 @@
+{
+ "schema": "CLARITY-CONTENT-1.0",
+ "version": "CH07-V01.0",
+ "status": "BATCH B3 PROOF — editorial production from manuscript V01 with logged corrections; not approved for publication",
+ "data_ref": "04_INCOME_SIMULATIONS/06_INCOME_SIMULATION_MASTER_DATA_V01.json",
+ "formula_ref": "04_INCOME_SIMULATIONS/engine/clarity-calc.mjs",
+ "derived_from": "03_MASTER_CONTENT/PART_III/CH07/22_CH07_CAPITAL_CASH_FLOW_INCOME_PLANNING_MANUSCRIPT_V01.md",
+ "chapter": {
+  "id": "CH07",
+  "number": "07",
+  "part": "III",
+  "title": "Capital, Cash Flow & Income Planning",
+  "title_id": "Modal, Arus Kas & Perencanaan Penghasilan",
+  "framework": [
+   "CF04",
+   "CF05"
+  ],
+  "stage": "CALCULATE",
+  "paths": [
+   "A",
+   "B",
+   "C"
+  ],
+  "page_range": [
+   89,
+   104
+  ],
+  "customer_question": "Cukupkah uang lo sampai penjualan benar-benar masuk?",
+  "output": "Income plan, alokasi modal, cash forecast dan Capital & Income Decision Card",
+  "kit": "KIT-01 · PCC · DE opsional",
+  "next": {
+   "id": "CH08",
+   "title": "Business Readiness & Risk",
+   "page": 105
+  }
+ },
+ "sections": [
+  {
+   "content_id": "CH07.01",
+   "title": "Target laba dan kebutuhan penjualan: break-even dan target unit",
+   "short": "Target & break-even",
+   "pages": [
+    89,
+    90,
+    91
+   ]
+  },
+  {
+   "content_id": "CH07.02",
+   "title": "Modal awal, working capital dan cadangan kas",
+   "short": "Modal & reserve",
+   "pages": [
+    92,
+    93,
+    94
+   ]
+  },
+  {
+   "content_id": "CH07.03",
+   "title": "Cash conversion: DP, pelunasan, settlement dan retur",
+   "short": "Timeline kas",
+   "pages": [
+    95,
+    96,
+    97
+   ]
+  },
+  {
+   "content_id": "CH07.04",
+   "title": "Laba vs kas vs penarikan owner",
+   "short": "Laba vs kas",
+   "pages": [
+    98,
+    99
+   ]
+  },
+  {
+   "content_id": "CH07.05",
+   "title": "Modal kecil, batch, pre-order dan perputaran stok",
+   "short": "Batch & stok",
+   "pages": [
+    100,
+    101,
+    102
+   ]
+  },
+  {
+   "content_id": "CH07.06",
+   "title": "Cash forecast, funding gap dan keputusan pembiayaan",
+   "short": "Forecast & keputusan",
+   "pages": [
+    103,
+    104
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "id": "MOD-01A",
+   "sim": "SIM17",
+   "name": "Fashion Income Planner",
+   "page": 91,
+   "scope": "Ubah target laba jadi target unit dengan data aktual lo (P0, modul yang sama dengan CH01)"
+  }
+ ],
+ "pages": [
+  {
+   "page": 89,
+   "content_id": "CH07.01",
+   "layout": "T01",
+   "layout_name": "Chapter opener",
+   "opener": {
+    "photo": {
+     "asset": "PH14_coins",
+     "caption": "Foto ilustratif (CC0). Bukan data keuangan CASE-A/B/C."
+    },
+    "headline": "Target Rp5 juta belum bilang berapa yang harus terjual.",
+    "intro": [
+     "Angka penghasilan belum menjelaskan berapa barang yang harus terjual, kapan uang masuk, atau berapa modal yang harus disiapkan. Mulai dari kontribusi, bukan omzet.",
+     "Kontribusi adalah harga jual bersih dikurangi biaya produk dan semua biaya jual variabel. Sisanya menutup biaya tetap, baru kemudian jadi laba."
+    ],
+    "pull": "Target bukan forecast demand."
+   },
+   "lower": {
+    "left": [
+     {
+      "type": "outputs",
+      "title": "Tiga pertanyaan bab ini",
+      "items": [
+       "Berapa unit yang dibutuhkan untuk target laba?",
+       "Berapa modal yang benar-benar bebas dipakai?",
+       "Kapan saldo kas paling tipis, dan cukupkah?"
+      ]
+     },
+     {
+      "type": "outputs",
+      "title": "Yang dibawa dari CH06",
+      "items": [
+       "Cost sheet per SKU dan kontribusi per channel",
+       "Biaya tetap bulanan dan biaya setup terpisah"
+      ]
+     }
+    ],
+    "right": [
+     {
+      "type": "toc"
+     },
+     {
+      "type": "outputs",
+      "title": "Output bab",
+      "items": [
+       "Income plan dan target unit (KIT-01)",
+       "Alokasi modal, reserve dan cash forecast",
+       "Capital & Income Decision Card untuk CH08"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "page": 90,
+   "content_id": "CH07.01",
+   "layout": "T06B",
+   "layout_name": "Break-even & target",
+   "kicker": "07.01 — BREAK-EVEN IS NOT THE FINISH LINE",
+   "title": "Break-even bukan garis finish.",
+   "dek": "Break-even = pembulatan ke atas biaya tetap ÷ kontribusi positif. Target unit = pembulatan ke atas (biaya tetap + target laba) ÷ kontribusi positif.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "chain",
+       "col": "1/13",
+       "items": [
+        {
+         "label": "Kontribusi CASE-B",
+         "token": "B.contribution",
+         "sub": "{{B.price}} − {{B.product}} − {{B.selling}}"
+        },
+        {
+         "label": "Biaya tetap + target",
+         "value": "{{B.fixed|w}} + {{B.target|w}}"
+        },
+        {
+         "label": "Target unit",
+         "value": "{{B.targetUnits}} unit",
+         "sub": "omzet {{B.targetRevenue}} · laba {{B.targetProfit}}",
+         "hi": true
+        },
+        {
+         "label": "Kalau development ikut bulan ini",
+         "value": "{{D89.tuDev}} unit",
+         "sub": "laba {{D89.profitDev}} setelah kedua biaya"
+        }
+       ],
+       "caption": "Development {{B.setup|w}} adalah biaya satu kali. Kalau dibebankan ke bulan yang sama, target naik dari {{B.targetUnits}} ke {{D89.tuDev}} unit."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Tiga kasus · BUSINESS SIMULATION",
+       "head": [
+        "Kasus",
+        "Kontribusi",
+        "Biaya tetap",
+        "BE",
+        "Target laba",
+        "Target unit",
+        "Omzet"
+       ],
+       "rows": [
+        [
+         "CASE-A",
+         "{{A.contribution}}",
+         "{{A.fixed}}",
+         "{{A.be}}",
+         "{{A.target}}",
+         "{{A.targetUnits}}",
+         "{{A.targetRevenue}}"
+        ],
+        [
+         "CASE-B",
+         "{{B.contribution}}",
+         "{{B.fixed}}",
+         "{{B.be}}",
+         "{{B.target}}",
+         "{{B.targetUnits}}",
+         "{{B.targetRevenue}}"
+        ],
+        [
+         "CASE-C kanonik",
+         "{{C.contribution}}",
+         "{{C.fixed}}",
+         "{{C.be}}",
+         "{{C.target}}",
+         "{{C.targetUnits}}",
+         "{{C.targetRevenue}}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/7",
+       "label": "KONTRIBUSI ≤ 0",
+       "text": "Kalau kontribusi nol atau negatif, menambah volume tidak menutup biaya tetap. Revisi struktur harga dan biaya dulu. Biaya tetap dan target nol menghasilkan kebutuhan nol secara matematis, bukan bukti bisnis layak."
+      },
+      {
+       "type": "boxLine",
+       "col": "7/13",
+       "label": "MULTI-SKU",
+       "text": "Hitung kontribusi dan volume per SKU, atau weighted contribution dengan sales mix yang jelas. Jangan pakai rata-rata sederhana kalau mix-nya berbeda, dan jangan kurangi overhead dua kali kalau sudah dialokasikan di harga."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "p",
+       "col": "1/13",
+       "texts": [
+        "CASE-C punya {{C.qty}} unit stok awal yang sudah dibayar. Target {{C.targetUnits}} unit berarti butuh stok tambahan, dan itu keputusan kas tersendiri (hlm. 98–99)."
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-A/B/C fiktif, periode 30 hari, sebelum pajak. Label CASE-C mengikuti DL-017."
+  },
+  {
+   "page": 91,
+   "content_id": "CH07.01",
+   "layout": "T06L",
+   "layout_name": "SIM17 income ladder",
+   "kicker": "07.01 — SIM17: THE INCOME LADDER",
+   "title": "Lima target, lima kebutuhan yang berbeda.",
+   "dek": "Lima contoh independen, bukan jenjang hasil satu perusahaan. Satu unit tidak sama dengan satu order kalau satu pembelian berisi beberapa produk.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "head": [
+        "Target laba",
+        "Kontribusi / unit",
+        "Biaya tetap / bulan",
+        "Unit / bulan",
+        "Unit / hari"
+       ],
+       "rows": [
+        [
+         "{{L1.target}}",
+         "{{L1.contribution}}",
+         "{{L1.fixed}}",
+         "{{L1.units}}",
+         "{{L1.perDay}}"
+        ],
+        [
+         "{{L2.target}}",
+         "{{L2.contribution}}",
+         "{{L2.fixed}}",
+         "{{L2.units}}",
+         "{{L2.perDay}}"
+        ],
+        [
+         "{{L3.target}}",
+         "{{L3.contribution}}",
+         "{{L3.fixed}}",
+         "{{L3.units}}",
+         "{{L3.perDay}}"
+        ],
+        [
+         "{{L4.target}}",
+         "{{L4.contribution}}",
+         "{{L4.fixed}}",
+         "{{L4.units}}",
+         "{{L4.perDay}}"
+        ],
+        [
+         "{{L5.target}}",
+         "{{L5.contribution}}",
+         "{{L5.fixed}}",
+         "{{L5.units}}",
+         "{{L5.perDay}}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "bars",
+       "col": "1/7",
+       "title": "Unit per bulan",
+       "items": [
+        {
+         "label": "Target {{L1.target|w}}",
+         "token": "L1.units",
+         "suffix": " unit"
+        },
+        {
+         "label": "Target {{L2.target|w}}",
+         "token": "L2.units",
+         "suffix": " unit"
+        },
+        {
+         "label": "Target {{L3.target|w}}",
+         "token": "L3.units",
+         "suffix": " unit"
+        },
+        {
+         "label": "Target {{L4.target|w}}",
+         "token": "L4.units",
+         "suffix": " unit"
+        },
+        {
+         "label": "Target {{L5.target|w}}",
+         "token": "L5.units",
+         "suffix": " unit",
+         "hi": true
+        }
+       ],
+       "caption": "Target Rp5 juta butuh lebih sedikit unit dari Rp3 juta di tabel ini karena kontribusinya jauh lebih besar."
+      },
+      {
+       "type": "module",
+       "col": "7/13",
+       "id": "MOD-01A",
+       "text": "Masukkan harga, biaya dan biaya tetap lo sendiri; target unit dihitung dengan rumus yang sama."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/7",
+       "label": "UJI DENGAN KAPASITAS",
+       "text": "Uji target dengan kapasitas fulfillment, bukti demand, stok dan kas. Target yang secara matematis masuk akal bisa tetap tidak bisa dijalankan."
+      },
+      {
+       "type": "action",
+       "col": "7/13",
+       "text": "Pakai Income Planner dengan data aktual. Catat satu target dan dua asumsi yang paling sensitif. Kalau target pribadi beda dengan laba usaha, tambahkan rencana penarikan di hlm. 99."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Target lo · isi",
+       "cls": "blank tall",
+       "head": [
+        "Target laba",
+        "Kontribusi / unit",
+        "Biaya tetap",
+        "Unit / bulan",
+        "Kapasitas / bulan",
+        "Asumsi paling sensitif"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "SIM17 · contoh independen (standalone_examples.income_ladder). Unit dihitung ulang oleh engine dan cocok dengan data master."
+  },
+  {
+   "page": 92,
+   "content_id": "CH07.02",
+   "layout": "T09M",
+   "layout_name": "Capital map",
+   "kicker": "07.02 — MAP YOUR CAPITAL BEFORE SPENDING",
+   "title": "Petakan modal sebelum dibelanjakan.",
+   "dek": "Modal awal bukan seluruh anggaran belanja produk. Modal kerja adalah sumber daya untuk menjembatani kebutuhan kas usaha, bukan sinonim seluruh biaya produksi.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "defs",
+       "col": "1/13",
+       "items": [
+        [
+         "Sudah dibayar",
+         "Paid",
+         "Uang sudah keluar. Tidak bisa dipakai lagi."
+        ],
+        [
+         "Komitmen",
+         "Committed",
+         "Belum dibayar, tapi sudah mengikat (DP, PO, kontrak)."
+        ],
+        [
+         "Rencana",
+         "Planned",
+         "Belum mengikat. Masih bisa diubah atau dibatalkan."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Peta modal · isi dengan tanggal bayar",
+       "rows": [
+        "Kas bebas",
+        "Kas terikat (jangan dihitung bebas)",
+        "Komitmen vendor",
+        "Development / sample",
+        "Biaya jual (budget)",
+        "Biaya tetap",
+        "Kewajiban lain",
+        "Reserve minimum"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "boxNavy",
+         "label": "PISAHKAN DANA RUMAH TANGGA",
+         "text": "Pisahkan dana rumah tangga dari modal eksperimen. Tentukan batas rugi yang benar-benar sanggup lo tanggung, sebelum belanja apa pun."
+        },
+        {
+         "type": "action",
+         "text": "Tandai setiap baris: dibayar, komitmen, atau rencana. Tulis tanggal pembayarannya."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "ledger",
+       "col": "1/7",
+       "title": "Contoh CASE-B · modal {{B.capital|w}}",
+       "lines": [
+        [
+         "Development / setup (sekali)",
+         "{{B.setup}}",
+         true
+        ],
+        [
+         "Barang {{B.qty}} unit × {{B.product}}",
+         "{{B.stockCost}}",
+         true
+        ]
+       ],
+       "total": [
+        "Sisa sebelum biaya jual & tetap",
+        "{{B.afterStock}}"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "7/13",
+       "blocks": [
+        {
+         "type": "p",
+         "texts": [
+          "Modal {{B.capital|w}} terdengar besar, tapi setelah development dan seluruh batch dibayar, sisa {{B.afterStock|w}} harus menanggung biaya jual dan biaya tetap sampai settlement masuk (hlm. 96)."
+         ]
+        },
+        {
+         "type": "pull",
+         "text": "Kas terikat bukan kas bebas."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Kategori peta modal adalah alat bantu manajemen, bukan klasifikasi akuntansi."
+  },
+  {
+   "page": 93,
+   "content_id": "CH07.02",
+   "layout": "T06A",
+   "layout_name": "CASE-A allocation",
+   "kicker": "07.02 — SMALL CAPITAL, CLEAR BOUNDARIES",
+   "title": "Modal kecil, batas yang jelas.",
+   "dek": "Halaman rumah contoh batch CASE-A (DL-016). Budget biaya jual bukan uang yang otomatis sudah dibayar; pengeluaran aktual mengikuti transaksi.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "allocation",
+       "id": "VIS-CH07-093",
+       "caption": "CASE-A: {{A.qty}} unit × {{A.product}} = {{A.stockCost|w}}; biaya tetap {{A.fixed}}; budget biaya jual maksimum {{A.qty}} × {{A.selling}} = {{D06.A.sellBudget}}; reserve {{D06.A.reserve}}. Total {{A.capital|w}}."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "ledger",
+       "col": "1/7",
+       "title": "Kalau {{A.base.sold}} unit terjual",
+       "lines": [
+        [
+         "Pendapatan {{A.base.sold}} × {{A.price}}",
+         "{{A.base.revenue}}",
+         false
+        ],
+        [
+         "Biaya jual aktual",
+         "{{A.base.sellCost}}",
+         true
+        ],
+        [
+         "Laba operasional",
+         "{{A.base.profit}}",
+         false
+        ],
+        [
+         "Stok tersisa {{A.base.unsold}} unit (nilai biaya)",
+         "{{A.base.stock}}",
+         false
+        ]
+       ],
+       "total": [
+        "Kas akhir",
+        "{{A.base.cash}}"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "7/13",
+       "blocks": [
+        {
+         "type": "warn",
+         "label": "KAS AKHIR ≠ BOLEH DITARIK",
+         "text": "Kas akhir {{A.base.cash|w}} tidak berarti semuanya tersedia untuk ditarik. Sisa stok perlu dijual atau dievaluasi, dan kewajiban periode berikut tetap harus dihitung."
+        },
+        {
+         "type": "boxLine",
+         "label": "RESERVE BUKAN RUMUS",
+         "text": "Reserve {{D06.A.reserve}} adalah asumsi kasus, bukan rekomendasi persentase universal."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/8",
+       "title": "Alokasi modal lo · isi",
+       "cls": "blank tall",
+       "head": [
+        "Kotak",
+        "Rumus",
+        "Jumlah"
+       ],
+       "rows": [
+        [
+         "Barang",
+         "unit × biaya produk",
+         ""
+        ],
+        [
+         "Biaya tetap",
+         "per periode",
+         ""
+        ],
+        [
+         "Budget biaya jual",
+         "unit × biaya jual",
+         ""
+        ],
+        [
+         "Reserve",
+         "alasan tertulis",
+         ""
+        ],
+        [
+         "Total ≤ modal",
+         "",
+         ""
+        ]
+       ]
+      },
+      {
+       "type": "action",
+       "col": "8/13",
+       "text": "Bagi modal lo ke empat kotak yang sama. Kalau totalnya lebih dari modal, kurangi quantity dulu, bukan reserve."
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-A fiktif. Halaman rumah alokasi batch 20 unit; bab lain cukup merujuk ke sini."
+  },
+  {
+   "page": 94,
+   "content_id": "CH07.02",
+   "layout": "T06R",
+   "layout_name": "Cash floor",
+   "kicker": "07.02 — SET A CASH FLOOR",
+   "title": "Tentukan lantai kas.",
+   "dek": "Tentukan saldo minimum yang ingin dijaga sepanjang periode, bukan hanya di akhir bulan. Dasarnya: kewajiban, waktu settlement, kemungkinan refund, gangguan supply dan kebutuhan operasi.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 3,
+       "title": "Variasi CASE-B · reserve contoh {{R.reserve|w}}",
+       "items": [
+        {
+         "tag": "SALDO TERENDAH",
+         "title": "{{B.minCash}}",
+         "body": "Hari 20, sebelum settlement (hlm. 96)."
+        },
+        {
+         "tag": "GAP TERHADAP NOL",
+         "title": "{{R.gapZero}}",
+         "body": "Tidak ada funding gap: saldo tidak pernah negatif."
+        },
+        {
+         "tag": "GAP TERHADAP RESERVE",
+         "title": "{{R.gapB}}",
+         "body": "Reserve contoh tidak terpenuhi.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "formulas",
+       "col": "1/13",
+       "items": [
+        [
+         "Funding gap",
+         "maks(0, − saldo terendah)"
+        ],
+        [
+         "Reserve gap",
+         "maks(0, reserve − saldo terendah)"
+        ]
+       ],
+       "caption": "Dua ukuran ini berbeda. Kas Rp1 juta bisa cukup untuk bisnis kecil dan terlalu rendah untuk bisnis dengan kewajiban besar."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Cash floor",
+       "rows": [
+        "Reserve yang dipilih",
+        "Alasan (kewajiban, refund, supply)",
+        "Saldo terendah di forecast",
+        "Gap terhadap nol",
+        "Gap terhadap reserve",
+        "PIC dan tanggal review"
+       ]
+      },
+      {
+       "type": "warn",
+       "col": "8/13",
+       "label": "TANPA BUKTI JADWAL",
+       "text": "Kalau tidak ada bukti jadwal penerimaan, HOLD untuk komitmen yang bergantung pada uang itu."
+      }
+     ]
+    }
+   ],
+   "note": "Reserve {{R.reserve|w}} adalah variasi ilustratif, bukan rekomendasi. Gap dihitung lewat cashLedger (CALC-1.1.0)."
+  },
+  {
+   "page": 95,
+   "content_id": "CH07.03",
+   "layout": "T07T",
+   "layout_name": "Cash conversion timeline",
+   "kicker": "07.03 — CASH CONVERSION HAS A TIMELINE",
+   "title": "Uang punya jadwal sendiri.",
+   "dek": "Satu transaksi punya beberapa waktu. Penjualan yang tercatat belum tentu uang yang bisa dipakai di hari yang sama. Buat kalender dari tanggal, bukan total bulanan.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "nodes",
+       "col": "1/13",
+       "title": "Satu siklus kas",
+       "items": [
+        [
+         "01",
+         "Pemesanan"
+        ],
+        [
+         "02",
+         "DP vendor"
+        ],
+        [
+         "03",
+         "Pelunasan"
+        ],
+        [
+         "04",
+         "Barang diterima"
+        ],
+        [
+         "05",
+         "Penjualan"
+        ],
+        [
+         "06",
+         "Settlement"
+        ],
+        [
+         "07",
+         "Retur / refund"
+        ]
+       ],
+       "caption": "Uang keluar di 02–03, uang masuk baru di 06. Jarak inilah yang harus dibiayai."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Kalender kas · isi",
+       "cls": "blank tall",
+       "head": [
+        "Kejadian",
+        "Jatuh tempo",
+        "Masuk",
+        "Keluar",
+        "Bukti",
+        "Saldo"
+       ],
+       "rows": [
+        [
+         "Kas awal",
+         "",
+         "",
+         "—",
+         "",
+         ""
+        ],
+        [
+         "DP vendor",
+         "",
+         "—",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Pelunasan / fee",
+         "",
+         "—",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Settlement",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Refund / lainnya",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/7",
+       "label": "FEE JANGAN DOBEL",
+       "text": "Kalau fee dipotong dari settlement, catat penerimaan neto, atau penerimaan bruto plus fee secara terpisah. Jangan keduanya sekaligus."
+      },
+      {
+       "type": "action",
+       "col": "7/13",
+       "text": "Isi kalender kas dengan tanggal aktual dari quote vendor (CH05) dan jadwal settlement channel lo."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "list",
+       "col": "1/7",
+       "style": "boxchk",
+       "title": "Tanggal yang sering terlewat",
+       "items": [
+        "Jatuh tempo pelunasan vendor",
+        "Hari settlement per channel (bukan hari order)",
+        "Tanggal refund dan ongkir retur",
+        "Biaya tetap yang jatuh sebelum settlement"
+       ]
+      },
+      {
+       "type": "photo",
+       "col": "7/13",
+       "asset": "PH07_card_checkout",
+       "caption": "Foto ilustratif (CC0). Bukan channel atau jadwal settlement nyata.",
+       "h": 44
+      }
+     ]
+    }
+   ],
+   "note": "Versi manual kalender kas. Jadwal settlement setiap channel berbeda; pakai jadwal yang terverifikasi."
+  },
+  {
+   "page": 96,
+   "content_id": "CH07.03",
+   "layout": "T06K",
+   "layout_name": "SIM18 cash moment",
+   "kicker": "07.03 — SIM18: THE {{B.minCash}} MOMENT",
+   "title": "Momen {{B.minCash}}.",
+   "dek": "Halaman rumah SIM18 (DL-016). CASE-B: 100 unit dibuat, 60 terjual. Semua biaya jual diasumsikan dibayar sebelum settlement. Bukan jadwal platform atau vendor aktual.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "cls": "tight",
+       "head": [
+        "Hari",
+        "Kejadian",
+        "Arus kas",
+        "Saldo"
+       ],
+       "rows": [
+        [
+         "—",
+         "Kas awal",
+         "—",
+         "{{B.capital}}"
+        ],
+        [
+         "0",
+         "Development",
+         "{{T10.d0}}",
+         "{{T10.b0}}"
+        ],
+        [
+         "1",
+         "DP vendor 50%",
+         "{{T10.d1}}",
+         "{{T10.b1}}"
+        ],
+        [
+         "15",
+         "Pelunasan 50%",
+         "{{T10.d2}}",
+         "{{T10.b2}}"
+        ],
+        [
+         "20",
+         "Biaya jual 60 unit",
+         "{{T10.d3}}",
+         "{{T10.b3}}"
+        ],
+        [
+         "27",
+         "Penerimaan penjualan",
+         "{{T10.d4}}",
+         "{{T10.b4}}"
+        ],
+        [
+         "30",
+         "Biaya tetap",
+         "{{T10.d5}}",
+         "{{T10.b5}}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "cashTimeline",
+       "opts": {
+        "reserve": 2000000
+       },
+       "id": "VIS-CH07-096",
+       "caption": "Saldo terendah {{B.minCash}}; reserve contoh {{R.reserve|w}} tidak terpenuhi."
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "chain",
+       "col": "1/13",
+       "items": [
+        {
+         "label": "Kas akhir",
+         "token": "T10.b5"
+        },
+        {
+         "label": "Stok 40 unit (biaya)",
+         "token": "B.base.stock"
+        },
+        {
+         "label": "Kas + stok",
+         "token": "B.base.cashPlusStock",
+         "hi": true
+        },
+        {
+         "label": "= modal + laba setelah setup",
+         "value": "{{B.capital|w}} + {{B.base.afterSetup}}"
+        }
+       ],
+       "caption": "Laba operasional {{B.base.profit}}, setelah development {{B.base.afterSetup}}. Rekonsiliasi berlaku kalau semua transaksi selesai dan tidak ada kewajiban lain."
+      }
+     ]
+    }
+   ],
+   "note": "SIM18 · BUSINESS SIMULATION · CASE-B fiktif. Saldo dihitung cashLedger (CALC-1.1.0) dan cocok dengan cash_timeline kanonik."
+  },
+  {
+   "page": 97,
+   "content_id": "CH07.03",
+   "layout": "T06S",
+   "layout_name": "Timing stress",
+   "kicker": "07.03 — STRESS THE PAYMENT SCHEDULE",
+   "title": "Geser satu tanggal, lihat saldonya.",
+   "dek": "Variasi CASE-B: biaya tetap {{B.fixed|w}} dibayar sebelum settlement. Laba tidak berubah, tapi saldo terendahnya jadi negatif.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "cashTimeline",
+       "opts": {
+        "variant": "fixedEarly"
+       },
+       "id": "VIS-CH07-097",
+       "caption": "Garis putus-putus: biaya tetap dibayar sebelum settlement. Saldo terendah {{T10.minFixedEarly}}."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 3,
+       "items": [
+        {
+         "tag": "SALDO TERENDAH",
+         "title": "{{T10.minFixedEarly}}",
+         "body": "Funding gap terhadap nol {{R.fundFixedEarly}}.",
+         "hi": true
+        },
+        {
+         "tag": "GAP TERHADAP RESERVE {{R.reserve|w}}",
+         "title": "{{R.gapFixedEarly}}",
+         "body": "Naik dari {{R.gapB}} di baseline."
+        },
+        {
+         "tag": "KAS AKHIR",
+         "title": "{{T10.b5}}",
+         "body": "Sama, hanya kalau gap bisa ditutup tanpa biaya tambahan."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "stack",
+       "col": "1/7",
+       "blocks": [
+        {
+         "type": "boxLine",
+         "label": "RETUR",
+         "text": "Catat pengembalian uang, fee yang tidak kembali, ongkir tambahan dan status barang. Barang retur layak jual bisa kembali ke stok; barang rusak dinilai terpisah. Masukkan tanggal refund ke forecast tanpa hitung ganda dengan settlement neto."
+        },
+        {
+         "type": "warn",
+         "label": "SETTLEMENT TERTUNDA",
+         "text": "Kalau settlement baru masuk setelah periode, jangan masukkan ke kas akhir periode ini."
+        }
+       ]
+      },
+      {
+       "type": "action",
+       "col": "7/13",
+       "text": "Ubah satu tanggal bayar, satu tanggal terima dan satu biaya tambahan. Hitung ulang saldo tiap kejadian dan tandai gap. Negosiasikan jadwal atau quantity sebelum komitmen, bukan setelah uang habis."
+      }
+     ]
+    }
+   ],
+   "note": "Variasi ilustratif CASE-B. Tanpa pendanaan atau jadwal baru, skenario ini tidak bisa dijalankan seperti direncanakan."
+  },
+  {
+   "page": 98,
+   "content_id": "CH07.04",
+   "layout": "T06P",
+   "layout_name": "Profit vs cash",
+   "kicker": "07.04 — PROFIT IS A PERIOD RESULT, CASH IS A BALANCE",
+   "title": "Laba itu hasil periode. Kas itu saldo.",
+   "dek": "CASE-C kanonik: kas awal {{C.capital|w}} dan {{C.qty}} unit stok awal senilai {{C.stockCost|w}} yang sudah dibayar sebelum periode. Terjual {{C.base.sold}} unit.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "ledger",
+       "col": "1/7",
+       "title": "Laba periode",
+       "lines": [
+        [
+         "Pendapatan {{C.base.sold}} × {{C.price}}",
+         "{{C.base.revenue}}",
+         false
+        ],
+        [
+         "COGS",
+         "{{C.base.cogs}}",
+         true
+        ],
+        [
+         "Biaya jual",
+         "{{C.base.sellCost}}",
+         true
+        ],
+        [
+         "Biaya tetap",
+         "{{C.fixed}}",
+         true
+        ]
+       ],
+       "total": [
+        "Laba operasional",
+        "{{C.base.profit}}"
+       ]
+      },
+      {
+       "type": "ledger",
+       "col": "7/13",
+       "title": "Kas periode",
+       "lines": [
+        [
+         "Kas awal",
+         "{{C.capital}}",
+         false
+        ],
+        [
+         "Penerimaan",
+         "{{C.base.revenue}}",
+         false
+        ],
+        [
+         "Biaya jual",
+         "{{C.base.sellCost}}",
+         true
+        ],
+        [
+         "Biaya tetap",
+         "{{C.fixed}}",
+         true
+        ]
+       ],
+       "total": [
+        "Kas akhir",
+        "{{C.base.cash}}"
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "chain",
+       "col": "1/13",
+       "items": [
+        {
+         "label": "Aset awal (kas + stok)",
+         "token": "C98.assets0"
+        },
+        {
+         "label": "Aset akhir (kas + stok {{C.base.stock|w}})",
+         "token": "C98.assets1"
+        },
+        {
+         "label": "Kenaikan = laba",
+         "token": "C.base.profit",
+         "hi": true
+        },
+        {
+         "label": "Kas naik",
+         "token": "C98.cashUp",
+         "sub": "bukan laba"
+        }
+       ],
+       "caption": "Kas naik {{C98.cashUp|w}} karena biaya barang sudah dibayar sebelum periode. Jangan kurangi biaya stok awal dari kas periode ini sekali lagi."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/8",
+       "title": "Bulan lo · isi",
+       "cls": "blank tall",
+       "head": [
+        "",
+        "Laba periode",
+        "Kas periode"
+       ],
+       "rows": [
+        [
+         "Awal",
+         "—",
+         ""
+        ],
+        [
+         "Masuk / pendapatan",
+         "",
+         ""
+        ],
+        [
+         "Keluar / biaya",
+         "",
+         ""
+        ],
+        [
+         "Akhir",
+         "",
+         ""
+        ],
+        [
+         "Kenapa beda?",
+         "",
+         ""
+        ]
+       ]
+      },
+      {
+       "type": "warn",
+       "col": "8/13",
+       "label": "ASUMSI",
+       "text": "Tidak ada aset lain, utang, pajak atau transaksi owner. Untuk bisnis nyata, tambahkan piutang, utang, aset dan transaksi lain sesuai kondisi."
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-C kanonik (biaya jual Rp30.000, DL-017). Konsep valuasi persediaan [SRC-CH07-03]."
+  },
+  {
+   "page": 99,
+   "content_id": "CH07.04",
+   "layout": "T06W",
+   "layout_name": "Owner draw",
+   "kicker": "07.04 — WHAT CAN THE OWNER TAKE HOME?",
+   "title": "Berapa yang boleh dibawa pulang?",
+   "dek": "Laba adalah hasil usaha, bukan izin menarik seluruh kas. Untuk usaha perseorangan, penarikan owner mengurangi kas dan ekuitas, bukan biaya operasional. Contoh ini bukan panduan pajak.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "ownerDraw",
+       "id": "VIS-CH07-099",
+       "caption": "Variasi CASE-C: pengadaan {{D99.restock|w}} ({{D99.restockUnits}} unit indikatif, SIM24), penarikan {{D99.draw|w}}, reserve ilustratif {{D99.reserve|w}}."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/7",
+       "label": "DI ATAS RESERVE ≠ AMAN DITARIK",
+       "text": "Sisa kas {{D99.left|w}}. Selisih di atas reserve {{D99.above|w}} (angkanya kebetulan sama dengan kenaikan kas di hlm. 98, tapi bukan angka yang sama) belum menghitung biaya operasi berikutnya, pajak, utang dan timing kas."
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "RESTOCK",
+       "text": "Restock tetap butuh evaluasi demand, MOQ dan lead time (CH11). Angka 120 unit adalah indikasi sebelum validasi."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Kebijakan draw",
+       "rows": [
+        "Jumlah maksimum per periode",
+        "Syarat kas minimum setelah draw",
+        "Kewajiban yang harus lunas dulu",
+        "Tanggal review",
+        "Keputusan tertulis · approver"
+       ]
+      },
+      {
+       "type": "action",
+       "col": "8/13",
+       "text": "Tulis kebijakan draw sebelum laba pertama masuk, supaya keputusan tidak dibuat saat saldo sedang terlihat besar."
+      }
+     ]
+    }
+   ],
+   "note": "Variasi ilustratif CASE-C. Gaji, dividen dan perlakuan pajak mengikuti bentuk usaha; konsultasikan dengan pihak kompeten."
+  },
+  {
+   "page": 100,
+   "content_id": "CH07.05",
+   "layout": "T06Q",
+   "layout_name": "SIM19 batch",
+   "kicker": "07.05 — SIM19: BATCH SMALL OR BUY EVERYTHING?",
+   "title": "Batch kecil, atau beli semua di depan?",
+   "dek": "CASE-A menargetkan {{A.targetUnits}} unit terjual. Kalau dibeli sekaligus, biaya barangnya melebihi modal sebelum biaya lain dihitung.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "bars",
+       "col": "1/7",
+       "title": "Komitmen barang vs modal",
+       "items": [
+        {
+         "label": "Beli target di depan · {{A.targetUnits}} unit",
+         "token": "A.targetGoods",
+         "hi": true
+        },
+        {
+         "label": "Modal CASE-A",
+         "token": "A.capital"
+        },
+        {
+         "label": "Batch pertama · {{A.qty}} unit",
+         "token": "A.stockCost"
+        }
+       ],
+       "caption": "Beli di depan melebihi modal {{A.goodsGap|w}}, sebelum biaya tetap dan biaya jual."
+      },
+      {
+       "type": "matrix",
+       "col": "7/13",
+       "head": [
+        "Pendekatan",
+        "Komitmen barang",
+        "Syarat utama"
+       ],
+       "rows": [
+        [
+         "Beli target di depan · {{A.targetUnits}}",
+         "{{A.targetGoods}}",
+         "Pendanaan dan bukti demand"
+        ],
+        [
+         "Batch pertama · {{A.qty}}",
+         "{{A.stockCost}}",
+         "Stok supplier tersedia, uji terkendali"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "boxLine",
+       "col": "1/7",
+       "label": "BATCH BERIKUTNYA TIDAK OTOMATIS",
+       "text": "Batch kecil hanya berjalan kalau permintaan, stok supplier dan settlement mendukung pembelian berikutnya. Jangan simpulkan lima batch pasti tercapai dalam satu bulan."
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "BUKAN KLIK",
+       "text": "Jangan pesan batch kedua hanya karena klik atau likes. Pakai penjualan dan settlement yang sudah terjadi."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Rencana batch",
+       "rows": [
+        "Batch pertama · quantity",
+        "Tanggal review",
+        "Threshold lanjut / berhenti",
+        "Cash floor",
+        "Batas komitmen batch berikutnya"
+       ]
+      },
+      {
+       "type": "action",
+       "col": "8/13",
+       "text": "Rencanakan batch pertama lengkap dengan tanggal review dan threshold-nya, sebelum bayar DP."
+      }
+     ]
+    }
+   ],
+   "note": "SIM19 · BUSINESS SIMULATION · CASE-A fiktif. Fixture SIM19 cocok dengan data master."
+  },
+  {
+   "page": 101,
+   "content_id": "CH07.05",
+   "layout": "T06U",
+   "layout_name": "Unsold stock",
+   "kicker": "07.05 — THE STOCK THAT DID NOT SELL",
+   "title": "Stok yang tidak terjual.",
+   "dek": "Contoh independen: {{G.qty}} unit × {{G.product}} dibayar di muka, harga {{G.price}}, biaya jual {{G.selling}}/unit. Belum termasuk biaya tetap.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "head": [
+        "Terjual",
+        "Kontribusi",
+        "Perubahan kas sebelum biaya tetap",
+        "Stok tersisa (biaya)"
+       ],
+       "rows": [
+        [
+         "{{G.s0}} unit",
+         "{{G.c0}}",
+         "{{G.d0}}",
+         "{{G.k0}}"
+        ],
+        [
+         "{{G.s1}} unit",
+         "{{G.c1}}",
+         "{{G.d1}}",
+         "{{G.k1}}"
+        ],
+        [
+         "{{G.s2}} unit",
+         "{{G.c2}}",
+         "{{G.d2}}",
+         "{{G.k2}}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "bars",
+       "col": "1/7",
+       "title": "Stok tersisa (nilai biaya)",
+       "items": [
+        {
+         "label": "{{G.s0}} terjual",
+         "token": "G.k0",
+         "hi": true
+        },
+        {
+         "label": "{{G.s1}} terjual",
+         "token": "G.k1"
+        },
+        {
+         "label": "{{G.s2}} terjual",
+         "token": "G.k2"
+        }
+       ],
+       "caption": "Pada 30 unit terjual kontribusi sudah positif, tapi kas masih {{G.d0}} sebelum biaya tetap."
+      },
+      {
+       "type": "boxNavy",
+       "col": "7/13",
+       "label": "KONTRIBUSI POSITIF ≠ KAS KEMBALI",
+       "text": "Setiap unit terjual menghasilkan kontribusi, tapi uang yang sudah keluar untuk {{G.qty}} unit baru kembali kalau cukup banyak yang terjual."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "list",
+       "col": "1/7",
+       "style": "boxchk",
+       "title": "Pantau per SKU",
+       "items": [
+        "Umur stok dan kondisi",
+        "Unit tersedia vs terikat pesanan",
+        "Incoming yang sudah dikonfirmasi",
+        "Rencana markdown (hitung ulang kontribusi dan kas)"
+       ]
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "NILAI STOK",
+       "text": "Nilai biaya stok tidak sama dengan harga jual potensial, apalagi uang tunai. Restock dan aging review ada di CH11."
+      }
+     ]
+    }
+   ],
+   "note": "Contoh independen (standalone_examples.generic_100_unit). Angka dihitung ulang oleh engine."
+  },
+  {
+   "page": 102,
+   "content_id": "CH07.05",
+   "layout": "T09P",
+   "layout_name": "Pre-order obligation",
+   "kicker": "07.05 — PRE-ORDER DOES NOT REMOVE THE OBLIGATION",
+   "title": "Pre-order tidak menghapus kewajiban.",
+   "dek": "Uang muka customer bisa membantu timing kas, tapi menambah kewajiban fulfillment. Catat pembayaran customer terpisah dari hasil usaha sampai pesanan terpenuhi, sesuai dasar pencatatan yang berlaku.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Kewajiban pre-order",
+       "rows": [
+        "Order terkonfirmasi",
+        "Pembayaran diterima",
+        "Janji pengiriman (tanggal)",
+        "DP supplier",
+        "Pelunasan supplier",
+        "Reserve refund",
+        "Sisa biaya fulfillment",
+        "Funding gap"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "warn",
+         "label": "BUKAN DANA BEBAS",
+         "text": "Jangan pakai uang pre-order untuk kebutuhan pribadi atau batch lain tanpa menghitung kewajiban refund dan penyelesaian pesanan."
+        },
+        {
+         "type": "boxLine",
+         "label": "BELUM YAKIN BISA KIRIM?",
+         "text": "Pakai waitlist tanpa pembayaran dulu."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 3,
+       "title": "Bandingkan lewat timeline kas, bukan modal awal saja",
+       "items": [
+        {
+         "tag": "READY STOCK",
+         "title": "Kas keluar di depan",
+         "body": "Risiko stok tidak terjual."
+        },
+        {
+         "tag": "BATCH",
+         "title": "Kas keluar bertahap",
+         "body": "Butuh supplier dan settlement yang mendukung."
+        },
+        {
+         "tag": "PRE-ORDER",
+         "title": "Kas masuk lebih awal",
+         "body": "Kewajiban kirim dan refund ikut masuk.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "action",
+       "col": "1/13",
+       "text": "Untuk model yang lo pilih, isi kalender kas hlm. 95 dengan tanggal customer bayar, tanggal supplier dibayar dan tanggal kirim."
+      }
+     ]
+    }
+   ],
+   "note": "Ketentuan pre-order (pengiriman, pembatalan) harus disampaikan ke customer. Bukan nasihat hukum."
+  },
+  {
+   "page": 103,
+   "content_id": "CH07.06",
+   "layout": "T07F",
+   "layout_name": "Rolling cash forecast",
+   "kicker": "07.06 — BUILD A ROLLING CASH FORECAST",
+   "title": "Forecast kas yang terus diperbarui.",
+   "dek": "Saldo per kejadian = saldo sebelumnya + penerimaan − pengeluaran. Saldo terendah mencakup kas awal dan semua kejadian, bukan hanya akhir minggu.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "formulas",
+       "col": "1/13",
+       "items": [
+        [
+         "Saldo kejadian",
+         "saldo sebelumnya + masuk − keluar"
+        ],
+        [
+         "Peak funding gap",
+         "maks(0, − saldo terendah)"
+        ],
+        [
+         "Reserve gap",
+         "maks(0, reserve − saldo terendah)"
+        ]
+       ],
+       "caption": "Kejadian di hari yang sama: catat urutannya. Kalau belum pasti, di stress scenario bayar dulu sebelum terima."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Rolling forecast · isi",
+       "cls": "blank tall",
+       "head": [
+        "Tanggal / kejadian",
+        "Saldo awal",
+        "Masuk",
+        "Keluar",
+        "Saldo akhir",
+        "Sumber / status"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "list",
+       "col": "1/7",
+       "style": "boxchk",
+       "title": "Setiap minggu",
+       "items": [
+        "Rekonsiliasi dengan rekening bank dan daftar kewajiban",
+        "Bandingkan base dengan settlement telat, biaya naik, penjualan lebih rendah",
+        "Pendanaan yang belum disetujui bukan kas pasti"
+       ]
+      },
+      {
+       "type": "action",
+       "col": "7/13",
+       "text": "Kalau ada gap, evaluasi quantity, biaya, termin, atau pendanaan yang benar-benar tersedia beserta biayanya. Lalu ulangi gate."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "pull",
+       "col": "1/13",
+       "text": "Forecast yang tidak diperbarui hanya catatan harapan."
+      }
+     ]
+    }
+   ],
+   "note": "Versi manual forecast. Status: Confirmed / Estimate untuk setiap baris."
+  },
+  {
+   "page": 104,
+   "content_id": "CH07.06",
+   "layout": "T09H",
+   "layout_name": "Decision card",
+   "cls": "paper",
+   "kicker": "07.06 — CAPITAL & INCOME DECISION CARD",
+   "title": "Satu kartu sebelum komitmen.",
+   "dek": "Target laba membantu merancang volume. Forecast kas membantu menilai apakah bisnis bisa bertahan sepanjang jalan. Jangan mengandalkan laba akhir untuk membayar kewajiban yang jatuh tempo lebih awal.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "record",
+       "col": "1/8",
+       "title": "Capital & Income Decision Card · KIT-01",
+       "fields": [
+        "Project / SKU · versi",
+        "Target laba / periode",
+        "Target unit · break-even",
+        "Stok · kapasitas",
+        "Kas bebas",
+        "Komitmen dan jadwal",
+        "Saldo minimum base · stress",
+        "Reserve · funding gap · reserve gap",
+        "Batas rugi",
+        "Alternatif",
+        "Bukti dan asumsi",
+        "Next action · owner · review date"
+       ],
+       "decision": [
+        "GO",
+        "REVISE",
+        "HOLD",
+        "STOP"
+       ]
+      },
+      {
+       "type": "cards",
+       "col": "8/13",
+       "cols": 1,
+       "title": "Membaca keputusan",
+       "items": [
+        {
+         "tag": "GO",
+         "title": "Hanya dalam lingkup evaluasi",
+         "body": "Bukan izin komitmen di luar scope.",
+         "hi": true
+        },
+        {
+         "tag": "HOLD",
+         "title": "Gap belum tertutup atau bukti kritis hilang"
+        },
+        {
+         "tag": "REVISE",
+         "title": "Ubah quantity, termin atau biaya"
+        },
+        {
+         "tag": "STOP",
+         "title": "Tidak layak dalam batas rugi"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/13",
+       "label": "KONSEPTUAL · DECISION ENGINE",
+       "text": "Kartu ini bisa dibawa ke Decision Engine (DE) kalau akses tersedia. Fitur aktual DE belum diaudit; semua perhitungan di bab ini bisa dilakukan manual."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "pull",
+       "col": "1/13",
+       "text": "Laba menjawab “berapa”. Kas menjawab “kapan”."
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "next",
+       "col": "1/13",
+       "text": "Uji kesiapan: tiga skenario penjualan, risk register, batas rugi dan ukuran batch uji."
+      }
+     ]
+    }
+   ],
+   "note": "Output CH07: income plan, peta modal, cash forecast dan Decision Card. Tidak ada GO otomatis."
+  }
+ ],
+ "sources": [
+  {
+   "id": "SRC-CH07-01",
+   "org": "OpenStax",
+   "title": "Principles of Managerial Accounting, 3.1 Contribution Margin",
+   "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-1-explain-contribution-margin-and-calculate-contribution-margin-per-unit-contribution-margin-ratio-and-total-contribution-margin",
+   "use": "Konsep biaya variabel/tetap dan contribution margin (sama dengan CH06 SRC-002).",
+   "status": "NEEDS_RECHECK",
+   "accessed": "2026-12-17 (register CH06 V01, belum diverifikasi ulang)"
+  },
+  {
+   "id": "SRC-CH07-02",
+   "org": "OpenStax",
+   "title": "Principles of Managerial Accounting, 3.2 Break-Even Point",
+   "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-2-calculate-a-break-even-point-in-units-and-dollars",
+   "use": "Konsep break-even dalam unit (sama dengan CH06 SRC-003).",
+   "status": "NEEDS_RECHECK",
+   "accessed": "2026-12-17 (register CH06 V01, belum diverifikasi ulang)"
+  },
+  {
+   "id": "SRC-CH07-03",
+   "org": "IFRS Foundation",
+   "title": "IAS 2 Inventories",
+   "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/",
+   "use": "Konsep valuasi persediaan; bukan klaim penerapan untuk setiap UMKM (sama dengan CH06 SRC-001).",
+   "status": "NEEDS_RECHECK",
+   "accessed": "2026-12-17 (register CH06 V01, belum diverifikasi ulang)"
+  }
+ ],
+ "corrections": [
+  {
+   "id": "COR-CH07-01",
+   "page": "89–104",
+   "ref": "DL-001 / konvensi CH06",
+   "change": "Judul halaman berbahasa Indonesia; kicker tetap berbahasa Inggris; header tabel diterjemahkan (Event → Kejadian, Day → Hari)."
+  },
+  {
+   "id": "COR-CH07-02",
+   "page": 89,
+   "ref": "XC-15",
+   "change": "Halaman 89 dijadikan opener; contoh CASE-B (133 → 155 unit dengan development) dipindah ke hlm. 90."
+  },
+  {
+   "id": "COR-CH07-03",
+   "page": "93, 96",
+   "ref": "DL-016",
+   "change": "Hlm. 93 ditandai sebagai halaman rumah alokasi batch CASE-A dan hlm. 96 sebagai halaman rumah SIM18; bab lain merujuk ke sini."
+  },
+  {
+   "id": "COR-CH07-04",
+   "page": 97,
+   "ref": "Engine CALC-1.1.0",
+   "change": "“Fixed dibayar hari 20” ditulis “sebelum settlement”; diagram memakai hari 25. Saldo terendah tetap −936.000 di kedua posisi (dihitung cashLedger)."
+  },
+  {
+   "id": "COR-CH07-05",
+   "page": 99,
+   "ref": "XC-17",
+   "change": "Klausa ditambahkan: selisih di atas reserve Rp20,35 juta kebetulan sama dengan kenaikan kas hlm. 98, tapi bukan angka yang sama."
+  },
+  {
+   "id": "COR-CH07-06",
+   "page": "90, 98",
+   "ref": "DL-017",
+   "change": "Label “C optimized” diganti “CASE-C kanonik”; biaya jual Rp30.000."
+  },
+  {
+   "id": "COR-CH07-07",
+   "page": "89–104",
+   "ref": "Engine CALC-1.1.0 · 26 cek baru",
+   "change": "Semua angka (155 unit, gap reserve 1.936.000/2.936.000, kas CASE-C, draw, generic_100) dihitung engine dan dicek terhadap data master atau angka naskah."
+  },
+  {
+   "id": "COR-CH07-08",
+   "page": "93–99",
+   "ref": "Editorial notes VIS-CH07 / XC-19",
+   "change": "VIS-CH07-093 (alokasi), -096 dan -097 (timeline kas), -099 (draw) dibuat sebagai diagram vektor original dari engine; ID memakai format VIS-CHxx-ppp."
+  },
+  {
+   "id": "COR-CH07-09",
+   "page": 104,
+   "ref": "XC-14 / pedoman tools",
+   "change": "Rujukan Decision Engine diberi label konseptual; fitur aktual belum diaudit."
+  }
+ ]
+}

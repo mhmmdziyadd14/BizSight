@@ -1,0 +1,1726 @@
+{
+ "schema": "CLARITY-CONTENT-1.0",
+ "version": "CH12-V01.0",
+ "status": "BATCH B5 PROOF — editorial production from manuscript V01 with logged corrections; not approved for publication",
+ "data_ref": "04_INCOME_SIMULATIONS/06_INCOME_SIMULATION_MASTER_DATA_V01.json",
+ "formula_ref": "04_INCOME_SIMULATIONS/engine/clarity-calc.mjs",
+ "derived_from": "03_MASTER_CONTENT/PART_V/CH12/29_CH12_14_DAY_IMPLEMENTATION_PROGRAM_MANUSCRIPT_V01.md",
+ "chapter": {
+  "id": "CH12",
+  "number": "12",
+  "part": "V",
+  "title": "The 14-Day Implementation Program",
+  "title_id": "Program Implementasi 14 Hari",
+  "framework": [
+   "CF01",
+   "CF02",
+   "CF03",
+   "CF04",
+   "CF05",
+   "CF06",
+   "CF07"
+  ],
+  "stage": "ALL",
+  "paths": [
+   "A",
+   "B",
+   "C"
+  ],
+  "page_range": [
+   159,
+   170
+  ],
+  "customer_question": "Apa yang harus gue kerjakan selama 14 hari?",
+  "output": "Project dossier, decision memo dan roadmap 90 hari",
+  "kit": "KIT-01–05 · VCP/PCC/DE sesuai kebutuhan",
+  "next": {
+   "id": "END",
+   "title": "Akhir buku · lanjut dengan Implementation Kits KIT-01–05",
+   "page": 170
+  }
+ },
+ "sections": [
+  {
+   "content_id": "CH12.01",
+   "title": "Day 01–03: income goal, model, opportunity",
+   "short": "Day 01–03",
+   "pages": [
+    159,
+    160
+   ]
+  },
+  {
+   "content_id": "CH12.02",
+   "title": "Day 04–06: product definition, brief, sourcing",
+   "short": "Day 04–06",
+   "pages": [
+    161,
+    162
+   ]
+  },
+  {
+   "content_id": "CH12.03",
+   "title": "Day 07–09: costing, pricing, income target",
+   "short": "Day 07–09",
+   "pages": [
+    163,
+    164
+   ]
+  },
+  {
+   "content_id": "CH12.04",
+   "title": "Day 10–11: capital, cash flow, risk",
+   "short": "Day 10–11",
+   "pages": [
+    165,
+    166
+   ]
+  },
+  {
+   "content_id": "CH12.05",
+   "title": "Day 12–13: sales plan dan decision gate",
+   "short": "Day 12–13",
+   "pages": [
+    167,
+    168
+   ]
+  },
+  {
+   "content_id": "CH12.06",
+   "title": "Day 14: roadmap, review, export dan next steps",
+   "short": "Day 14 & dossier",
+   "pages": [
+    169,
+    170
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "id": "MOD-12A",
+   "sim": null,
+   "name": "14-Day Tracker",
+   "page": 159,
+   "scope": "Status per hari CH12-D01–D14 di perangkat ini; tanpa progres otomatis dan tanpa GO otomatis (P0)"
+  }
+ ],
+ "pages": [
+  {
+   "page": 159,
+   "content_id": "CH12.01",
+   "layout": "T01",
+   "layout_name": "Chapter opener · Day 01",
+   "opener": {
+    "photo": {
+     "asset": "PH15_clipboard",
+     "caption": "Foto ilustratif (CC0). Bukan dokumen atau project nyata."
+    },
+    "headline": "Empat belas hari. Satu project. Satu keputusan.",
+    "intro": [
+     "Sekarang pakai semua yang sudah lo baca untuk menyusun satu project bisnis. Tidak perlu menyelesaikan seluruh pekerjaan operasional dalam 14 hari. Targetnya rencana yang bisa diperiksa, asumsi yang tercatat dan tindakan berikutnya yang sesuai bukti.",
+     "Kalau vendor belum merespons atau data belum tersedia, tandai BLOCKED atau HOLD dan lanjutkan pekerjaan yang tidak bergantung pada data itu. Jangan mengarang angka supaya tracker terlihat selesai."
+    ],
+    "pull": "Hasilnya rencana dan keputusan, bukan janji penjualan."
+   },
+   "lower": {
+    "left": [
+     {
+      "type": "outputs",
+      "title": "Day 01 · Know your starting point",
+      "items": [
+       "Pilih jalur: Start Small, Build Your Brand atau Grow Your Profit",
+       "Isi baseline CH00 / KIT-01: modal bisnis, target laba sebelum pajak, waktu, batas kerugian, cadangan minimum",
+       "Pisahkan uang pribadi dari kebutuhan bisnis",
+       "Bisnis existing: rekonsiliasi periode terakhir, stok dan kewajiban. Bisnis baru: tandai yang belum diketahui"
+      ]
+     },
+     {
+      "type": "module",
+      "id": "MOD-12A",
+      "text": "Catat status tiap hari (planned, in progress, documented, blocked) di perangkat lo."
+     }
+    ],
+    "right": [
+     {
+      "type": "toc"
+     },
+     {
+      "type": "outputs",
+      "title": "Output Day 01",
+      "items": [
+       "Business baseline & income goal (KIT-01)",
+       "Bukti: catatan modal/biaya atau asumsi berlabel",
+       "Selesai bukan berarti gate GO"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "page": 160,
+   "content_id": "CH12.01",
+   "layout": "T12A",
+   "layout_name": "Day 02–03",
+   "kicker": "12.01 — DAY 02–03 · CHOOSE A MODEL & FIND AN OPPORTUNITY",
+   "title": "Pilih model, lalu satu peluang yang bisa diuji.",
+   "dek": "Day 02: bandingkan minimal dua alternatif model bisnis; pisahkan product strategy dari fulfillment strategy. Day 03: satu kelompok customer, use case, alternatif saat ini, kebutuhan yang belum terpenuhi dan alasan produk mungkin dipilih.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "program14",
+       "opts": {
+        "hi": [
+         2,
+         3
+        ]
+       },
+       "id": "VIS-CH12-02",
+       "caption": "Peta 14 hari. Hari 02–03 menyusun model dan opportunity card."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 4,
+       "items": [
+        {
+         "tag": "OUTPUT",
+         "title": "Model & opportunity",
+         "body": "Model terpilih, batas eksperimen, opportunity card dan pertanyaan riset."
+        },
+        {
+         "tag": "BUKTI",
+         "title": "Matrix & catatan riset",
+         "body": "Observasi atau percakapan nyata, dengan sumber, tanggal dan keterbatasan."
+        },
+        {
+         "tag": "MANUAL · TOOL",
+         "title": "KIT-01 · CH01–03",
+         "body": "Existing owner: bandingkan optimasi SKU lama vs SKU baru."
+        },
+        {
+         "tag": "SCOPE KEPUTUSAN",
+         "title": "GO eksplorasi saja",
+         "body": "Bukan pembelian stok.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/8",
+       "cls": "tight",
+       "title": "Dua model · isi",
+       "head": [
+        "",
+        "Model 1",
+        "Model 2"
+       ],
+       "rows": [
+        [
+         "Biaya awal",
+         "",
+         ""
+        ],
+        [
+         "Waktu",
+         "",
+         ""
+        ],
+        [
+         "Kemampuan & kontrol kualitas",
+         "",
+         ""
+        ],
+        [
+         "Cara menguji demand",
+         "",
+         ""
+        ]
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "boxLine",
+         "label": "CASE-A",
+         "text": "Bisa menguji phone lanyard untuk mobilitas, tapi segmennya tetap hipotesis sampai diperiksa."
+        },
+        {
+         "type": "warn",
+         "label": "DUGAAN = E01",
+         "text": "Kalau baru dugaan, catat sebagai E01. Jangan sebut demand tervalidasi."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "record",
+       "title": "CH12-D02–03 · status hari ini",
+       "fields": [
+        "Model terpilih · alasan · batas eksperimen",
+        "Customer · use case · alternatif saat ini",
+        "Pertanyaan riset · eksperimen yang direncanakan",
+        "Bukti (evidence ID) · blocker · tindakan berikutnya · tanggal review"
+       ],
+       "decision": [
+        "PLANNED",
+        "IN PROGRESS",
+        "DOCUMENTED",
+        "BLOCKED"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Action ID CH12-D02 dan CH12-D03. Status dicatat per hari."
+  },
+  {
+   "page": 161,
+   "content_id": "CH12.02",
+   "layout": "T12A",
+   "layout_name": "Day 04–05",
+   "kicker": "12.02 — DAY 04–05 · DEFINE THE PRODUCT & BUILD YOUR BRIEF",
+   "title": "Dari kebutuhan ke brief versi awal.",
+   "dek": "Day 04: kategori, fungsi utama, must-have, nice-to-have, fitur yang ditunda, SKU awal dan kisaran harga yang ingin diuji. Day 05: brief dengan identitas project/SKU, referensi berlabel, dimensi, material atau spesifikasi supplier, komponen, metode ukur, quality requirements dan packaging.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 4,
+       "items": [
+        {
+         "tag": "OUTPUT",
+         "title": "Direction & brief",
+         "body": "Daftar persyaratan dan brief versi awal, plus pertanyaan teknis."
+        },
+        {
+         "tag": "BUKTI",
+         "title": "Dokumen berversi",
+         "body": "Catat dokumen, versi, PIC dan biaya yang belum diketahui."
+        },
+        {
+         "tag": "MANUAL · TOOL",
+         "title": "VCP · KIT-03 · CH04",
+         "body": "VCP kalau fitur relevan tersedia; manual tetap jalan."
+        },
+        {
+         "tag": "SCOPE KEPUTUSAN",
+         "title": "Sample tidak wajib",
+         "body": "Tidak perlu membuat sample di hari ini.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Product direction · isi",
+       "cls": "blank tall",
+       "head": [
+        "Must-have",
+        "Nice-to-have",
+        "Ditunda",
+        "Bukti untuk klaim fungsi / kualitas"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/8",
+       "cols": 3,
+       "items": [
+        {
+         "tag": "ORIGINAL BRAND",
+         "title": "Rencana BOM & sample"
+        },
+        {
+         "tag": "READY GOODS",
+         "title": "Spesifikasi supplier",
+         "body": "Tanpa techpack fiktif."
+        },
+        {
+         "tag": "EXISTING",
+         "title": "Revisi bagian yang berubah"
+        }
+       ]
+      },
+      {
+       "type": "action",
+       "col": "8/13",
+       "text": "Buat preliminary costing supaya rencana sample sesuai batas biaya."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "record",
+       "title": "CH12-D04–05 · status hari ini",
+       "fields": [
+        "Kategori · fungsi utama · SKU awal",
+        "Kisaran harga uji · preliminary costing",
+        "Brief versi · pertanyaan teknis terbuka",
+        "Bukti (evidence ID) · blocker · tindakan berikutnya · tanggal review"
+       ],
+       "decision": [
+        "PLANNED",
+        "IN PROGRESS",
+        "DOCUMENTED",
+        "BLOCKED"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Action ID CH12-D04 dan CH12-D05."
+  },
+  {
+   "page": 162,
+   "content_id": "CH12.02",
+   "layout": "T12B",
+   "layout_name": "Day 06",
+   "kicker": "12.02 — DAY 06 · BUILD YOUR SOURCING PLAN",
+   "title": "Quotation dengan scope yang sama.",
+   "dek": "Cari alternatif supplier atau evaluasi vendor existing. Minta quotation untuk material, jasa, packaging, QC, inbound, MOQ, lead time dan payment terms. Catat tanggal berlaku, kapasitas dan tanggung jawab barang cacat.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 4,
+       "items": [
+        {
+         "tag": "OUTPUT",
+         "title": "Sourcing plan",
+         "body": "Shortlist, permintaan/perbandingan quotation, rencana sample atau pilot."
+        },
+        {
+         "tag": "BUKTI",
+         "title": "Quote tertulis",
+         "body": "Harga tanpa quote = estimasi berlabel."
+        },
+        {
+         "tag": "MANUAL · TOOL",
+         "title": "KIT-02 · KIT-03",
+         "body": "Vendor comparison dan production readiness."
+        },
+        {
+         "tag": "SCOPE KEPUTUSAN",
+         "title": "Tidak ada pembelian wajib",
+         "body": "Sample hanya dalam batas risiko; bulk order menunggu CF05.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Vendor tracker · isi",
+       "cls": "blank tall",
+       "head": [
+        "Vendor",
+        "Scope",
+        "MOQ",
+        "Tanggal quote",
+        "Payment",
+        "Bukti yang kurang",
+        "Follow-up",
+        "Owner"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/7",
+       "label": "BELUM ADA BALASAN",
+       "text": "Buat request for quotation dan tetapkan tanggal tindak lanjut. Status hari ini boleh BLOCKED; lanjutkan Day 07 dengan estimasi berlabel."
+      },
+      {
+       "type": "pull",
+       "col": "7/13",
+       "text": "Jangan isi harga vendor dari tebakan."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "cls": "blank",
+       "title": "Quote dinormalisasi · isi, scope dan quantity sama",
+       "head": [
+        "Vendor",
+        "Barang",
+        "Packaging",
+        "QC",
+        "Inbound",
+        "Total / unit",
+        "Berlaku s.d."
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "record",
+       "title": "CH12-D06 · status hari ini",
+       "fields": [
+        "Vendor shortlist · scope yang disamakan",
+        "MOQ · lead time · payment terms",
+        "Bukti (evidence ID) · blocker · tindakan berikutnya · tanggal review"
+       ],
+       "decision": [
+        "PLANNED",
+        "IN PROGRESS",
+        "DOCUMENTED",
+        "BLOCKED"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Action ID CH12-D06."
+  },
+  {
+   "page": 163,
+   "content_id": "CH12.03",
+   "layout": "T12B",
+   "layout_name": "Day 07–08",
+   "kicker": "12.03 — DAY 07–08 · CALCULATE COST & PRICE",
+   "title": "Biaya dulu, baru harga.",
+   "dek": "Day 07: biaya produk dari BOM atau quotation barang jadi yang lengkap; pisahkan biaya jual variabel, biaya tetap periode dan development satu kali. Day 08: harga jual bersih yang ingin diuji, dengan fee persentase, diskon, retur dan akuisisi tanpa menghitung biaya dua kali.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "ledger",
+       "col": "1/7",
+       "title": "CASE-B · per unit",
+       "lines": [
+        [
+         "Harga jual bersih",
+         "{{B.price}}",
+         false
+        ],
+        [
+         "Biaya produk variabel",
+         "{{B.product}}",
+         true
+        ],
+        [
+         "Biaya jual variabel",
+         "{{B.selling}}",
+         true
+        ]
+       ],
+       "total": [
+        "Kontribusi / unit",
+        "{{B.contribution}}"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "7/13",
+       "blocks": [
+        {
+         "type": "chain",
+         "cls": "light",
+         "items": [
+          {
+           "label": "Product margin",
+           "value": "{{B.margin}}"
+          },
+          {
+           "label": "Contribution margin",
+           "value": "{{B.cm}}",
+           "hi": true
+          }
+         ]
+        },
+        {
+         "type": "warn",
+         "label": "BUKAN LABA BERSIH",
+         "text": "Product margin {{B.margin}} dihitung sebelum biaya jual. Itu bukan contribution margin {{B.cm}}, apalagi laba bersih."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 4,
+       "items": [
+        {
+         "tag": "OUTPUT",
+         "title": "Cost sheet & pricing",
+         "body": "Cost sheet berversi dan pricing scenario dengan batas kontribusi."
+        },
+        {
+         "tag": "BUKTI",
+         "title": "BOM / quotation",
+         "body": "Estimasi hanya dengan label dan rentang; perbarui setelah sample/quote final."
+        },
+        {
+         "tag": "MANUAL · TOOL",
+         "title": "PCC · CH06 · KIT-01",
+         "body": "Verifikasi kemampuan aplikasi sebelum mengikuti instruksi UI."
+        },
+        {
+         "tag": "SCOPE KEPUTUSAN",
+         "title": "Worksheet tetap jalan",
+         "body": "Tidak bergantung pada akses aplikasi aktif.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "boxLine",
+       "col": "1/13",
+       "label": "BIAYA TETAP YANG DIALOKASIKAN",
+       "text": "Kalau biaya tetap dialokasikan per unit, catat basis alokasinya dan jangan kurangi lagi saat menghitung laba dengan metode yang sama."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "record",
+       "title": "CH12-D07–08 · status hari ini",
+       "fields": [
+        "Biaya produk · biaya jual variabel · tetap · development",
+        "Harga uji · kontribusi / unit · batas kontribusi",
+        "Bukti (evidence ID) · blocker · tindakan berikutnya · tanggal review"
+       ],
+       "decision": [
+        "PLANNED",
+        "IN PROGRESS",
+        "DOCUMENTED",
+        "BLOCKED"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-B kanonik, dihitung engine."
+  },
+  {
+   "page": 164,
+   "content_id": "CH12.03",
+   "layout": "T12B",
+   "layout_name": "Day 09",
+   "kicker": "12.03 — DAY 09 · TURN YOUR INCOME GOAL INTO A SALES TARGET",
+   "title": "Target bukan forecast.",
+   "dek": "Hitung break-even dan target unit hanya kalau kontribusi positif. Untuk beberapa SKU, pakai rencana mix dengan kontribusi yang sesuai dan uji perubahan mix. Evaluasi demand, kapasitas, stok dan waktu pemenuhan.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "formulas",
+       "col": "1/13",
+       "items": [
+        [
+         "Break-even",
+         "ceil(biaya tetap ÷ kontribusi per unit)"
+        ],
+        [
+         "Target unit",
+         "ceil((target laba + biaya tetap) ÷ kontribusi per unit)"
+        ],
+        [
+         "CASE-A",
+         "ceil(({{A.target}} + {{A.fixed}}) ÷ {{A.contribution}}) = {{A.targetUnits}} unit"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "chain",
+       "col": "1/13",
+       "cls": "light",
+       "items": [
+        {
+         "label": "Target unit",
+         "value": "{{A.targetUnits}} unit"
+        },
+        {
+         "label": "Omzet",
+         "token": "A.targetRevenue"
+        },
+        {
+         "label": "Laba",
+         "token": "A.targetProfit"
+        },
+        {
+         "label": "Beli {{A.targetUnits}} unit sekaligus",
+         "token": "A.targetGoods",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/7",
+       "label": "CAPACITY GAP",
+       "text": "Membeli {{A.targetUnits}} unit sekaligus butuh {{A.targetGoods|w}}, melebihi modal {{A.capital|w}}. Batch {{A.qty}} adalah opsi pengujian, bukan jaminan target bulan pertama tercapai."
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "KONTRIBUSI ≤ 0",
+       "text": "Tandai REVISE. Jangan tampilkan target unit tak terhingga sebagai rencana."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "cls": "blank",
+       "title": "Income plan lo · isi",
+       "head": [
+        "SKU / mix",
+        "Kontribusi",
+        "Biaya tetap",
+        "Target laba",
+        "Break-even",
+        "Target unit",
+        "Capacity gap"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "record",
+       "title": "CH12-D09 · status hari ini",
+       "fields": [
+        "Target laba · kontribusi · biaya tetap",
+        "Target unit · omzet · break-even · capacity gap",
+        "Bukti (evidence ID) · blocker · tindakan berikutnya · tanggal review"
+       ],
+       "decision": [
+        "PLANNED",
+        "IN PROGRESS",
+        "DOCUMENTED",
+        "BLOCKED"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-A kanonik. Manual KIT-01, CH07; Income Planner (MOD-01A) atau PCC sesuai fungsi aktual."
+  },
+  {
+   "page": 165,
+   "content_id": "CH12.04",
+   "layout": "T12C",
+   "layout_name": "Day 10",
+   "kicker": "12.04 — DAY 10 · BUILD YOUR CAPITAL & CASH PLAN",
+   "title": "Saldo terendah, bukan saldo akhir.",
+   "dek": "Susun tanggal pembayaran sample, vendor, biaya jual, biaya tetap, kewajiban dan penerimaan penjualan. Masukkan kas awal dan cadangan minimum. Hitung saldo setiap event, minimum cash, gap terhadap nol dan terhadap reserve.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "chain",
+       "col": "1/13",
+       "cls": "light",
+       "items": [
+        {
+         "label": "Saldo terendah sebelum settlement",
+         "token": "B.minCash",
+         "hi": true
+        },
+        {
+         "label": "Kas akhir",
+         "token": "B.base.cash"
+        },
+        {
+         "label": "Laba setelah development",
+         "token": "B.base.afterSetup"
+        },
+        {
+         "label": "Gap kalau biaya tetap dibayar lebih awal",
+         "token": "D12.gapEarly"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "boxLine",
+       "col": "1/7",
+       "label": "CASE-B",
+       "text": "Modal {{B.capital|w}}, development {{B.setup|w}}, {{B.qty}} unit barang {{B.stockCost|w}}, {{B.base.sold}} unit terjual. Kas akhir tidak membuktikan semua pembayaran bisa dilakukan tepat waktu."
+      },
+      {
+       "type": "list",
+       "col": "7/13",
+       "style": "boxchk",
+       "title": "Skenario yang diuji",
+       "items": [
+        "Settlement terlambat",
+        "Biaya naik",
+        "Demand lebih rendah dan lebih tinggi, kalau biaya jual dibayar lebih dulu"
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Cash timeline · isi",
+       "cls": "blank",
+       "head": [
+        "Tanggal",
+        "Event",
+        "Masuk",
+        "Keluar",
+        "Saldo",
+        "Di atas reserve?"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "record",
+       "title": "CH12-D10 · status hari ini",
+       "fields": [
+        "Kas awal · reserve · alokasi modal",
+        "Saldo minimum · funding gap terhadap nol dan reserve",
+        "Bukti (evidence ID) · blocker · tindakan berikutnya · tanggal review"
+       ],
+       "decision": [
+        "PLANNED",
+        "IN PROGRESS",
+        "DOCUMENTED",
+        "BLOCKED"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-B kanonik (timeline CH07). Manual CH07, KIT-01/03; DE hanya kalau fungsi relevan terverifikasi."
+  },
+  {
+   "page": 166,
+   "content_id": "CH12.04",
+   "layout": "T12C",
+   "layout_name": "Day 11",
+   "kicker": "12.04 — DAY 11 · DOCUMENT YOUR RISKS",
+   "title": "Tulis risikonya sebelum mengeluarkan uang.",
+   "dek": "Tentukan maximum acceptable loss, bukan hanya batas pengeluaran. Biaya barang yang belum terjual tidak otomatis jadi kerugian; perkirakan nilai pemulihan dengan hati-hati, termasuk kemungkinan nol.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Risk register · isi",
+       "cls": "blank tall",
+       "head": [
+        "Kejadian",
+        "Penyebab",
+        "Dampak",
+        "Bukti",
+        "Mitigation",
+        "Owner",
+        "Trigger",
+        "Review"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 4,
+       "title": "Area yang dipertimbangkan",
+       "items": [
+        {
+         "tag": "01",
+         "title": "Kualitas & vendor",
+         "body": "Cacat, keterlambatan."
+        },
+        {
+         "tag": "02",
+         "title": "Demand & retur",
+         "body": "Lebih rendah dari rencana."
+        },
+        {
+         "tag": "03",
+         "title": "Biaya & settlement",
+         "body": "Naik atau terlambat cair."
+        },
+        {
+         "tag": "04",
+         "title": "Kapasitas",
+         "body": "Fulfillment dan layanan.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/7",
+       "label": "TIDAK ADA SKOR AJAIB",
+       "text": "Tidak ada skor otomatis yang bisa menghapus critical blocker. Data risiko belum lengkap: HOLD. Batas kas atau risiko tidak terpenuhi: REVISE, HOLD atau STOP."
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "DEPOSIT ≠ LABA",
+       "text": "Deposit customer bukan laba yang bebas dipakai."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "record",
+       "title": "CH12-D11 · status hari ini",
+       "fields": [
+        "Maximum acceptable loss · test quantity limit",
+        "Critical blockers · alternatif",
+        "Bukti (evidence ID) · blocker · tindakan berikutnya · tanggal review"
+       ],
+       "decision": [
+        "PLANNED",
+        "IN PROGRESS",
+        "DOCUMENTED",
+        "BLOCKED"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Manual KIT-03 dan CH08. DE dapat membantu kalau kemampuan aktualnya sesuai."
+  },
+  {
+   "page": 167,
+   "content_id": "CH12.05",
+   "layout": "T12D",
+   "layout_name": "Day 12",
+   "kicker": "12.05 — DAY 12 · PLAN YOUR FIRST SALES EXPERIMENT",
+   "title": "Hari perencanaan, bukan hari launching.",
+   "dek": "Tentukan target customer, channel, offer, foto atau demo, informasi produk, checkout, fulfillment, budget cap, indikator dan tanggal evaluasi. Tentukan cara mencatat order, unit, customer baru, refund, biaya akuisisi, kontribusi dan settlement.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Sales experiment plan",
+       "rows": [
+        "Hypothesis",
+        "Customer · channel",
+        "Offer · proof",
+        "Budget cap · stop rule",
+        "Metric · tracking",
+        "Fulfillment",
+        "Review"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "boxNavy",
+         "label": "PRODUK BELUM SIAP?",
+         "text": "Pakai riset atau waitlist tanpa pembayaran. Jangan menerima pembayaran atau memulai campaign hanya karena hari ke-12 sudah tiba."
+        },
+        {
+         "type": "warn",
+         "label": "BUKTI AKTUAL",
+         "text": "Jangan membuat review atau scarcity palsu."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 4,
+       "items": [
+        {
+         "tag": "OUTPUT",
+         "title": "Sales plan & creative brief",
+         "body": "Satu eksperimen dengan batas biaya dan aturan berhenti."
+        },
+        {
+         "tag": "BUKTI",
+         "title": "Data yang bisa dicatat",
+         "body": "Order, unit, customer baru, refund, kontribusi, settlement."
+        },
+        {
+         "tag": "MANUAL · TOOL",
+         "title": "KIT-04 · CH09–10",
+         "body": "Existing owner: eksperimen optimasi dari data penjualan lama."
+        },
+        {
+         "tag": "SCOPE KEPUTUSAN",
+         "title": "Belum eksekusi",
+         "body": "Eksekusi menunggu gate hari 13.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "cls": "blank",
+       "title": "Cara mencatat · isi sebelum eksperimen",
+       "head": [
+        "Data",
+        "Sumber",
+        "Siapa mencatat",
+        "Kapan direkonsiliasi"
+       ],
+       "rows": [
+        [
+         "Order, unit · customer baru",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Refund · biaya akuisisi",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Kontribusi · settlement",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "record",
+       "title": "CH12-D12 · status hari ini",
+       "fields": [
+        "Eksperimen · channel · budget cap · tanggal evaluasi",
+        "Bukti (evidence ID) · blocker · tindakan berikutnya · tanggal review"
+       ],
+       "decision": [
+        "PLANNED",
+        "IN PROGRESS",
+        "DOCUMENTED",
+        "BLOCKED"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Action ID CH12-D12. Sesuai DL-019: hari 12 = rencana penjualan, hari 13 = decision gate."
+  },
+  {
+   "page": 168,
+   "content_id": "CH12.05",
+   "layout": "T12D",
+   "layout_name": "Day 13 decision gate",
+   "cls": "paper",
+   "kicker": "12.05 — DAY 13 · MAKE THE DECISION BEFORE COMMITTING",
+   "title": "Putuskan sebelum berkomitmen.",
+   "dek": "Kumpulkan bukti product, demand, economics, cash dan capacity. Periksa versi brief, quote, hasil sample kalau perlu, risk register, batas kerugian, cash minimum dan sales plan. Catat alasan untuk setiap PASS, REVISE, HOLD atau N/A.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "decisions",
+       "col": "1/13",
+       "items": [
+        [
+         "GO",
+         "Tindakan spesifik dengan batas modal, quantity dan tanggal review",
+         "GO riset ≠ GO produksi."
+        ],
+        [
+         "REVISE",
+         "Rencana bisa diperbaiki",
+         "Kontribusi di bawah batas; revisi harga atau biaya."
+        ],
+        [
+         "HOLD",
+         "Bukti atau prasyarat kritis belum lengkap",
+         "Quote vendor belum masuk."
+        ],
+        [
+         "STOP",
+         "Rencana tidak layak",
+         "Funding gap tidak bisa ditutup."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "record",
+       "col": "1/8",
+       "title": "Decision memo · CH12-D13",
+       "fields": [
+        "Scope keputusan",
+        "Status · alasan",
+        "Evidence IDs",
+        "Blocker yang masih terbuka",
+        "Budget / quantity cap",
+        "Owner · tanggal review"
+       ],
+       "decision": [
+        "GO",
+        "REVISE",
+        "HOLD",
+        "STOP"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "warn",
+         "label": "N/A BUKAN JALAN PINTAS",
+         "text": "N/A hanya untuk persyaratan yang benar-benar tidak relevan dengan scope. Critical risks tetap diperiksa."
+        },
+        {
+         "type": "boxNavy",
+         "label": "KEPUTUSAN TETAP DI LO",
+         "text": "Checklist yang selesai bukan bukti kelayakan. Aplikasi tidak memberi GO otomatis."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "cls": "blank",
+       "title": "Bukti per area · PASS / REVISE / HOLD / N/A",
+       "head": [
+        "Area",
+        "Status",
+        "Alasan",
+        "Evidence ID"
+       ],
+       "rows": [
+        [
+         "Product · QC",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Demand",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Economics",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Cash · batas kerugian",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Capacity · fulfillment",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 3,
+     "blocks": [
+      {
+       "type": "boxLine",
+       "col": "1/13",
+       "label": "SEBELUM GATE DITINJAU",
+       "text": "Tidak ada komitmen material, PO massal atau eksekusi sales experiment. Perubahan biaya, vendor, produk atau kondisi kas butuh review ulang."
+      }
+     ]
+    }
+   ],
+   "note": "Manual KIT-03/04; DE kalau tersedia. Keputusan akhir tetap pengguna."
+  },
+  {
+   "page": 169,
+   "content_id": "CH12.06",
+   "layout": "T12E",
+   "layout_name": "Day 14",
+   "kicker": "12.06 — DAY 14 · BUILD YOUR NEXT 90 DAYS",
+   "title": "Rencana tiga fase, dari bukti yang lo punya.",
+   "dek": "Kalau belum siap berjualan, roadmap boleh seluruhnya berisi riset, sample, costing dan persiapan, bukan target ekspansi yang dipaksakan.",
+   "rows": [
+    {
+     "mt": 3,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "roadmap90",
+       "id": "VIS-CH12-11",
+       "caption": "Struktur sama dengan CH11 hlm. 158. Review di hari 30, 60 dan 90."
+      }
+     ]
+    },
+    {
+     "mt": 3,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 4,
+       "items": [
+        {
+         "tag": "OUTPUT",
+         "title": "90-day roadmap",
+         "body": "Baseline KPI, target, budget cap, review 30/60/90, PIC dan tindakan berikutnya."
+        },
+        {
+         "tag": "BUKTI",
+         "title": "Baseline aktual",
+         "body": "Atau asumsi berlabel kalau belum ada transaksi."
+        },
+        {
+         "tag": "MANUAL · TOOL",
+         "title": "KIT-05",
+         "body": "Roadmap dan tracker yang bisa diulang."
+        },
+        {
+         "tag": "SCOPE KEPUTUSAN",
+         "title": "Scope per fase",
+         "body": "Fase berikutnya tidak otomatis GO.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 3,
+     "blocks": [
+      {
+       "type": "boxLine",
+       "col": "1/7",
+       "label": "CASE-C",
+       "text": "Fokus awal bisa menguji perbaikan biaya jual, lalu demand dan restock setelah bukti cukup. Tidak ada jaminan laba {{C.target|w}} atau volume {{C.targetUnits}} unit akan tercapai."
+      },
+      {
+       "type": "pull",
+       "col": "7/13",
+       "text": "Roadmap yang jujur lebih berguna dari roadmap yang ambisius."
+      }
+     ]
+    },
+    {
+     "mt": 3,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "cls": "blank tight",
+       "title": "Rencana per fase · isi",
+       "head": [
+        "Fase",
+        "Fokus",
+        "KPI · guardrail",
+        "Budget cap",
+        "Review"
+       ],
+       "rows": [
+        [
+         "01–30",
+         "",
+         "",
+         "",
+         "Hari 30"
+        ],
+        [
+         "31–60",
+         "",
+         "",
+         "",
+         "Hari 60"
+        ],
+        [
+         "61–90",
+         "",
+         "",
+         "",
+         "Hari 90"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 3,
+     "blocks": [
+      {
+       "type": "record",
+       "title": "CH12-D14 · status hari ini",
+       "fields": [
+        "KPI baseline · target · budget cap · PIC",
+        "Bukti (evidence ID) · blocker · tindakan berikutnya · tanggal review"
+       ],
+       "decision": [
+        "PLANNED",
+        "IN PROGRESS",
+        "DOCUMENTED",
+        "BLOCKED"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Action ID CH12-D14. BUSINESS SIMULATION · CASE-C kanonik."
+  },
+  {
+   "page": 170,
+   "content_id": "CH12.06",
+   "layout": "T12F",
+   "layout_name": "Business dossier",
+   "cls": "paper",
+   "kicker": "12.06 — YOUR BUSINESS DOSSIER",
+   "title": "Dossier bisnis lo.",
+   "dek": "Ukuran keberhasilan program bukan jumlah kotak yang dicentang, tapi seberapa jelas keputusan berikutnya dan informasi yang masih harus dikumpulkan. Kalau hasil akhirnya HOLD, lo tetap dapat sesuatu yang bernilai: alasan untuk tidak mengeluarkan modal sebelum siap.",
+   "rows": [
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "program14",
+       "id": "VIS-CH12-12",
+       "caption": "Satu dokumen per hari. Tandai actual, estimate atau unknown."
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "cls": "tight",
+       "title": "Isi dossier · project ID, SKU ID, jalur, versi dan tanggal",
+       "head": [
+        "Dokumen",
+        "Hari",
+        "Actual / estimate / unknown",
+        "Bukti · owner · status"
+       ],
+       "rows": [
+        [
+         "Baseline & tujuan",
+         "01",
+         "",
+         ""
+        ],
+        [
+         "Opportunity card · model selection",
+         "02–03",
+         "",
+         ""
+        ],
+        [
+         "Product direction · brief · supplier evaluation",
+         "04–06",
+         "",
+         ""
+        ],
+        [
+         "Cost sheet · pricing · income/capacity plan",
+         "07–09",
+         "",
+         ""
+        ],
+        [
+         "Capital/cash forecast · risk register",
+         "10–11",
+         "",
+         ""
+        ],
+        [
+         "Sales experiment plan · decision memo",
+         "12–13",
+         "",
+         ""
+        ],
+        [
+         "Roadmap 90 hari",
+         "14",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/7",
+       "label": "AKSES & PROGRESS",
+       "text": "Reading progress terpisah dari task progress. Akses tools 14 hari di paket utama mengikuti ketentuan aktivasi dan entitlement yang disetujui; program boleh dilanjutkan manual meski akses aplikasi berakhir. Perpanjangan opsional, tidak otomatis. PWA adalah entitlement terpisah."
+      },
+      {
+       "type": "stack",
+       "col": "7/13",
+       "blocks": [
+        {
+         "type": "module",
+         "id": "MOD-12A",
+         "text": "Lihat ringkasan status 14 hari dan salin sebagai teks."
+        },
+        {
+         "type": "warn",
+         "label": "EKSPOR",
+         "text": "Salin atau cetak worksheet manual. Jangan janjikan ekspor aplikasi sebelum fiturnya diuji."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "boxLine",
+       "col": "1/13",
+       "label": "CLARITY LAB. STOP GUESSING. START DECIDING.",
+       "text": "Lo tidak harus tahu semuanya sebelum memulai. Tapi lo harus tahu apa yang belum diketahui sebelum mengambil keputusan yang sulit dibatalkan. Mulai dari peluang, bangun produk, pahami uang, uji penjualan, dan perbaiki bisnis berdasarkan bukti."
+      }
+     ]
+    }
+   ],
+   "note": "Output CH12: project dossier, decision memo dan roadmap 90 hari. Rincian aktivasi mengikuti implementasi yang diuji dan informasi pembelian (DL-010 masih terbuka)."
+  }
+ ],
+ "sources": [],
+ "corrections": [
+  {
+   "id": "COR-CH12-01",
+   "page": 159,
+   "ref": "XC-15",
+   "change": "Halaman 159 dijadikan opener; isi Day 01 (jalur, baseline, output, status) dipindah ke bagian bawah opener."
+  },
+  {
+   "id": "COR-CH12-02",
+   "page": "159–169",
+   "ref": "Interactive spec · brief §17 P0",
+   "change": "Setiap hari punya record status (planned / in progress / documented / blocked) dengan action ID CH12-D01–D14, sama dengan modul 14-Day Tracker (MOD-12A). Status tidak maju otomatis; selesai ≠ GO."
+  },
+  {
+   "id": "COR-CH12-03",
+   "page": "163, 164, 165, 169",
+   "ref": "Engine CALC-1.1.0",
+   "change": "CASE-B (45.400; 37,65% vs 17,8%), CASE-A (88 unit; 13,112 jt; 3,02 jt; 7,48 jt), CASE-B kas (64.000; 14,364 jt; 724.000; gap 936.000) dan CASE-C (218 unit) memakai token yang sama dengan bab sebelumnya, dihitung engine."
+  },
+  {
+   "id": "COR-CH12-04",
+   "page": 168,
+   "ref": "DL-019",
+   "change": "Hari 12 = rencana penjualan, hari 13 = decision gate; contoh pada kartu keputusan ditambahkan sebagai ilustrasi, bukan kasus nyata."
+  },
+  {
+   "id": "COR-CH12-05",
+   "page": "160, 169",
+   "ref": "Editorial notes VIS-CH12",
+   "change": "Peta 14 hari (VIS-CH12-02) dan roadmap 90 hari (VIS-CH12-11, sama dengan VIS-CH11-14) dibuat sebagai diagram vektor original. Visual hari lain diwujudkan sebagai worksheet, tabel dan record."
+  },
+  {
+   "id": "COR-CH12-06",
+   "page": 170,
+   "ref": "DL-010 · DL-011",
+   "change": "Catatan akses tidak menyebut titik awal 14 hari (DL-010 terbuka). Tidak ada janji ekspor aplikasi; modul tracker hanya menyalin teks ringkasan."
+  },
+  {
+   "id": "COR-CH12-07",
+   "page": 159,
+   "ref": "X9",
+   "change": "Opener memakai ulang PH15_clipboard (CC0) karena API foto masih kena batas; foto final menunggu X9."
+  }
+ ]
+}

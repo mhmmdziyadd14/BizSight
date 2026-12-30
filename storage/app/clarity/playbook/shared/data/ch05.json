@@ -1,0 +1,1683 @@
+{
+ "schema": "CLARITY-CONTENT-1.0",
+ "version": "CH05-V01.0",
+ "status": "BATCH B2 PROOF — editorial production from manuscript V01 with logged corrections; not approved for publication",
+ "data_ref": "04_INCOME_SIMULATIONS/06_INCOME_SIMULATION_MASTER_DATA_V01.json",
+ "formula_ref": "04_INCOME_SIMULATIONS/engine/clarity-calc.mjs",
+ "derived_from": "03_MASTER_CONTENT/PART_II/CH05/20_CH05_PRODUCTION_SUPPLY_CHAIN_MANUSCRIPT_V01.md",
+ "chapter": {
+  "id": "CH05",
+  "number": "05",
+  "part": "II",
+  "title": "Production & Supply Chain",
+  "title_id": "Produksi & Rantai Pasok",
+  "framework": [
+   "CF03"
+  ],
+  "stage": "DEVELOP",
+  "paths": [
+   "A",
+   "B",
+   "C"
+  ],
+  "page_range": [
+   57,
+   70
+  ],
+  "customer_question": "Siapa yang bisa membuatnya, kapan, dan kapan uang lo keluar?",
+  "output": "Rencana produksi siap-costing: vendor, quote ternormalisasi, quantity, jadwal, rencana QC",
+  "kit": "KIT-02 · KIT-03 · VCP opsional",
+  "next": {
+   "id": "CH06",
+   "title": "Product Economics & Pricing",
+   "page": 71
+  }
+ },
+ "sections": [
+  {
+   "content_id": "CH05.01",
+   "title": "Memilih partner produksi dan memverifikasi bukti",
+   "short": "Pilih vendor",
+   "pages": [
+    57,
+    58
+   ]
+  },
+  {
+   "content_id": "CH05.02",
+   "title": "Quotation, MOQ dan biaya pengadaan yang dinormalkan",
+   "short": "Quote & MOQ",
+   "pages": [
+    59,
+    60,
+    61
+   ]
+  },
+  {
+   "content_id": "CH05.03",
+   "title": "Negosiasi scope dan jadwal pembayaran",
+   "short": "Negosiasi & kas",
+   "pages": [
+    62,
+    63
+   ]
+  },
+  {
+   "content_id": "CH05.04",
+   "title": "Quantity dan timeline produksi yang realistis",
+   "short": "Quantity & timeline",
+   "pages": [
+    64,
+    65
+   ]
+  },
+  {
+   "content_id": "CH05.05",
+   "title": "Quality control: incoming, in-process, final",
+   "short": "Quality control",
+   "pages": [
+    66,
+    67,
+    68
+   ]
+  },
+  {
+   "content_id": "CH05.06",
+   "title": "Production readiness dan handoff ke costing",
+   "short": "Readiness & handoff",
+   "pages": [
+    69,
+    70
+   ]
+  }
+ ],
+ "modules": [],
+ "pages": [
+  {
+   "page": 57,
+   "content_id": "CH05.01",
+   "layout": "T01",
+   "layout_name": "Chapter opener",
+   "opener": {
+    "photo": {
+     "asset": "PH12_sewing_machine",
+     "caption": "Foto ilustratif (CC0). Bukan vendor atau fasilitas nyata."
+    },
+    "headline": "Pilih partner produksi, bukan cuma harga.",
+    "intro": [
+     "Vendor menentukan banyak hal yang tidak terlihat di quotation: kemampuan memenuhi spesifikasi, konsistensi, waktu, komunikasi, dan tanggung jawab saat ada masalah.",
+     "Mulai dari scope pekerjaan. Tiap scope menempatkan biaya, kepemilikan bahan dan risiko di pihak yang berbeda."
+    ],
+    "pull": "Unknown ditulis unknown, bukan nol."
+   },
+   "lower": {
+    "left": [
+     {
+      "type": "outputs",
+      "title": "Tiga scope kerja",
+      "items": [
+       "Beli barang jadi dari vendor",
+       "Beli material sendiri + bayar jasa jahit",
+       "Vendor mengurus seluruh pengadaan"
+      ]
+     },
+     {
+      "type": "outputs",
+      "title": "Shortlist berdasarkan",
+      "items": [
+       "Kategori dan kemampuan teknis",
+       "Lokasi, akses komunikasi, kapasitas indikatif",
+       "Bukti pekerjaan relevan (dengan izin)"
+      ]
+     }
+    ],
+    "right": [
+     {
+      "type": "toc"
+     },
+     {
+      "type": "outputs",
+      "title": "Output bab",
+      "items": [
+       "Vendor shortlist + evidence matrix (KIT-02)",
+       "Quote ternormalisasi, quantity dan jadwal kas",
+       "Rencana QC dan production readiness (KIT-03)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "page": 58,
+   "content_id": "CH05.01",
+   "layout": "T10V",
+   "layout_name": "Vendor evidence matrix",
+   "kicker": "05.01 — VERIFY THE EVIDENCE",
+   "title": "Nilai vendor dengan bukti.",
+   "dek": "Kirim brief versi yang sama ke 2–3 vendor untuk scope yang sama. Minta quotation tertulis, sample dan lead time. Lalu nilai dengan bobot yang disesuaikan sebelum menilai.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/8",
+       "title": "KIT-02 · bobot default usulan (bukan benchmark industri)",
+       "cls": "tight",
+       "head": [
+        "Parameter",
+        "Bobot",
+        "Skor 1–5",
+        "Bukti"
+       ],
+       "rows": [
+        [
+         "Product quality",
+         "25%",
+         "",
+         ""
+        ],
+        [
+         "Total cost",
+         "20%",
+         "",
+         ""
+        ],
+        [
+         "MOQ / capital",
+         "15%",
+         "",
+         ""
+        ],
+        [
+         "Lead time",
+         "10%",
+         "",
+         ""
+        ],
+        [
+         "Capacity",
+         "10%",
+         "",
+         ""
+        ],
+        [
+         "Payment terms",
+         "10%",
+         "",
+         ""
+        ],
+        [
+         "Communication",
+         "5%",
+         "",
+         ""
+        ],
+        [
+         "Defect resolution",
+         "5%",
+         "",
+         ""
+        ],
+        [
+         "Cakupan bukti",
+         "100%",
+         "__ / 8",
+         ""
+        ]
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "defs",
+         "items": [
+          [
+           "Skor 1",
+           "Tidak memenuhi",
+           "Kriteria tidak terpenuhi."
+          ],
+          [
+           "Skor 3",
+           "Memenuhi batas",
+           "Sesuai batas minimum."
+          ],
+          [
+           "Skor 5",
+           "Melampaui",
+           "Melampaui kriteria, terverifikasi."
+          ]
+         ]
+        },
+        {
+         "type": "formulas",
+         "items": [
+          [
+           "Nilai tertimbang",
+           "bobot × skor / 5"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/7",
+       "label": "SKOR FINAL HANYA KALAU 8/8",
+       "text": "Skor total dihitung hanya kalau kedelapan parameter sudah dinilai dengan bukti. Kalau belum, tampilkan “cakupan bukti x/8” dan jangan meranking vendor seolah datanya lengkap. Risiko kritis mengalahkan skor."
+      },
+      {
+       "type": "matrix",
+       "col": "7/13",
+       "title": "Verifikasi · isi",
+       "cls": "blank",
+       "head": [
+        "Parameter",
+        "Bukti",
+        "Status",
+        "PIC"
+       ],
+       "rows": [
+        [
+         "Identitas usaha",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Sample / spec",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Capacity",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Payment / defect terms",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/7",
+       "label": "VERIFIKASI",
+       "text": "Cek identitas usaha, penandatangan dan rekening lewat kanal yang bisa dikonfirmasi, bukan screenshot. Kapasitas tidak bisa disimpulkan dari jumlah mesin atau foto workshop saja."
+      },
+      {
+       "type": "pull",
+       "col": "7/13",
+       "text": "GO untuk minta sample bukan GO untuk bulk order."
+      }
+     ]
+    }
+   ],
+   "note": "Bobot KIT-02 adalah usulan Clarity Lab. Aturan skor final mengikuti DL-021."
+  },
+  {
+   "page": 59,
+   "content_id": "CH05.02",
+   "layout": "T09Q",
+   "layout_name": "Quote anatomy",
+   "kicker": "05.02 — READ THE QUOTATION LINE BY LINE",
+   "title": "Baca quotation baris per baris.",
+   "dek": "Quotation adalah penawaran dengan scope dan asumsi. Tanyakan juga: apakah quantity yang ditagih sama dengan jumlah yang diterima dan lolos kriteria?",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "list",
+       "col": "1/7",
+       "style": "boxchk",
+       "title": "Cek di setiap quotation",
+       "items": [
+        "Tanggal dan masa berlaku",
+        "SKU / versi spesifikasi",
+        "Quantity · MOQ per model / warna / ukuran",
+        "Harga per unit · material yang termasuk",
+        "Packaging, tooling, sample, QC, delivery",
+        "Pajak (bila relevan) · payment schedule",
+        "Lead time · exclusions · syarat perubahan harga"
+       ]
+      },
+      {
+       "type": "photo",
+       "col": "7/13",
+       "asset": "PH10_carton",
+       "caption": "Foto ilustratif (CC0). Bukan dokumen vendor nyata.",
+       "h": 58
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Perbandingan quotation · isi",
+       "cls": "blank",
+       "head": [
+        "Field",
+        "Vendor A",
+        "Vendor B"
+       ],
+       "rows": [
+        [
+         "Versi spesifikasi",
+         "",
+         ""
+        ],
+        [
+         "Quantity / MOQ",
+         "",
+         ""
+        ],
+        [
+         "Material / labor yang termasuk",
+         "",
+         ""
+        ],
+        [
+         "Packaging / QC / inbound",
+         "",
+         ""
+        ],
+        [
+         "Setup / biaya lain",
+         "",
+         ""
+        ],
+        [
+         "Perlakuan pajak (sudah dicek)",
+         "",
+         ""
+        ],
+        [
+         "Tanggal pembayaran",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/13",
+       "label": "SAMAKAN SCOPE DULU",
+       "text": "Jangan bandingkan quote jasa jahit dengan quote barang jadi tanpa menormalkan scope. Biaya yang belum diketahui: minta klarifikasi sebelum memutuskan."
+      }
+     ]
+    }
+   ],
+   "note": "Daftar periksa adalah usulan metode, bukan template legal."
+  },
+  {
+   "page": 60,
+   "content_id": "CH05.02",
+   "layout": "T06Q",
+   "layout_name": "SIM09 MOQ vs capital",
+   "kicker": "05.02 — SIM09: MOQ VS CAPITAL COMMITMENT",
+   "title": "Lebih murah per unit, lebih berat di kas.",
+   "dek": "Contoh independen, bukan CASE-B final. Vendor A lebih murah {{V09.unitDiff}}/unit, tapi MOQ-nya membuat komitmen pembelian lebih besar {{V09.diff|w}}.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/7",
+       "head": [
+        "Parameter",
+        "Vendor A",
+        "Vendor B"
+       ],
+       "rows": [
+        [
+         "Harga / unit",
+         "{{V09.Aunit}}",
+         "{{V09.Bunit}}"
+        ],
+        [
+         "MOQ",
+         "{{V09.Amoq}}",
+         "{{V09.Bmoq}}"
+        ],
+        [
+         "Komitmen barang",
+         "{{V09.Acommit}}",
+         "{{V09.Bcommit}}"
+        ],
+        [
+         "DP 50% (ilustratif)",
+         "{{V09.Adp}}",
+         "{{V09.Bdp}}"
+        ],
+        [
+         "Terhadap kas {{B.capital|w}}",
+         "lebih {{V09.Aover}}",
+         "sisa {{V09.Bleft}}"
+        ]
+       ]
+      },
+      {
+       "type": "bars",
+       "col": "7/13",
+       "title": "Komitmen vs kas tersedia",
+       "items": [
+        {
+         "label": "Vendor A · MOQ {{V09.Amoq}}",
+         "token": "V09.Acommit",
+         "hi": true
+        },
+        {
+         "label": "Kas tersedia",
+         "token": "B.capital"
+        },
+        {
+         "label": "Vendor B · MOQ {{V09.Bmoq}}",
+         "token": "V09.Bcommit"
+        }
+       ],
+       "caption": "Semua sebelum biaya lain. Pelunasan tetap harus dibayar setelah DP."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/7",
+       "label": "DP BUKAN TOTAL",
+       "text": "DP yang terjangkau tidak berarti total pembelian terjangkau. Vendor A tetap butuh {{V09.Acommit|w}}, melebihi kas {{V09.Aover|w}}."
+      },
+      {
+       "type": "boxLine",
+       "col": "7/13",
+       "label": "TIDAK ADA PEMENANG OTOMATIS",
+       "text": "Periksa kesetaraan kualitas, permintaan, kapasitas, biaya tambahan dan waktu kas sebelum memilih."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "MOQ vs kebutuhan",
+       "rows": [
+        "Quantity yang dibutuhkan eksperimen",
+        "MOQ vendor · per apa (model / warna / ukuran)",
+        "Komitmen total · DP · pelunasan",
+        "Sisa kas setelah komitmen",
+        "Alternatif: pilot / batch kecil / vendor lain"
+       ]
+      },
+      {
+       "type": "action",
+       "col": "8/13",
+       "text": "Tulis quantity berdasarkan eksperimen, bandingkan dengan MOQ, lalu tanyakan opsi pilot atau batch kecil."
+      }
+     ]
+    }
+   ],
+   "note": "SIM09 · contoh independen (standalone_examples.B_vendor_comparison). Tidak mengubah data CASE-B."
+  },
+  {
+   "page": 61,
+   "content_id": "CH05.02",
+   "layout": "T06N",
+   "layout_name": "Normalized quote",
+   "kicker": "05.02 — NORMALIZE TOTAL PROCUREMENT COST",
+   "title": "Normalkan dulu, baru bandingkan.",
+   "dek": "Contoh independen, bukan CASE-A/B/C. Dua vendor menawarkan {{NQ.qty}} unit dengan spesifikasi sama. Harga per unit yang tertulis belum tentu harga yang lo bayar.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "ledger",
+       "col": "1/7",
+       "title": "Vendor A · {{NQ.aUnit}}/unit, belum termasuk",
+       "lines": [
+        [
+         "Barang {{NQ.qty}} × {{NQ.aUnit}}",
+         "{{NQ.Agoods}}",
+         false
+        ],
+        [
+         "Packaging {{NQ.qty}} × {{NQ.aPack}}",
+         "{{NQ.Apack}}",
+         false
+        ],
+        [
+         "Inbound per batch",
+         "{{NQ.aInbound}}",
+         false
+        ]
+       ],
+       "total": [
+        "Total · {{NQ.Aper}}/unit",
+        "{{NQ.Atotal}}"
+       ]
+      },
+      {
+       "type": "ledger",
+       "col": "7/13",
+       "title": "Vendor B · {{NQ.bUnit}}/unit, sudah termasuk",
+       "lines": [
+        [
+         "Barang {{NQ.qty}} × {{NQ.bUnit}}",
+         "{{NQ.Btotal}}",
+         false
+        ],
+        [
+         "Packaging",
+         "termasuk",
+         false
+        ],
+        [
+         "Inbound",
+         "termasuk",
+         false
+        ]
+       ],
+       "total": [
+        "Total · {{NQ.bUnit}}/unit",
+        "{{NQ.Btotal}}"
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "formulas",
+       "col": "1/13",
+       "items": [
+        [
+         "Total biaya barang",
+         "quantity × harga quote + biaya barang yang belum termasuk"
+        ],
+        [
+         "Biaya per unit indikatif",
+         "total ÷ jumlah unit sesuai asumsi"
+        ]
+       ],
+       "caption": "Setelah dinormalkan, A lebih mahal {{NQ.diff}} per batch. Contoh ini belum memasukkan pajak, defect atau biaya jual; kualitas dan quantity diasumsikan setara hanya untuk kalkulasi."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "stack",
+       "col": "1/7",
+       "blocks": [
+        {
+         "type": "warn",
+         "label": "JANGAN ISI NOL",
+         "text": "Biaya yang belum diketahui tidak diisi nol. Sample/tooling dicatat terpisah, sekali saja, untuk CH06–07."
+        },
+        {
+         "type": "p",
+         "texts": [
+          "Kalau estimasi unit layak jual lebih rendah dari quantity, evaluasi dampak dan tanggung jawab defect. Jangan anggap semua barang layak jual."
+         ]
+        }
+       ]
+      },
+      {
+       "type": "matrix",
+       "col": "7/13",
+       "title": "Normalized quote · isi",
+       "cls": "blank",
+       "head": [
+        "Item",
+        "Vendor 1",
+        "Vendor 2"
+       ],
+       "rows": [
+        [
+         "Harga × quantity",
+         "",
+         ""
+        ],
+        [
+         "Belum termasuk",
+         "",
+         ""
+        ],
+        [
+         "Exclusions",
+         "",
+         ""
+        ],
+        [
+         "Total · per unit",
+         "",
+         ""
+        ],
+        [
+         "Bukti · berlaku s.d.",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Contoh independen. Angka dihitung engine CALC-1.1.0; tidak mengubah data master."
+  },
+  {
+   "page": 62,
+   "content_id": "CH05.03",
+   "layout": "T09N",
+   "layout_name": "Negotiation & agreement",
+   "kicker": "05.03 — NEGOTIATE SCOPE, NOT ONLY DISCOUNT",
+   "title": "Negosiasikan scope, bukan cuma diskon.",
+   "dek": "Negosiasi bisa mengubah nilai bisnis tanpa diam-diam mengurangi spesifikasi. Jangan minta vendor menyetujui komitmen yang tidak sanggup mereka penuhi.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 4,
+       "title": "Yang bisa dinegosiasikan",
+       "items": [
+        {
+         "tag": "01",
+         "title": "MOQ & pilot"
+        },
+        {
+         "tag": "02",
+         "title": "Jadwal & termin"
+        },
+        {
+         "tag": "03",
+         "title": "Pengadaan material"
+        },
+        {
+         "tag": "04",
+         "title": "Inspeksi & rework"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "boxLine",
+       "col": "1/13",
+       "label": "CONTOH PESAN KE VENDOR",
+       "text": "“Kami ingin menguji batch terbatas dengan brief versi ___. Mohon penawaran untuk quantity ___ dan alternatif MOQ, termasuk material, packaging, QC, biaya sample, lead time, DP/pelunasan serta prosedur jika produk tidak sesuai. Mohon jelaskan biaya yang belum termasuk dan masa berlaku quote.”"
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Agreement checklist",
+       "rows": [
+        "Pihak dan scope",
+        "Versi spesifikasi · quantity",
+        "Harga · jadwal",
+        "Inspeksi · defect resolution",
+        "Kepemilikan material / desain",
+        "Change approval",
+        "Bukti persetujuan (dokumen, tanggal)"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "warn",
+         "label": "BUKAN TEMPLATE LEGAL",
+         "text": "Sesuaikan kontrak dan kewajiban hukum dengan konteks lo. Kalau perlu, minta pendapat pihak yang kompeten."
+        },
+        {
+         "type": "action",
+         "text": "Kalau harga berubah karena material atau konstruksi berubah, dokumentasikan revisinya dan cek ulang sample serta costing."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Contoh pesan boleh dipakai dan diubah. Bukan kontrak."
+  },
+  {
+   "page": 63,
+   "content_id": "CH05.03",
+   "layout": "T06K",
+   "layout_name": "SIM10 cash timing",
+   "kicker": "05.03 — SIM10: PAYMENT TERMS & CASH TIMING",
+   "title": "Laba di akhir bulan, kas tipis di tengah.",
+   "dek": "CASE-B, modal {{B.capital|w}}, 60 unit terjual. Biaya jual diasumsikan dibayar sebelum settlement; kalau fee dipotong dari penerimaan, jangan dihitung lagi.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "cls": "tight",
+       "head": [
+        "Hari",
+        "Kejadian",
+        "Arus kas",
+        "Saldo"
+       ],
+       "rows": [
+        [
+         "0",
+         "Development / setup",
+         "{{T10.d0}}",
+         "{{T10.b0}}"
+        ],
+        [
+         "1",
+         "DP vendor 50%",
+         "{{T10.d1}}",
+         "{{T10.b1}}"
+        ],
+        [
+         "15",
+         "Pelunasan vendor 50%",
+         "{{T10.d2}}",
+         "{{T10.b2}}"
+        ],
+        [
+         "20",
+         "Biaya jual 60 × {{B.selling}}",
+         "{{T10.d3}}",
+         "{{T10.b3}}"
+        ],
+        [
+         "27",
+         "Settlement 60 × {{B.price}}",
+         "{{T10.d4}}",
+         "{{T10.b4}}"
+        ],
+        [
+         "30",
+         "Biaya tetap",
+         "{{T10.d5}}",
+         "{{T10.b5}}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "cashTimeline",
+       "id": "VIS-CH05-07",
+       "caption": "Saldo akhir positif tidak meniadakan risiko sebelum uang masuk."
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 3,
+       "items": [
+        {
+         "tag": "BASELINE",
+         "title": "Terendah {{T10.b3}}",
+         "body": "Hari 20, sebelum settlement."
+        },
+        {
+         "tag": "BIAYA TETAP DIBAYAR DULUAN",
+         "title": "Terendah {{T10.minFixedEarly}}",
+         "body": "Biaya tetap dibayar sebelum settlement.",
+         "hi": true
+        },
+        {
+         "tag": "90 UNIT, BIAYA JUAL DULUAN",
+         "title": "Terendah {{T10.min90}}",
+         "body": "Belum feasible tanpa ubah timing atau dana.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "action",
+       "col": "1/13",
+       "text": "Catat minimum reserve yang disepakati. Kalau kebutuhan kas belum terpenuhi: HOLD. Cash gap dan reserve dibahas lengkap di CH07."
+      }
+     ]
+    }
+   ],
+   "note": "SIM10 · BUSINESS SIMULATION · CASE-B fiktif. Saldo dihitung lewat cashLedger (CALC-1.1.0) dan cocok dengan cash_timeline kanonik."
+  },
+  {
+   "page": 64,
+   "content_id": "CH05.04",
+   "layout": "T06Y",
+   "layout_name": "Quantity decision",
+   "kicker": "05.04 — QUANTITY IS A BUSINESS DECISION",
+   "title": "Quantity adalah keputusan bisnis.",
+   "dek": "Quantity bukan sekadar MOQ. Mulai dari demand yang punya bukti, stok yang ada, incoming yang terkonfirmasi, waktu pengadaan, kapasitas, batas kerugian dan jadwal kas.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/7",
+       "label": "TARGET ≠ PERINTAH BELI",
+       "text": "Target laba menghasilkan target penjualan, bukan perintah membeli quantity yang sama. CASE-A menargetkan {{A.targetUnits}} unit terjual, tapi menguji {{A.qty}} unit dulu."
+      },
+      {
+       "type": "bars",
+       "col": "7/13",
+       "title": "CASE-B · biaya barang per batch",
+       "items": [
+        {
+         "label": "{{B.qty}} unit",
+         "token": "B.stockCost"
+        },
+        {
+         "label": "{{Q64.qty2}} unit",
+         "token": "Q64.goods2",
+         "hi": true
+        },
+        {
+         "label": "Modal",
+         "token": "B.capital"
+        }
+       ],
+       "caption": "Biaya per unit tetap {{B.product}}; belum termasuk development dan biaya lain. Tidak ada asumsi diskon volume atau demand otomatis naik."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Perencanaan per SKU · isi",
+       "cls": "blank tall",
+       "head": [
+        "SKU",
+        "Forecast & horizon",
+        "On-hand layak pakai",
+        "Incoming tepat waktu",
+        "Usulan qty",
+        "MOQ"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "p",
+       "col": "1/7",
+       "texts": [
+        "Rekonsiliasi total quantity dengan order dan pembagian warna/ukuran. Kalau MOQ melebihi kebutuhan uji, negosiasi atau cari alternatif; jangan naikkan quantity tanpa bukti."
+       ]
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "VALIDASI DI CF05",
+       "text": "Quantity final divalidasi di CH08 (CF05), setelah costing dan jadwal kas."
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-A dan CASE-B fiktif. Fixture SIM25."
+  },
+  {
+   "page": 65,
+   "content_id": "CH05.04",
+   "layout": "T07G",
+   "layout_name": "Dependency schedule",
+   "kicker": "05.04 — BUILD A REALISTIC PRODUCTION TIMELINE",
+   "title": "Lead time adalah rangkaian dependensi.",
+   "dek": "Material tersedia → sample disetujui → pilot (bila perlu) → kapasitas dijadwalkan → produksi → inspeksi → rework → packaging → pengiriman. Minta vendor membedakan estimasi dari tanggal yang dikonfirmasi.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "gantt",
+       "id": "VIS-CH05-09",
+       "caption": "Jadwal konseptual 30 hari, usulan, bukan benchmark. Aktivitas boleh tumpang tindih hanya kalau dependensinya mengizinkan."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Milestone · isi",
+       "cls": "blank",
+       "head": [
+        "Milestone",
+        "Dependensi",
+        "Rencana",
+        "Aktual",
+        "Owner",
+        "Risiko"
+       ],
+       "rows": [
+        [
+         "Material siap",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Approval pilot",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Produksi",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "QC final / release",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/7",
+       "label": "JANJI KE CUSTOMER",
+       "text": "Jangan menjanjikan tanggal ke customer dari jadwal hipotetis. Pakai tanggal yang sudah dikonfirmasi vendor."
+      },
+      {
+       "type": "action",
+       "col": "7/13",
+       "text": "Identifikasi bottleneck dan buffer berdasarkan bukti. Kalau vendor terlambat, evaluasi ulang timeline, pembayaran dan janji ke customer."
+      }
+     ]
+    }
+   ],
+   "note": "Jadwal ilustratif. Tidak ada produksi bulk sebelum gate CF05."
+  },
+  {
+   "page": 66,
+   "content_id": "CH05.05",
+   "layout": "T09I",
+   "layout_name": "Incoming QC",
+   "kicker": "05.05 — INCOMING QUALITY CONTROL",
+   "title": "Periksa yang datang sebelum dipakai atau dijual.",
+   "dek": "Incoming inspection memastikan material atau produk yang masuk sesuai spesifikasi. Untuk reseller, ini bisa jadi pemeriksaan utama barang jadi.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "steps",
+       "col": "1/7",
+       "cls": "light",
+       "title": "Langkah penerimaan",
+       "items": [
+        "Cocokkan delivery note dengan PO; catat selisih quantity.",
+        "Catat lot, jumlah, kode, warna, kondisi fisik, dokumen.",
+        "Periksa sesuai metode yang disepakati.",
+        "Pisahkan barang yang belum lolos dari barang siap pakai.",
+        "Putuskan status dan simpan buktinya."
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "7/13",
+       "blocks": [
+        {
+         "type": "photo",
+         "asset": "PH05_swatches",
+         "caption": "Foto ilustratif (CC0).",
+         "h": 40
+        },
+        {
+         "type": "warn",
+         "label": "SUBSTITUSI",
+         "text": "Ada substitusi material yang belum disetujui? HOLD lot itu dan cek dampak teknis serta biayanya. Jangan potong bahan atau lepas barang bermasalah sebelum ada keputusan."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Incoming log · isi",
+       "cls": "blank tall",
+       "head": [
+        "Item / lot",
+        "Required",
+        "Actual",
+        "Metode",
+        "Status",
+        "Bukti"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "pull",
+       "col": "1/13",
+       "text": "Inspeksi visual bukan pengganti uji performa yang diperlukan."
+      }
+     ]
+    }
+   ],
+   "note": "Metode dan status disesuaikan dengan kategori produk."
+  },
+  {
+   "page": 67,
+   "content_id": "CH05.05",
+   "layout": "T07I",
+   "layout_name": "In-process QC",
+   "kicker": "05.05 — IN-PROCESS QUALITY CONTROL",
+   "title": "Tangkap masalah sebelum menyebar ke satu batch.",
+   "dek": "Tentukan titik pemeriksaan bersama vendor: first-piece, pemotongan/pola, sambungan, pemasangan komponen dan finishing sesuai kategori.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "defs",
+       "col": "1/13",
+       "items": [
+        [
+         "Apparel",
+         "Apparel",
+         "Titik ukur dan konstruksi."
+        ],
+        [
+         "Tas",
+         "Bag",
+         "Pemasangan strap dan bukaan."
+        ],
+        [
+         "Footwear",
+         "Footwear",
+         "Sambungan dan fit sesuai metode."
+        ],
+        [
+         "Aksesori",
+         "Accessories",
+         "Attachment dan kompatibilitas."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "nodes",
+       "col": "1/13",
+       "title": "Contoh fiktif · posisi bukaan first-piece berbeda dari gambar approved",
+       "items": [
+        [
+         "01",
+         "Tahan pekerjaan terdampak"
+        ],
+        [
+         "02",
+         "Cek versi brief"
+        ],
+        [
+         "03",
+         "Cari penyebab"
+        ],
+        [
+         "04",
+         "Sepakati koreksi"
+        ],
+        [
+         "05",
+         "Recheck, lalu lanjut"
+        ]
+       ],
+       "caption": "Jangan hanya memperbaiki barangnya tanpa tahu apakah masalahnya bisa berulang."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Issue log",
+       "rows": [
+        "Issue ID · lot",
+        "Scope terdampak",
+        "Bukti",
+        "Root cause",
+        "Containment",
+        "Koreksi",
+        "Recheck · approver"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "photo",
+         "asset": "PH03_needle_fabric",
+         "caption": "Foto ilustratif (CC0).",
+         "h": 44
+        },
+        {
+         "type": "action",
+         "text": "Sepakati titik pemeriksaan in-process dengan vendor sebelum produksi dimulai."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Contoh issue fiktif. Titik pemeriksaan disesuaikan dengan produk dan proses vendor."
+  },
+  {
+   "page": 68,
+   "content_id": "CH05.05",
+   "layout": "T10D",
+   "layout_name": "Final inspection & disposition",
+   "kicker": "05.05 — FINAL INSPECTION & DEFECT RESOLUTION",
+   "title": "Final inspection dan disposisi cacat.",
+   "dek": "Final inspection memeriksa barang terhadap persyaratan sebelum release. Rekonsiliasi quantity: accepted + quarantine/rework + rejected + missing terhadap quantity yang diharapkan, tanpa hitung ganda.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "disposition",
+       "id": "VIS-CH05-12",
+       "caption": "Contoh log independen: {{QC.received}} diterima, {{QC.accepted}} accepted, {{QC.rework}} quarantine untuk rework, {{QC.rejected}} rejected. {{QC.accepted}} bukan {{QC.received}} unit siap jual."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 3,
+       "items": [
+        {
+         "tag": "CRITICAL",
+         "title": "Risiko serius, mis. keselamatan",
+         "body": "Tahan dan investigasi.",
+         "hi": true
+        },
+        {
+         "tag": "MAJOR",
+         "title": "Mengganggu fungsi atau kesesuaian penting",
+         "body": "Disposisi sesuai kontrak."
+        },
+        {
+         "tag": "MINOR",
+         "title": "Penyimpangan ringan sesuai kesepakatan",
+         "body": "Catat dan pantau."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "boxLine",
+       "col": "1/7",
+       "label": "ACCEPTANCE SAMPLING",
+       "text": "Kalau memakai acceptance sampling, ISO 2859-1 (edisi yang berlaku) menyediakan skema sampling inspeksi atribut yang diindeks AQL [SRC-CH05-01]. Gunakan edisi dan prosedur lengkap dengan pihak kompeten, bukan tabel tebakan. Playbook ini tidak memberi tabel AQL atau sertifikasi."
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "AQL BUKAN IZIN CACAT",
+       "text": "AQL bukan izin persentase cacat di setiap lot, dan sampling tidak menjamin seluruh barang bebas cacat. Aspek keselamatan mungkin perlu pemeriksaan tambahan."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "steps",
+       "col": "1/7",
+       "cls": "light",
+       "title": "Alur disposisi",
+       "items": [
+        "Tahan isu kritis dan investigasi.",
+        "Sepakati disposisi: rework, replacement atau refund sesuai kontrak.",
+        "Reinspect sebelum release.",
+        "Catat disposisi baru tanpa menghitung ulang unit yang sama."
+       ]
+      },
+      {
+       "type": "sources",
+       "col": "7/13"
+      }
+     ]
+    }
+   ],
+   "note": "Contoh klasifikasi dan disposisi bukan standar universal. SRC-CH05-01 NEEDS_RECHECK (XC-02c)."
+  },
+  {
+   "page": 69,
+   "content_id": "CH05.06",
+   "layout": "T10G",
+   "layout_name": "Readiness gates",
+   "kicker": "05.06 — PRODUCTION READINESS REVIEW",
+   "title": "Siap dibuat? Cek tiga gerbang.",
+   "dek": "Pakai KIT-03. Status PASS / REVISE / HOLD / N/A dengan bukti, dan alasan untuk setiap N/A. Bukti kritis yang hilang tidak bisa diloloskan oleh skor tinggi. Tidak ada auto GO.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 3,
+       "items": [
+        {
+         "tag": "PRODUCT READINESS",
+         "title": "Brief, sample, material, ukuran, packaging"
+        },
+        {
+         "tag": "PRODUCTION READINESS",
+         "title": "Vendor, quote, quantity, kapasitas, timeline, QC"
+        },
+        {
+         "tag": "FINANCIAL READINESS",
+         "title": "Costing, demand, kas, risiko",
+         "body": "Belum dinyatakan lengkap di CH05. Data diteruskan ke CH06–08.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Readiness review · isi",
+       "head": [
+        "Gate",
+        "Bukti",
+        "Status",
+        "Langkah berikutnya"
+       ],
+       "rows": [
+        [
+         "Product",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Vendor / production",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Financial (menunggu CF04/05)",
+         "",
+         "HOLD sampai dievaluasi",
+         ""
+        ]
+       ],
+       "cls": "blank tall"
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "nodes",
+       "col": "1/13",
+       "title": "Empat persetujuan yang berbeda",
+       "items": [
+        [
+         "01",
+         "Sample approval"
+        ],
+        [
+         "02",
+         "Pilot approval"
+        ],
+        [
+         "03",
+         "Mass production"
+        ],
+        [
+         "04",
+         "Final release"
+        ]
+       ],
+       "caption": "Pilot yang mengikat juga perlu batas biaya dan risiko yang sudah diperiksa."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/13",
+       "label": "DP BULK",
+       "text": "Jangan bayar DP bulk hanya karena checklist teknis sudah lengkap. Financial readiness diputuskan di CH08."
+      }
+     ]
+    }
+   ],
+   "note": "KIT-03 menyediakan format lengkap readiness review."
+  },
+  {
+   "page": 70,
+   "content_id": "CH05.06",
+   "layout": "T09H",
+   "layout_name": "Costing handoff",
+   "cls": "paper",
+   "kicker": "05.06 — PRODUCTION-READY PLAN & COSTING HANDOFF",
+   "title": "Tutup Part II dengan satu laporan.",
+   "dek": "Satu laporan yang bisa dipindahkan ke PCC atau dihitung manual di CH06 tanpa duplikasi. CH07 mengevaluasi jadwal kas; CH08 melakukan gate bisnis sebelum komitmen.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Production-ready plan · KIT-02 / KIT-03",
+       "rows": [
+        "Project · SKU · versi spesifikasi",
+        "Vendor · quote ID · berlaku s.d.",
+        "Unit · MOQ",
+        "Inclusions / exclusions quote",
+        "BOM · biaya produk lengkap",
+        "Setup (sekali, terpisah)",
+        "Jadwal pembayaran · lead time",
+        "QC plan · status sample",
+        "Risiko · target reserve",
+        "Bukti · keputusan scope · approver · tanggal"
+       ]
+      },
+      {
+       "type": "cards",
+       "col": "8/13",
+       "cols": 1,
+       "title": "Keputusan di bab ini",
+       "items": [
+        {
+         "tag": "GO",
+         "title": "Lanjut ke costing",
+         "body": "Vendor dan quality plan kredibel. Bukan izin bulk.",
+         "hi": true
+        },
+        {
+         "tag": "REVISE",
+         "title": "Scope atau quote berubah"
+        },
+        {
+         "tag": "HOLD",
+         "title": "Dependency atau bukti penting belum lengkap"
+        },
+        {
+         "tag": "STOP",
+         "title": "Alternatif tidak layak dalam batas risiko"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/13",
+       "label": "KONSEPTUAL · PCC / VCP",
+       "text": "PCC bisa dipakai untuk memindahkan biaya, VCP opsional untuk brief. Fitur aktual keduanya belum diaudit; lembar manual ini tetap lengkap tanpa aplikasi."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "pull",
+       "col": "1/13",
+       "text": "Vendor terbaik bukan selalu yang paling murah. Produk siap dibuat belum tentu bisnis siap membeli."
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "next",
+       "col": "1/13",
+       "text": "Part III dimulai: hitung HPP lengkap, overhead, harga dan margin dari data yang sudah lo kumpulkan."
+      }
+     ]
+    }
+   ],
+   "note": "Output Part II: brief, spesifikasi, BOM, sample plan, vendor dan quote ternormalisasi, jadwal kas, rencana QC. Catat approver dan tanggal evaluasi ulang."
+  }
+ ],
+ "sources": [
+  {
+   "id": "SRC-CH05-01",
+   "org": "ISO",
+   "title": "ISO 2859-1 — Sampling procedures for inspection by attributes",
+   "url": "https://www.iso.org/standard/2859-1",
+   "use": "Lingkup acceptance sampling atribut yang diindeks AQL. Edisi belum dikonfirmasi; tidak ada tabel yang direproduksi.",
+   "status": "NEEDS_RECHECK",
+   "accessed": "2026-12-17 (penulis naskah V01, cuplikan hasil pencarian resmi)"
+  }
+ ],
+ "corrections": [
+  {
+   "id": "COR-CH05-01",
+   "page": "57–70",
+   "ref": "DL-001 / konvensi CH06",
+   "change": "Judul halaman berbahasa Indonesia; label tabel diterjemahkan kecuali istilah teknis (MOQ, QC, AQL)."
+  },
+  {
+   "id": "COR-CH05-02",
+   "page": 57,
+   "ref": "XC-15",
+   "change": "Halaman 57 dijadikan opener; tiga scope kerja dan dasar shortlist jadi daftar; action dipindah ke hlm. 58."
+  },
+  {
+   "id": "COR-CH05-03",
+   "page": 58,
+   "ref": "DL-021 / XC-12",
+   "change": "Skor final hanya kalau 8/8 parameter dinilai; selain itu tampil “cakupan bukti x/8”. Definisi skor 1/3/5 diselaraskan dengan KIT-02."
+  },
+  {
+   "id": "COR-CH05-04",
+   "page": 63,
+   "ref": "Audit V03 · rekonsiliasi CASE-B timeline",
+   "change": "Tabel timeline dan dua varian dihitung lewat cashLedger engine; cocok dengan cash_timeline kanonik dan angka naskah (64.000; −936.000; −1.454.000)."
+  },
+  {
+   "id": "COR-CH05-05",
+   "page": 64,
+   "ref": "DL-016",
+   "change": "Target CASE-A (88) dan batch uji (20) disebut satu kalimat; rincian batch di CH07 hlm. 93."
+  },
+  {
+   "id": "COR-CH05-06",
+   "page": 68,
+   "ref": "XC-02c",
+   "change": "“ISO 2859-1:2026” diubah jadi “ISO 2859-1 (edisi yang berlaku)” sampai edisi dikonfirmasi."
+  },
+  {
+   "id": "COR-CH05-07",
+   "page": "60–70",
+   "ref": "Editorial notes VIS-CH05",
+   "change": "VIS-CH05-07, -09, -12 dibuat sebagai diagram vektor original dari data; komponen quote comparison/timeline/QC tetap manual (bukan ekspansi PWA)."
+  },
+  {
+   "id": "COR-CH05-08",
+   "page": 70,
+   "ref": "XC-14 / pedoman tools",
+   "change": "Rujukan PCC/VCP diberi label konseptual; fitur aktual belum diaudit."
+  }
+ ]
+}

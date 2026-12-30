@@ -1,0 +1,1489 @@
+{
+ "schema": "CLARITY-CONTENT-1.0",
+ "version": "CH02-V01.0",
+ "status": "BATCH B1 PROOF — editorial production from manuscript V01 with logged corrections; not approved for publication",
+ "data_ref": "04_INCOME_SIMULATIONS/06_INCOME_SIMULATION_MASTER_DATA_V01.json",
+ "formula_ref": "04_INCOME_SIMULATIONS/engine/clarity-calc.mjs",
+ "derived_from": "03_MASTER_CONTENT/PART_I/CH02/17_CH02_CHOOSE_YOUR_BUSINESS_MODEL_MANUSCRIPT_V01.md",
+ "chapter": {
+  "id": "CH02",
+  "number": "02",
+  "part": "I",
+  "title": "Choose Your Business Model",
+  "title_id": "Memilih Model Bisnis",
+  "framework": [
+   "CF01"
+  ],
+  "stage": "DISCOVER",
+  "paths": [
+   "A",
+   "B",
+   "C"
+  ],
+  "page_range": [
+   17,
+   28
+  ],
+  "customer_question": "Model bisnis apa yang cocok dengan modal dan waktu gue?",
+  "output": "Pilihan model bisnis dan batas modal",
+  "kit": "KIT-01",
+  "next": {
+   "id": "CH03",
+   "title": "Find a Product Worth Selling",
+   "page": 29
+  }
+ },
+ "sections": [
+  {
+   "content_id": "CH02.01",
+   "title": "Reselling dan curated products",
+   "short": "Reselling & kurasi",
+   "pages": [
+    17,
+    18
+   ]
+  },
+  {
+   "content_id": "CH02.02",
+   "title": "Private label dan original development",
+   "short": "Private label & original",
+   "pages": [
+    19,
+    20
+   ]
+  },
+  {
+   "content_id": "CH02.03",
+   "title": "Pre-order dan made-to-order: kewajiban pemenuhan",
+   "short": "Pre-order & MTO",
+   "pages": [
+    21,
+    22
+   ]
+  },
+  {
+   "content_id": "CH02.04",
+   "title": "Membandingkan modal, margin, waktu, risiko dan kontrol",
+   "short": "Perbandingan",
+   "pages": [
+    23,
+    24
+   ]
+  },
+  {
+   "content_id": "CH02.05",
+   "title": "Side business: kapasitas waktu dan pembagian tugas",
+   "short": "Waktu & tugas",
+   "pages": [
+    25,
+    26
+   ]
+  },
+  {
+   "content_id": "CH02.06",
+   "title": "Model selection matrix dan eksperimen pertama",
+   "short": "Keputusan model",
+   "pages": [
+    27,
+    28
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "id": "MOD-01A",
+   "sim": "SIM04",
+   "name": "Fashion Income Planner · kapasitas waktu",
+   "page": 25,
+   "scope": "Bagian opsional Income Planner (P0): menit tersedia, non-fulfillment, hari kerja, menit/order"
+  }
+ ],
+ "pages": [
+  {
+   "page": 17,
+   "content_id": "CH02.01",
+   "layout": "T01",
+   "layout_name": "Chapter opener",
+   "opener": {
+    "photo": {
+     "asset": "PH06_packing",
+     "caption": "Foto ilustratif (CC0). Bukan produk CASE-A/B/C."
+    },
+    "headline": "Lo nggak harus membuat semuanya sendiri.",
+    "intro": [
+     "Pertanyaan awalnya bukan siapa yang membuat barang, tapi nilai apa yang bisa lo berikan ke pembeli, dan bagaimana bisnis mendapat kontribusi dari setiap transaksi.",
+     "Reselling berarti membeli produk dari supplier untuk dijual kembali. Curated products menambahkan seleksi: lo memilih produk yang relevan untuk kelompok pengguna tertentu. Bayangkan toko kecil yang fokus pada aksesori pengguna transportasi umum: phone lanyard, pouch dan organizer, lengkap dengan info ukuran, foto pemakaian, ketersediaan dan layanan."
+    ],
+    "pull": "Reseller yang baik membuat pilihan produk lebih relevan dan transaksi lebih bisa diandalkan."
+   },
+   "lower": {
+    "left": [
+     {
+      "type": "steps",
+      "title": "Alur curated business",
+      "items": [
+       "Pilih kebutuhan customer.",
+       "Cari produk yang cocok.",
+       "Periksa dan kurasi.",
+       "Susun offer.",
+       "Jual dan penuhi pesanan."
+      ]
+     }
+    ],
+    "right": [
+     {
+      "type": "toc"
+     },
+     {
+      "type": "outputs",
+      "title": "Output bab",
+      "items": [
+       "Model selection card (KIT-01)",
+       "Batas modal, waktu dan pengeluaran eksperimen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "page": 18,
+   "content_id": "CH02.01",
+   "layout": "T05C",
+   "layout_name": "Case experiment & worksheet",
+   "kicker": "02.01 — THE CURATED BUSINESS EXPERIMENT",
+   "title": "Uji dulu dengan batch kecil, bukan dengan target penuh.",
+   "dek": "CASE-A tidak perlu langsung mengejar {{A.targetUnits}} unit. Batch terbatas dipakai untuk menguji harga, kualitas barang, dan asumsi biaya akuisisi.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "chain",
+       "col": "1/13",
+       "cls": "light",
+       "items": [
+        {
+         "label": "Modal",
+         "token": "A.capital"
+        },
+        {
+         "label": "Harga jual bersih",
+         "token": "A.price"
+        },
+        {
+         "label": "Biaya produk",
+         "token": "A.product",
+         "minus": true
+        },
+        {
+         "label": "Biaya jual",
+         "token": "A.selling",
+         "minus": true
+        },
+        {
+         "label": "Kontribusi / unit",
+         "token": "A.contribution",
+         "hi": true
+        }
+       ],
+       "caption": "CASE-A · urban accessories (fiktif). Biaya tetap {{A.fixed}}/bulan."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "p",
+       "col": "1/7",
+       "texts": [
+        "Jangan jadikan foto supplier bukti kualitas. Periksa barang atau sampel yang relevan, izin pakai foto, ketersediaan, dan konsistensi spesifikasi.",
+        "Masukkan ongkir, retur, penanganan dan promosi ke hitungan economics. Harga beli murah tidak menjamin pembelian ulang atau kontribusi positif."
+       ]
+      },
+      {
+       "type": "boxNavy",
+       "col": "7/13",
+       "label": "BATCH UJI · CASE-A",
+       "text": "Batch {{A.qty}} unit butuh biaya barang {{A.stockCost|w}}. Alokasi modal lengkap dan hasil kalau terjual 8, 12 atau 20 unit ada di CH07 hlm. 93. Batch bukan bukti demand, dan bukan jaminan laba."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 2,
+       "items": [
+        {
+         "tag": "KELEBIHAN POTENSIAL",
+         "title": "Lebih sedikit development",
+         "body": "Produk bisa diuji dengan batch terbatas, tanpa sample dan pengembangan sendiri."
+        },
+        {
+         "tag": "TRADE-OFF",
+         "title": "Kontrol terbatas",
+         "body": "Kontrol atas desain, suplai dan diferensiasi bisa terbatas. Supplier yang sama juga bisa dipakai pesaing.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Worksheet batch uji",
+       "rows": [
+        "Calon supplier",
+        "Quotation dan tanggal",
+        "Jumlah minimum",
+        "Biaya produk lengkap / unit",
+        "Bukti kualitas",
+        "Batas belanja",
+        "Indikator hasil uji",
+        "Tanggal review"
+       ]
+      },
+      {
+       "type": "action",
+       "col": "8/13",
+       "text": "Tulis satu segmen, tiga produk kandidat, alasan masing-masing relevan, dan cara memeriksa kualitasnya. Jangan beli stok sebelum tahu batas modal dan bukti yang dibutuhkan."
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-A fiktif, Income Simulation Master Data V01. Semua pembayaran dan penerimaan diasumsikan selesai dalam periode; sebelum pajak."
+  },
+  {
+   "page": 19,
+   "content_id": "CH02.02",
+   "layout": "T03P",
+   "layout_name": "Private label detail",
+   "kicker": "02.02 — PRIVATE LABEL",
+   "title": "Private label: mulai dari produk yang sudah ada.",
+   "dek": "Produk dasar dari vendor, identitas dan penyesuaian dari lo. Label sendiri bukan bukti produk lo berbeda dari semua alternatif.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "photo",
+       "col": "1/6",
+       "asset": "PH04_thread",
+       "caption": "Ilustratif (CC0).",
+       "h": 62
+      },
+      {
+       "type": "stack",
+       "col": "6/13",
+       "blocks": [
+        {
+         "type": "p",
+         "texts": [
+          "Contoh: sebuah bisnis memilih kaos dasar dari vendor, mengevaluasi ukuran, warna, kain dan jahitan, lalu menyepakati label dan kemasan."
+         ]
+        },
+        {
+         "type": "list",
+         "style": "boxchk",
+         "title": "Tanyakan sebelum memesan",
+         "items": [
+          "Apa saja yang bisa diubah?",
+          "Siapa yang mengendalikan desain dasar?",
+          "Apakah spesifikasi tetap sama di batch berikutnya?",
+          "Bagaimana klaim material dibuktikan?",
+          "Bagaimana produk cacat ditangani?"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/13",
+       "label": "EKSKLUSIVITAS",
+       "text": "Jangan klaim produk eksklusif tanpa kesepakatan yang mendukungnya."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "p",
+       "col": "1/7",
+       "texts": [
+        "Bandingkan dua quotation dengan scope yang sama. Biaya label atau kemasan yang belum tercantum bukan berarti gratis.",
+        "Tetapkan jumlah, varian, ukuran, sample, toleransi, termin pembayaran dan waktu pengiriman. Simpan bukti vendor di KIT-02."
+       ]
+      },
+      {
+       "type": "worksheet",
+       "col": "7/13",
+       "title": "Worksheet private label",
+       "rows": [
+        "Produk dasar",
+        "Penyesuaian yang boleh",
+        "Bagian yang tidak bisa diubah",
+        "Bukti diferensiasi",
+        "Biaya tambahan",
+        "MOQ per varian",
+        "Risiko utama"
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "pull",
+       "col": "1/13",
+       "text": "Private label membangun identitas tanpa selalu mengembangkan seluruh produk. Tanggung jawab kualitas dan pengalaman customer tetap di tangan lo."
+      }
+     ]
+    }
+   ],
+   "note": "Contoh kaos adalah ilustrasi umum, bukan vendor atau brand nyata."
+  },
+  {
+   "page": 20,
+   "content_id": "CH02.02",
+   "layout": "T06B",
+   "layout_name": "Development commitment bridge",
+   "kicker": "02.02 — ORIGINAL DEVELOPMENT",
+   "title": "Original development: kontrol ada harganya.",
+   "dek": "Lo tidak harus punya pabrik; vendor bisa memproduksi sesuai scope dan persetujuan tertulis. Tapi pengujian dan keputusan teknis butuh waktu, kemampuan dan biaya.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "nodes",
+       "col": "1/13",
+       "title": "Urutan yang sehat",
+       "items": [
+        [
+         "01",
+         "Brief"
+        ],
+        [
+         "02",
+         "Costing sementara"
+        ],
+        [
+         "03",
+         "Sample"
+        ],
+        [
+         "04",
+         "Evaluasi & quotation final"
+        ],
+        [
+         "05",
+         "Revisi costing"
+        ],
+        [
+         "06",
+         "VALIDATE"
+        ],
+        [
+         "07",
+         "Persetujuan scope terbatas"
+        ]
+       ],
+       "caption": "Sample approval bukan izin produksi massal. Detail VCP dan KIT-03 di CH04–05."
+      }
+     ]
+    },
+    {
+     "mt": 7,
+     "blocks": [
+      {
+       "type": "ledger",
+       "col": "1/7",
+       "title": "Komitmen CASE-B · tas",
+       "lines": [
+        [
+         "Modal",
+         "{{B.capital}}",
+         false
+        ],
+        [
+         "Development (sekali)",
+         "{{B.setup}}",
+         true
+        ],
+        [
+         "Produksi {{B.qty}} × {{B.product}}",
+         "{{B.stockCost}}",
+         true
+        ]
+       ],
+       "total": [
+        "Sisa sebelum biaya jual & tetap",
+        "{{B.afterStock}}"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "7/13",
+       "blocks": [
+        {
+         "type": "chain",
+         "cls": "light",
+         "items": [
+          {
+           "label": "Harga",
+           "token": "B.price"
+          },
+          {
+           "label": "Biaya jual",
+           "token": "B.selling",
+           "minus": true
+          },
+          {
+           "label": "Kontribusi",
+           "token": "B.contribution",
+           "hi": true
+          }
+         ]
+        },
+        {
+         "type": "boxLine",
+         "label": "PADA {{B.base.sold}} UNIT TERJUAL",
+         "text": "Laba operasional {{B.base.profit}}; setelah biaya development {{B.base.afterSetup}}. Di timeline CH07, kas sempat tinggal {{B.minCash}} karena biaya jual dibayar sebelum settlement. Cukup membayar produksi belum berarti cukup menjalankan bisnis."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 7,
+     "blocks": [
+      {
+       "type": "photo",
+       "col": "1/13",
+       "asset": "PH01_satchel",
+       "caption": "Ilustratif (CC0). Bukan prototipe CASE-B.",
+       "h": 58
+      }
+     ]
+    },
+    {
+     "mt": 7,
+     "blocks": [
+      {
+       "type": "action",
+       "col": "1/10",
+       "text": "Tentukan fitur yang benar-benar perlu dikembangkan sendiri. Pisahkan kebutuhan fungsi dari preferensi estetika yang bisa dinegosiasikan. Tetapkan batas biaya development dan kondisi untuk berhenti."
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-B fiktif, Income Simulation Master Data V01. Laba sebelum pajak."
+  },
+  {
+   "page": 21,
+   "content_id": "CH02.03",
+   "layout": "T06T",
+   "layout_name": "Pre-order timeline",
+   "kicker": "02.03 — PRE-ORDER: SELL WITH A FULFILLMENT PLAN",
+   "title": "Pre-order: jual dengan rencana pemenuhan.",
+   "dek": "Pesanan dikumpulkan sebelum pengadaan atau produksi selesai. Kebutuhan stok awal bisa berkurang, tapi risiko keterlambatan, perubahan bahan, pembatalan dan refund tetap ada.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "nodes",
+       "col": "1/13",
+       "items": [
+        [
+         "01",
+         "Pesanan & pembayaran"
+        ],
+        [
+         "02",
+         "Pengadaan / produksi"
+        ],
+        [
+         "03",
+         "QC"
+        ],
+        [
+         "04",
+         "Pengiriman"
+        ],
+        [
+         "05",
+         "Kewajiban selesai"
+        ]
+       ],
+       "caption": "Sampai barang terkirim, uang customer adalah kewajiban pemenuhan. Ready stock, private label dan original development bisa memakai mekanisme ini kalau kapasitas dan ketentuannya jelas."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "list",
+       "col": "1/7",
+       "style": "boxchk",
+       "title": "Siapkan sebelum menerima pembayaran",
+       "items": [
+        "Spesifikasi dan sample yang relevan",
+        "Harga dan jumlah minimum (kalau ada)",
+        "Batas waktu penerimaan pesanan",
+        "Estimasi pengiriman",
+        "Status pembayaran",
+        "Mekanisme pembatalan dan refund",
+        "Kontak layanan",
+        "Rencana kalau produksi gagal"
+       ]
+      },
+      {
+       "type": "ledger",
+       "col": "7/13",
+       "title": "Contoh independen EX-CH02-PO-01",
+       "lines": [
+        [
+         "{{PO.orders}} pesanan × {{PO.price}} (bayar penuh)",
+         "{{PO.revenue}}",
+         false
+        ],
+        [
+         "Biaya produk {{PO.orders}} × {{PO.product}}",
+         "{{PO.goods}}",
+         true
+        ],
+        [
+         "Biaya jual {{PO.orders}} × {{PO.selling}}",
+         "{{PO.sellCost}}",
+         true
+        ],
+        [
+         "Biaya tetap",
+         "{{PO.fixed}}",
+         true
+        ]
+       ],
+       "total": [
+        "Potensi laba setelah semua terkirim",
+        "{{PO.profit}}"
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/7",
+       "label": "UANG MUKA BUKAN LABA",
+       "text": "Pembayaran di depan belum bebas ditarik. Simpan dana untuk kewajiban pemenuhan dan risiko refund, dan buat timeline kas sebelum menerima pesanan."
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "HUKUM & PLATFORM",
+       "text": "Cek ketentuan hukum dan aturan platform yang berlaku sebelum menjual. Bab ini bukan nasihat hukum."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "action",
+       "col": "1/10",
+       "text": "Buat rencana pemenuhan lengkap dengan tanggal dan PIC. Kalau belum sanggup memenuhi janji, pakai waitlist tanpa pembayaran untuk menguji minat."
+      }
+     ]
+    }
+   ],
+   "note": "EX-CH02-PO-01 contoh fiktif independen, bukan CASE-A/B/C. Sebelum pajak, tanpa retur."
+  },
+  {
+   "page": 22,
+   "content_id": "CH02.03",
+   "layout": "T09M",
+   "layout_name": "MTO order sheet",
+   "kicker": "02.03 — MADE-TO-ORDER: CAPACITY IS YOUR INVENTORY",
+   "title": "Made-to-order: kapasitas adalah stok lo.",
+   "dek": "Produk dibuat per pesanan individual, misalnya tas dengan pilihan panjang strap atau pakaian dengan ukuran yang disepakati.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "stack",
+       "col": "1/7",
+       "blocks": [
+        {
+         "type": "p",
+         "texts": [
+          "Beda dengan pre-order berbasis batch, setiap pesanan made-to-order bisa punya spesifikasi dan waktu pengerjaan sendiri. Keduanya bisa tumpang tindih.",
+          "Stok barang jadi mungkin rendah, tapi bahan, tenaga, alat, sample, revisi dan waktu tetap harus tersedia."
+         ]
+        },
+        {
+         "type": "chain",
+         "cls": "light",
+         "items": [
+          {
+           "label": "Waktu / produk",
+           "value": "2 jam"
+          },
+          {
+           "label": "Pesanan",
+           "value": "10"
+          },
+          {
+           "label": "Jam pengerjaan",
+           "value": "20 jam",
+           "hi": true
+          }
+         ],
+         "caption": "Contoh independen, bukan standar waktu industri. Belum termasuk komunikasi, QC dan pengemasan."
+        },
+        {
+         "type": "warn",
+         "label": "JANGAN MELEBIHI KAPASITAS",
+         "text": "Jangan terima pesanan melebihi kapasitas yang bisa dipenuhi. Catat waktu pengerjaan aktual dan tingkat rework untuk memperbaiki penawaran berikutnya."
+        }
+       ]
+      },
+      {
+       "type": "worksheet",
+       "col": "7/13",
+       "title": "Order sheet",
+       "rows": [
+        "ID order",
+        "Spesifikasi dan toleransi",
+        "Material",
+        "Konfirmasi customer",
+        "Waktu produksi",
+        "Kapasitas tersedia",
+        "Tanggal pengiriman",
+        "Biaya produk dan jasa",
+        "Risiko rework",
+        "Ketentuan pembatalan",
+        "Status QC"
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 7,
+     "blocks": [
+      {
+       "type": "pull",
+       "col": "1/13",
+       "text": "Mengurangi stok bukan berarti menghapus risiko. Risikonya pindah ke kapasitas, waktu dan kewajiban pemenuhan."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "photo",
+       "col": "1/13",
+       "asset": "PH03_needle_fabric",
+       "caption": "Ilustratif (CC0).",
+       "h": 52
+      }
+     ]
+    }
+   ],
+   "note": "Contoh waktu adalah asumsi ilustratif."
+  },
+  {
+   "page": 23,
+   "content_id": "CH02.04",
+   "layout": "T07X",
+   "layout_name": "Two-axis taxonomy",
+   "kicker": "02.04 — COMPARE THE STRUCTURE",
+   "title": "Dua sumbu: strategi produk dan strategi fulfillment.",
+   "dek": "Enam pilihan di playbook ini adalah jalur eksplorasi, bukan enam kategori yang selalu terpisah.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/9",
+       "title": "Kombinasi produk × fulfillment",
+       "head": [
+        "Strategi produk",
+        "Ready stock",
+        "Pre-order",
+        "Berdasarkan pesanan"
+       ],
+       "rows": [
+        [
+         "Reselling",
+         "Umum",
+         "Cek dengan supplier",
+         "Contoh: reseller + pengadaan berdasarkan pesanan"
+        ],
+        [
+         "Private label",
+         "Contoh: private label + ready stock",
+         "Cek MOQ vendor",
+         "Cek dengan vendor"
+        ],
+        [
+         "Original",
+         "Tergantung batch",
+         "Contoh: original + pre-order",
+         "Contoh: tas dengan pilihan strap (hlm. 22)"
+        ]
+       ]
+      },
+      {
+       "type": "boxLine",
+       "col": "9/13",
+       "label": "SUMBU KETIGA",
+       "text": "Existing business optimization adalah jalur perbaikan bisnis yang sudah berjalan, bukan strategi produk atau fulfillment. Untuk bisnis berjalan, audit SKU dulu sebelum mengembangkan koleksi baru."
+      }
+     ]
+    },
+    {
+     "mt": 7,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Perbandingan kualitatif",
+       "head": [
+        "Pilihan",
+        "Development",
+        "Stok barang jadi awal",
+        "Kontrol spesifikasi",
+        "Risiko utama"
+       ],
+       "rows": [
+        [
+         "Reselling",
+         "Rendah",
+         "Fleksibel",
+         "Relatif rendah",
+         "Suplai"
+        ],
+        [
+         "Private label",
+         "Menengah",
+         "Tergantung MOQ",
+         "Sesuai vendor",
+         "Diferensiasi, stok"
+        ],
+        [
+         "Pre-order",
+         "Bervariasi",
+         "Relatif rendah",
+         "Bervariasi",
+         "Pemenuhan"
+        ],
+        [
+         "Made-to-order",
+         "Bervariasi",
+         "Relatif rendah",
+         "Bervariasi",
+         "Kapasitas"
+        ],
+        [
+         "Original",
+         "Tinggi",
+         "Tergantung batch",
+         "Berpotensi tinggi",
+         "Development, modal"
+        ],
+        [
+         "Optimization",
+         "Sesuai perubahan",
+         "Stok yang ada",
+         "Bervariasi",
+         "Kualitas data"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "p",
+       "col": "1/9",
+       "texts": [
+        "Matriks ini panduan kualitatif, bukan statistik. Margin tidak bisa ditentukan dari model saja: harga, biaya, volume, kualitas, retur dan waktu pembayaran yang menentukan hasilnya. Periksa kecocokan setiap kombinasi dengan vendor dan customer."
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Penjelasan konseptual editorial; bukan peringkat empiris."
+  },
+  {
+   "page": 24,
+   "content_id": "CH02.04",
+   "layout": "T06E",
+   "layout_name": "SIM03 economics",
+   "kicker": "02.04 — SIM03: COMPARE THE ECONOMICS",
+   "title": "Bandingkan economics-nya, bukan modelnya.",
+   "dek": "Tiga kasus fiktif yang berbeda, periode 30 hari. Jangan simpulkan satu model lebih unggul dari tiga contoh ini.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/8",
+       "cls": "tight",
+       "head": [
+        "Parameter",
+        "CASE-A",
+        "CASE-B",
+        "CASE-C kanonik"
+       ],
+       "rows": [
+        [
+         "Harga / unit",
+         "{{A.price}}",
+         "{{B.price}}",
+         "{{C.price}}"
+        ],
+        [
+         "Biaya produk",
+         "{{A.product}}",
+         "{{B.product}}",
+         "{{C.product}}"
+        ],
+        [
+         "Biaya jual",
+         "{{A.selling}}",
+         "{{B.selling}}",
+         "{{C.selling}}"
+        ],
+        [
+         "Kontribusi",
+         "{{A.contribution}}",
+         "{{B.contribution}}",
+         "{{C.contribution}}"
+        ],
+        [
+         "Margin kontribusi",
+         "{{A.cm}}",
+         "{{B.cm}}",
+         "{{C.cm}}"
+        ],
+        [
+         "Biaya tetap / bulan",
+         "{{A.fixed}}",
+         "{{B.fixed}}",
+         "{{C.fixed}}"
+        ],
+        [
+         "Break-even (unit)",
+         "{{A.be}}",
+         "{{B.be}}",
+         "{{C.be}}"
+        ]
+       ]
+      },
+      {
+       "type": "bars",
+       "col": "8/13",
+       "title": "Kontribusi / unit",
+       "items": [
+        {
+         "label": "CASE-A",
+         "token": "A.contribution"
+        },
+        {
+         "label": "CASE-B",
+         "token": "B.contribution"
+        },
+        {
+         "label": "CASE-C kanonik",
+         "token": "C.contribution",
+         "hi": true
+        }
+       ],
+       "caption": "Kontribusi per unit tertinggi belum tentu bisnis terbaik: biaya tetap dan break-even-nya juga berbeda."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "list",
+       "col": "1/13",
+       "style": "qual",
+       "items": [
+        "CASE-A: modal {{A.capital|w}}.",
+        "CASE-B: modal {{B.capital|w}}; development sekali {{B.setup|w}} tidak dimasukkan ke break-even rutin.",
+        "CASE-C: kas awal {{C.capital|w}}, terpisah dari stok {{C.qty}} unit yang sudah dibayar."
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "boxLine",
+       "col": "1/13",
+       "label": "EXISTING OPTIMIZATION · CASE-C",
+       "text": "{{Copt.units}} unit × {{C.price}} = {{C.base.revenue|w}}. Menurunkan biaya jual dari {{Copt.sellBefore}} (sebelum optimasi) ke {{Copt.sellAfter}} (kanonik), dengan faktor lain tetap, menaikkan laba dari {{Copt.before|w}} ke {{Copt.after|w}} (+{{Copt.pct}}). Perubahan biaya aktual bisa memengaruhi volume. Pembahasan lengkap: CH11 hlm. 146."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Bandingkan dua alternatif lo · alternatif 1 / alternatif 2",
+       "rows": [
+        "Harga",
+        "Biaya produk variabel",
+        "Biaya jual variabel",
+        "Kontribusi",
+        "Biaya tetap / bulan",
+        "Setup sekali",
+        "MOQ",
+        "Waktu kas masuk/keluar",
+        "Bukti"
+       ]
+      },
+      {
+       "type": "warn",
+       "col": "8/13",
+       "label": "ATURAN HITUNG",
+       "text": "Margin tidak dihitung kalau harga nol. Target volume hanya dihitung kalau kontribusi positif. Bandingkan dengan periode dan scope yang sama."
+      }
+     ]
+    }
+   ],
+   "note": "SIM03 · BUSINESS SIMULATION · Income Simulation Master Data V01. Semua rupiah, laba sebelum pajak."
+  },
+  {
+   "page": 25,
+   "content_id": "CH02.05",
+   "layout": "T06K",
+   "layout_name": "SIM04 time capacity",
+   "kicker": "02.05 — SIM04: YOUR TIME IS A BUSINESS RESOURCE",
+   "title": "Waktu lo adalah sumber daya bisnis.",
+   "dek": "Kalau lo kerja penuh waktu, jam untuk bisnis mungkin tidak banyak. Catat waktu riil untuk sourcing, komunikasi, produksi, konten, admin, packing dan komplain, bukan cuma waktu mengemas barang.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "formulas",
+       "col": "1/13",
+       "items": [
+        [
+         "Kapasitas order / bulan",
+         "⌊ max(0, (menit tersedia/hari − menit non-fulfillment/hari) × hari kerja) ÷ menit fulfillment/order ⌋"
+        ]
+       ],
+       "caption": "⌊ ⌋ = dibulatkan ke bawah. Hari dan menit tidak negatif; menit per order harus positif. Kapasitas adalah batas indikatif, bukan proyeksi order."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "chain",
+       "col": "1/13",
+       "cls": "light",
+       "items": [
+        {
+         "label": "Menit / hari",
+         "value": "{{S04.perDay}}"
+        },
+        {
+         "label": "Hari kerja",
+         "value": "{{S04.days}}"
+        },
+        {
+         "label": "Total menit",
+         "value": "{{S04.total}}"
+        },
+        {
+         "label": "Menit / order",
+         "value": "{{S04.perOrder}}"
+        },
+        {
+         "label": "Kapasitas teoritis",
+         "value": "{{S04.cap0}} order"
+        }
+       ],
+       "caption": "Fixture SIM04: sebelum pekerjaan lain."
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "chain",
+       "col": "1/13",
+       "cls": "light",
+       "items": [
+        {
+         "label": "Non-fulfillment / hari",
+         "value": "{{S04.nonFul}} menit"
+        },
+        {
+         "label": "Sisa menit / bulan",
+         "value": "{{S04.free}}"
+        },
+        {
+         "label": "Menit / order",
+         "value": "{{S04.perOrder}}"
+        },
+        {
+         "label": "Kapasitas realistis",
+         "value": "{{S04.cap}} order",
+         "hi": true
+        }
+       ],
+       "caption": "Setelah menyisihkan 60 menit/hari untuk sourcing, konten, admin dan layanan."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "bars",
+       "col": "1/7",
+       "title": "CASE-A: kebutuhan vs kapasitas",
+       "items": [
+        {
+         "label": "Unit untuk target",
+         "token": "A.targetUnits",
+         "suffix": " unit"
+        },
+        {
+         "label": "Kapasitas (1 unit/order)",
+         "token": "S04.cap",
+         "suffix": " order",
+         "hi": true
+        }
+       ],
+       "max": 110
+      },
+      {
+       "type": "p",
+       "col": "7/13",
+       "texts": [
+        "Dalam contoh satu unit per order, 100 order tampak cukup untuk {{A.targetUnits}} unit. Itu baru matematika: belum membuktikan demand, kapasitas supplier, kas, atau waktu kerja aktual.",
+        "Sisakan cadangan waktu, dan hitung ulang kalau komplain atau retur naik. Kalau rata-rata unit per order berbeda, pakai data aktual."
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "module",
+       "col": "1/9",
+       "id": "MOD-01A",
+       "text": "Isi menit tersedia, non-fulfillment, hari kerja dan menit per order. Kalau pekerjaan lain melebihi waktu tersedia, kapasitas = 0."
+      }
+     ]
+    }
+   ],
+   "note": "SIM04 · fixture Income Simulation Master Data V01 (120 menit × 25 hari, 15 menit/order = 200). Pengurangan 60 menit/hari adalah contoh naskah."
+  },
+  {
+   "page": 26,
+   "content_id": "CH02.05",
+   "layout": "T09R",
+   "layout_name": "Operating rhythm",
+   "cls": "paper",
+   "kicker": "02.05 — BUILD A WORKABLE OPERATING RHYTHM",
+   "title": "Ritme kerja yang bisa dijalankan.",
+   "dek": "Side business yang sehat bukan berarti mengerjakan semuanya setiap hari. Kelompokkan tugas, tetapkan penanggung jawab, dan ukur berapa lama setiap tugas.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "bars",
+       "col": "1/7",
+       "title": "Contoh {{WK.hours}} jam / minggu",
+       "items": [
+        {
+         "label": "Sourcing / QC",
+         "token": "WK.src",
+         "suffix": " jam"
+        },
+        {
+         "label": "Konten & penjualan",
+         "token": "WK.content",
+         "suffix": " jam"
+        },
+        {
+         "label": "Admin / keuangan",
+         "token": "WK.admin",
+         "suffix": " jam"
+        },
+        {
+         "label": "Fulfillment",
+         "token": "WK.ful",
+         "suffix": " jam",
+         "hi": true
+        },
+        {
+         "label": "Cadangan",
+         "token": "WK.buffer",
+         "suffix": " jam"
+        }
+       ],
+       "max": 5
+      },
+      {
+       "type": "boxNavy",
+       "col": "7/13",
+       "label": "KAPASITAS MINGGUAN",
+       "text": "Dengan 12 menit per order, {{WK.ful}} jam fulfillment menampung {{WK.cap}} order per minggu. Ini ilustrasi, bukan standar produktivitas. Ganti asumsinya dengan log waktu 7 hari."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Pembagian tugas · isi",
+       "head": [
+        "Tugas",
+        "PIC",
+        "Waktu / minggu",
+        "Biaya",
+        "Bukti selesai"
+       ],
+       "rows": [
+        [
+         "Sourcing / QC",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Konten & penjualan",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Fulfillment & layanan",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Keuangan & review",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Cadangan",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       "cls": "blank"
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "p",
+       "col": "1/7",
+       "texts": [
+        "Kalau tugas diserahkan ke orang lain, masukkan biayanya ke costing dan periksa kemampuannya.",
+        "Kalau target order lebih tinggi dari kapasitas, revisi target, perbaiki proses, atau pertimbangkan bantuan dengan biaya yang masuk akal."
+       ]
+      },
+      {
+       "type": "action",
+       "col": "7/13",
+       "text": "Catat waktu kerja bisnis lo selama 7 hari, per kelompok tugas. Pakai hasilnya untuk mengganti asumsi di halaman ini."
+      }
+     ]
+    }
+   ],
+   "note": "Jadwal mingguan adalah contoh independen. Jangan menerima pesanan dengan janji yang tidak bisa dipenuhi."
+  },
+  {
+   "page": 27,
+   "content_id": "CH02.06",
+   "layout": "T10M",
+   "layout_name": "Selection matrix",
+   "kicker": "02.06 — BUSINESS MODEL SELECTION MATRIX",
+   "title": "Pilih model yang muat, bukan yang paling ambisius.",
+   "dek": "Pilih dua kandidat. Tentukan strategi produk, strategi fulfillment, dan apakah ini bisnis baru atau perbaikan bisnis berjalan. Lalu nilai lima dimensi dengan bukti.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "decisions",
+       "col": "1/13",
+       "items": [
+        [
+         "PASS",
+         "Bukti memenuhi batas yang ditetapkan.",
+         "Modal cukup untuk eksperimen yang direncanakan."
+        ],
+        [
+         "REVISE",
+         "Perlu perubahan yang bisa diuji.",
+         "Kecilkan batch atau ganti model fulfillment."
+        ],
+        [
+         "HOLD",
+         "Bukti belum cukup.",
+         "Modal, waktu atau kemampuan pemenuhan belum jelas."
+        ],
+        [
+         "STOP",
+         "Kendala tidak bisa diterima untuk scope sekarang.",
+         "Kandidat ini dihentikan; catat alasannya."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Matriks dua kandidat · isi",
+       "head": [
+        "Dimensi",
+        "Batas yang ditetapkan",
+        "Kandidat 1 · status & bukti",
+        "Kandidat 2 · status & bukti"
+       ],
+       "rows": [
+        [
+         "Modal & cadangan",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Waktu & kapasitas",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Akses supplier / skill",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Kontrol & kualitas",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Bukti demand & testability",
+         "",
+         "",
+         ""
+        ]
+       ],
+       "cls": "blank tall"
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "p",
+       "col": "1/7",
+       "texts": [
+        "Tidak ada skor psikometrik, probabilitas atau peringkat otomatis. Pilih kandidat yang memenuhi batas untuk eksperimen yang sudah ditentukan.",
+        "GO hanya untuk tindakan yang disepakati, misalnya riset supplier atau wawancara customer."
+       ]
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "BUKTI KRITIS",
+       "text": "Kalau bukti kritis untuk suatu scope belum ada, scope itu tidak boleh GO, berapa pun status dimensi lainnya."
+      }
+     ]
+    }
+   ],
+   "note": "Matriks ini alat bantu keputusan, bukan sistem penilaian otomatis."
+  },
+  {
+   "page": 28,
+   "content_id": "CH02.06",
+   "layout": "T09",
+   "layout_name": "Decision card",
+   "cls": "paper",
+   "kicker": "02.06 — YOUR FIRST BUSINESS MODEL DECISION",
+   "title": "Keputusan model bisnis pertama lo.",
+   "dek": "Satu kartu, satu keputusan, dengan lingkup dan batas risiko yang jelas. Model awal boleh berubah setelah ada bukti baru.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Model selection card · simpan di KIT-01",
+       "rows": [
+        "Project ID · jalur belajar",
+        "Strategi produk · strategi fulfillment",
+        "Bisnis baru / bisnis berjalan",
+        "Alasan dan bukti",
+        "Modal tersedia · cadangan kas",
+        "Batas pengeluaran eksperimen · maksimum rugi",
+        "Waktu / minggu · kontribusi indikatif",
+        "Kendala utama · alternatif",
+        "Tindakan berikutnya · PIC",
+        "Kriteria evaluasi · tanggal review",
+        "Keputusan GO / REVISE / HOLD / STOP",
+        "Lingkup keputusan"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "boxLine",
+         "label": "CONTOH · CASE-A",
+         "text": "Curated accessories + ready stock, untuk eksplorasi · modal {{A.capital|w}} · batch {{A.qty}} unit masih skenario, bukan order yang disetujui · tindakan: cek quotation dan kualitas barang, wawancara calon customer, perbarui unit economics · tetapkan batas biaya riset dan kriterianya dulu · HOLD untuk komitmen stok sampai bukti dan risiko memadai."
+        },
+        {
+         "type": "pull",
+         "text": "Pilih model bisnis yang cocok dengan kenyataan lo, bukan cuma dengan ambisi lo."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "next",
+       "col": "1/13",
+       "text": "Model sudah dipilih. Sekarang uji peluang produknya: siapa customer-nya, masalahnya apa, dan bukti apa yang dibutuhkan."
+      }
+     ]
+    }
+   ],
+   "note": "Keputusan yang baik menyebut tindakan berikutnya dan batas risiko yang bisa diterima."
+  }
+ ],
+ "sources": [],
+ "corrections": [
+  {
+   "id": "COR-CH02-01",
+   "page": 17,
+   "ref": "XC-06",
+   "change": "Kalimat pembuka “Lo tidak harus mempunyai brand sendiri…” (versi ketiga dari CH00/CH01) diganti headline “Lo nggak harus membuat semuanya sendiri.”"
+  },
+  {
+   "id": "COR-CH02-02",
+   "page": "18–28",
+   "ref": "DL-001 / konvensi CH06",
+   "change": "Judul halaman berbahasa Indonesia ditambahkan di bawah kicker berbahasa Inggris."
+  },
+  {
+   "id": "COR-CH02-03",
+   "page": 18,
+   "ref": "DL-016",
+   "change": "Alokasi batch 20 unit (biaya tetap, anggaran jual, cadangan) dan hasil 12/20 unit diringkas jadi satu kalimat + rujukan CH07 hlm. 93."
+  },
+  {
+   "id": "COR-CH02-04",
+   "page": 20,
+   "ref": "XC-06",
+   "change": "Kas minimum CASE-B Rp64.000 disebut sekali dengan rujukan CH07; total komitmen Rp16,9 juta diganti ledger komitmen."
+  },
+  {
+   "id": "COR-CH02-05",
+   "page": 24,
+   "ref": "DL-017",
+   "change": "Kolom “CASE-C optimized” → “CASE-C kanonik”; contoh optimasi memakai label sebelum optimasi/kanonik + rujukan CH11 hlm. 146."
+  },
+  {
+   "id": "COR-CH02-06",
+   "page": 24,
+   "ref": "DL-001",
+   "change": "Worksheet pembanding berbahasa Inggris (price, variable product, …) diterjemahkan."
+  },
+  {
+   "id": "COR-CH02-07",
+   "page": 26,
+   "ref": "DL-001",
+   "change": "Tabel tugas (Content/sales, Fulfillment/service, Finance/review, Buffer) diterjemahkan."
+  },
+  {
+   "id": "COR-CH02-08",
+   "page": 28,
+   "ref": "DL-016 / DL-001",
+   "change": "Contoh CASE-A tanpa cadangan Rp320.000 (rumah: CH07); takeaway berbahasa Inggris diterjemahkan; kartu 20 isian digabung jadi 12 baris tanpa menghapus isian."
+  },
+  {
+   "id": "COR-CH02-09",
+   "page": 25,
+   "ref": "DL-016 / brief §17",
+   "change": "Kalkulator SIM04 dirujuk sebagai bagian Income Planner (P0), bukan modul baru; Model Selector interaktif (INT-CH02-01) tidak ditampilkan karena di luar scope P0."
+  },
+  {
+   "id": "COR-CH02-10",
+   "page": 23,
+   "ref": "XC-15",
+   "change": "Matriks produk × fulfillment ditambahkan dari contoh kombinasi di naskah; sel tanpa contoh ditulis “cek dengan vendor/supplier”."
+  }
+ ]
+}

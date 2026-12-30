@@ -6,7 +6,10 @@ use App\Models\User;
 use App\Models\BusinessCalculation;
 use App\Models\UserAccess;
 use App\Models\Order;
+use App\Clarity\Playbook\Models\Grant as PlaybookGrant;
+use App\Clarity\Playbook\Services\AccessResolver as PlaybookAccessResolver;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 
 class AdminController extends Controller
 {
@@ -118,7 +121,70 @@ class AdminController extends Controller
             }
         }
 
-        return view('admin.dashboard', compact('users', 'allCalculations', 'featureStats', 'productStats'));
+        $playbookGrantsByUser = $this->loadPlaybookGrants();
+
+        return view('admin.dashboard', compact('users', 'allCalculations', 'featureStats', 'productStats', 'playbookGrantsByUser'));
+    }
+
+    /**
+     * Ambil map status Playbook PWA_2027 & BETA7 per user (aman jika tabel belum dimigrasi).
+     */
+    private function loadPlaybookGrants(): array
+    {
+        if (!Schema::hasTable('clarity_playbook_grants')) {
+            return [];
+        }
+
+        $tz = config('clarity_playbook.timezone', 'Asia/Jakarta');
+        $now = now();
+        $today = $now->copy()->setTimezone($tz)->toDateString();
+        $grouped = PlaybookGrant::orderByDesc('starts_at')->get()->groupBy('user_key');
+        $map = [];
+
+        foreach ($grouped as $userKey => $rows) {
+            $pwaRows = $rows->where('product', 'PWA_2027');
+            $pwaActive = $pwaRows->whereNull('revoked_at')->first(function ($g) use ($now) {
+                return $g->starts_at->lte($now) && ($g->ends_before === null || $g->ends_before->gt($now));
+            });
+
+            $betaRows = $rows->where('product', 'BETA7');
+            $betaLive = $betaRows->whereNull('revoked_at');
+            $betaActive = $betaLive->first(fn ($g) => $g->starts_at->lte($now) && ($g->ends_before === null || $g->ends_before->gt($now)));
+            $betaScheduled = $betaLive->first(fn ($g) => $g->starts_at->gt($now));
+            $betaExpired = $betaLive->first();
+
+            $betaState = 'none';
+            $betaDate = $today;
+            $betaLastDay = '';
+            if ($betaActive) {
+                $betaState = 'active';
+                $betaDate = $betaActive->starts_at->setTimezone($tz)->toDateString();
+                $betaLastDay = $betaActive->ends_before ? $betaActive->ends_before->subSecond()->setTimezone($tz)->toDateString() : '';
+            } elseif ($betaScheduled) {
+                $betaState = 'scheduled';
+                $betaDate = $betaScheduled->starts_at->setTimezone($tz)->toDateString();
+                $betaLastDay = $betaScheduled->ends_before ? $betaScheduled->ends_before->subSecond()->setTimezone($tz)->toDateString() : '';
+            } elseif ($betaExpired) {
+                $betaState = 'expired';
+                $betaDate = $betaExpired->starts_at->setTimezone($tz)->toDateString();
+                $betaLastDay = $betaExpired->ends_before ? $betaExpired->ends_before->subSecond()->setTimezone($tz)->toDateString() : '';
+            } elseif ($betaRows->isNotEmpty()) {
+                $betaState = 'revoked';
+                $last = $betaRows->first();
+                $betaDate = $last->starts_at->setTimezone($tz)->toDateString();
+                $betaLastDay = $last->ends_before ? $last->ends_before->subSecond()->setTimezone($tz)->toDateString() : '';
+            }
+
+            $map[(string) $userKey] = [
+                'pwa_active' => (bool) $pwaActive,
+                'beta_state' => $betaState,
+                'beta_exists' => $betaRows->isNotEmpty(),
+                'beta_date' => $betaDate,
+                'beta_last_day' => $betaLastDay,
+            ];
+        }
+
+        return $map;
     }
 
     /**
@@ -145,6 +211,10 @@ class AdminController extends Controller
             'features' => 'nullable|array',
             'features.*.access_type' => 'nullable|in:none,trial,lifetime',
             'features.*.expires_at' => 'nullable|date',
+            'playbook' => 'nullable|array',
+            'playbook.pwa_2027' => 'nullable|in:none,active',
+            'playbook.beta7' => 'nullable|in:keep,none,active,revoked',
+            'playbook.beta7_date' => 'nullable|date_format:Y-m-d',
         ]);
 
         $user = User::findOrFail($id);
@@ -212,6 +282,38 @@ class AdminController extends Controller
             }
         }
 
+        // Update akses Playbook Mobile App (PWA_2027 & BETA7) jika tabel tersedia
+        $playbookWarnings = [];
+        if ($request->has('playbook') && Schema::hasTable('clarity_playbook_grants')) {
+            /** @var PlaybookAccessResolver $resolver */
+            $resolver = app(PlaybookAccessResolver::class);
+            $pb = $request->input('playbook', []);
+            $userKey = PlaybookAccessResolver::userKey($user);
+
+            // 1. Playbook Full App (PWA_2027 - permanen)
+            if (($pb['pwa_2027'] ?? null) === 'active') {
+                $resolver->grantPlaybook($user, 'Admin Panel', 'admin_panel');
+            } elseif (($pb['pwa_2027'] ?? null) === 'none') {
+                $resolver->revoke($user, 'PWA_2027');
+            }
+
+            // 2. Playbook 7-Day Beta (BETA7 - 7 hari kalender WIB, 1x per akun, tidak diperpanjang)
+            $betaAction = $pb['beta7'] ?? 'keep';
+            if ($betaAction === 'active') {
+                $alreadyHasBeta = PlaybookGrant::where('user_key', $userKey)
+                    ->where('product', 'BETA7')
+                    ->exists();
+                if (! $alreadyHasBeta) {
+                    $startDate = !empty($pb['beta7_date'])
+                        ? $pb['beta7_date']
+                        : now()->setTimezone($resolver->tz())->toDateString();
+                    $resolver->activateBeta($user, $startDate, 'admin_panel');
+                }
+            } elseif ($betaAction === 'revoked' || $betaAction === 'none') {
+                $resolver->revoke($user, 'BETA7');
+            }
+        }
+
         return redirect()->back()->with('success', 'Data pengguna & akses lisensi berhasil diperbarui.');
     }
 
@@ -245,7 +347,8 @@ class AdminController extends Controller
     public function users()
     {
         $users = User::with('accesses')->get();
-        return view('admin.users', compact('users'));
+        $playbookGrantsByUser = $this->loadPlaybookGrants();
+        return view('admin.users', compact('users', 'playbookGrantsByUser'));
     }
 
     /**

@@ -1,0 +1,51 @@
+{
+  "name": "Fashion Business Playbook 2027 — CLARITY LAB",
+  "short_name": "Playbook",
+  "description": "CLARITY LAB Playbook App: Part I The Income Opportunity, Part II Build the Product, Part III Build the Profit, Part IV Get the Sales dan Part V Grow the Business (CH00–CH12, buku lengkap 170 halaman) dengan Fashion Income Planner, kalkulator pricing CH06 dan 14-Day Tracker.",
+  "lang": "id",
+  "start_url": "./index.html#/baca",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B192C",
+  "theme_color": "#0B192C",
+  "categories": [
+    "business",
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Income Planner",
+      "url": "./index.html#/modul/MOD-01A"
+    },
+    {
+      "name": "Progres",
+      "url": "./index.html#/progres"
+    }
+  ],
+  "id": "./"
+}

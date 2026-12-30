@@ -1,0 +1,1061 @@
+{
+  "schema": "CLARITY-CONTENT-1.0",
+  "version": "CH06-V02.2",
+  "status": "DESIGN / PROOF — prototype, not approved for publication",
+  "data_ref": "04_INCOME_SIMULATIONS/06_INCOME_SIMULATION_MASTER_DATA_V01.json",
+  "formula_ref": "04_INCOME_SIMULATIONS/engine/clarity-calc.mjs",
+  "derived_from": "03_MASTER_CONTENT/CH06/v01_source/08_PROTOTYPE_CH06_MANUSCRIPT_V01.md",
+  "chapter": {
+    "id": "CH06",
+    "number": "06",
+    "part": "PART III — Build the Profit",
+    "title": "Product Economics & Pricing",
+    "title_id": "Ekonomi Produk & Penetapan Harga",
+    "framework": [
+      "CF04"
+    ],
+    "stage": "CALCULATE",
+    "paths": [
+      "A",
+      "B",
+      "C"
+    ],
+    "page_range": [
+      71,
+      88
+    ],
+    "customer_question": "Berapa uang yang tersisa dari setiap penjualan?",
+    "output": "Cost sheet per SKU dan pricing plan per channel",
+    "tools": [
+      "PCC"
+    ],
+    "next": {
+      "id": "CH07",
+      "title": "Capital, Cash Flow & Income Planning",
+      "page": 89
+    },
+    "tools_access": {
+      "url": "https://claritylab.id/register",
+      "label": "Daftar akun Clarity Lab",
+      "note": "Satu akun untuk VCP, PCC dan DE. Daftar dengan email yang sama dengan email pembelian, lalu kirim konfirmasi via WhatsApp; aktivasi ketiga tools saat ini dilakukan manual oleh tim Clarity Lab.",
+      "decision": "DL-011",
+      "steps": [
+        "Daftar akun di claritylab.id/register dengan email yang sama dengan email pembelian.",
+        "Kirim konfirmasi registrasi via WhatsApp ke 0857-9724-5448 dengan format di bawah.",
+        "Tim Clarity Lab mengaktifkan VCP, PCC dan DE secara manual untuk akun tersebut."
+      ],
+      "confirm": {
+        "channel": "whatsapp",
+        "number": "6285797245448",
+        "display": "0857-9724-5448",
+        "template": [
+          "Halo Clarity Lab, saya sudah daftar akun di claritylab.id untuk aktivasi produk.",
+          "Nama: ",
+          "Email akun (sama dengan email pembelian): ",
+          "No. order (jika ada): ",
+          "Produk: The Fashion Business Playbook 2027",
+          "Tambahan: Bump 01 tools 30 hari / Bump 02 Playbook App / tidak ada"
+        ],
+        "url": "https://wa.me/6285797245448?text=Halo%20Clarity%20Lab%2C%20saya%20sudah%20daftar%20akun%20di%20claritylab.id%20untuk%20aktivasi%20produk.%0ANama%3A%20%0AEmail%20akun%20%28sama%20dengan%20email%20pembelian%29%3A%20%0ANo.%20order%20%28jika%20ada%29%3A%20%0AProduk%3A%20The%20Fashion%20Business%20Playbook%202027%0ATambahan%3A%20Bump%2001%20tools%2030%20hari%20/%20Bump%2002%20Playbook%20App%20/%20tidak%20ada"
+      }
+    }
+  },
+  "sections": [
+    {
+      "content_id": "CH06.01",
+      "title": "Cost architecture: barang jadi vs produksi sendiri",
+      "short": "Arsitektur biaya",
+      "pages": [
+        71,
+        72,
+        73
+      ]
+    },
+    {
+      "content_id": "CH06.02",
+      "title": "HPP, biaya terkait produksi dan alokasi overhead",
+      "short": "Biaya & overhead",
+      "pages": [
+        74,
+        75,
+        76
+      ]
+    },
+    {
+      "content_id": "CH06.03",
+      "title": "Markup, margin dan target harga jual",
+      "short": "Markup & margin",
+      "pages": [
+        77,
+        78,
+        79
+      ]
+    },
+    {
+      "content_id": "CH06.04",
+      "title": "Fee channel, promo, retur, iklan dan channel economics",
+      "short": "Biaya penjualan",
+      "pages": [
+        80,
+        81,
+        82
+      ]
+    },
+    {
+      "content_id": "CH06.05",
+      "title": "Contribution margin, diskon dan sensitivitas",
+      "short": "Kontribusi & diskon",
+      "pages": [
+        83,
+        84,
+        85
+      ]
+    },
+    {
+      "content_id": "CH06.06",
+      "title": "Audit SKU, praktik PCC dan rekonsiliasi biaya",
+      "short": "Audit & keputusan",
+      "pages": [
+        86,
+        87,
+        88
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "MOD-06A",
+      "sim": "SIM12",
+      "name": "Overhead Calculator",
+      "page": 75
+    },
+    {
+      "id": "MOD-06B",
+      "sim": "SIM13",
+      "name": "Markup vs Margin",
+      "page": 78
+    },
+    {
+      "id": "MOD-06C",
+      "sim": "SIM14",
+      "name": "Cost Sensitivity Simulator",
+      "page": 85
+    },
+    {
+      "id": "MOD-06D",
+      "sim": "SIM15",
+      "name": "Discount Simulator",
+      "page": 84
+    }
+  ],
+  "pages": [
+    {
+      "page": 71,
+      "content_id": "CH06.01",
+      "layout": "T01",
+      "layout_name": "Chapter opener",
+      "kicker": "PART III — BUILD THE PROFIT",
+      "title": "Product Economics & Pricing",
+      "hook": "Lo jual tas {{B.price}}. Vendor menghitung biaya produk {{B.product}}. Selisih {{B.gross}} terlihat menarik. Tapi berapa yang benar-benar tersisa?",
+      "chain": [
+        {
+          "label": "Harga jual",
+          "token": "B.price"
+        },
+        {
+          "label": "Biaya produk",
+          "token": "B.product",
+          "minus": true
+        },
+        {
+          "label": "Selisih",
+          "token": "B.gross"
+        },
+        {
+          "label": "Biaya jual",
+          "token": "B.selling",
+          "minus": true
+        },
+        {
+          "label": "Kontribusi / unit",
+          "token": "B.contribution",
+          "hi": true
+        }
+      ],
+      "chain_note": "CASE-B · per unit, sebelum biaya tetap {{B.fixed}}/bulan, setup dan pajak.",
+      "body": [
+        "Harga jual bukan keuntungan. Chapter ini mengikuti perjalanan uang dari satu produk sampai laba bulanan: biaya produk, overhead, harga, biaya penjualan, diskon, lalu audit per SKU."
+      ],
+      "outputs": [
+        "Cost sheet per SKU",
+        "Pricing plan per channel",
+        "Keputusan gate CF04"
+      ],
+      "photo": {
+        "asset": "PH01_satchel",
+        "caption": "Foto ilustrasi (CC0, StockSnap). Bukan produk CASE-B atau brand nyata."
+      },
+      "evidence": "BUSINESS SIMULATION · CASE-B"
+    },
+    {
+      "page": 72,
+      "content_id": "CH06.01",
+      "layout": "T07",
+      "layout_name": "Comparison matrix",
+      "kicker": "06.01 — COST ARCHITECTURE",
+      "title": "Dua jalur, satu cost sheet.",
+      "dek": "Beli barang jadi atau produksi sendiri, ujungnya harus sama: satu angka biaya produk per unit yang lengkap, tidak dobel, dan bisa ditelusuri sumbernya.",
+      "columns": [
+        {
+          "tag": "JALUR 1 · CASE-A · START SMALL",
+          "title": "Barang jadi",
+          "lead": "Mulai dari invoice supplier, lalu tambahkan biaya yang belum tertulis di sana.",
+          "total": "A.product",
+          "risk": "Risiko: biaya di luar invoice terlewat, seperti ongkir masuk, kemasan dan barang cacat."
+        },
+        {
+          "tag": "JALUR 2 · CASE-B · BUILD YOUR BRAND",
+          "title": "Produksi sendiri",
+          "lead": "Mulai dari material, komponen dan jasa produksi, lalu cocokkan dengan quotation vendor.",
+          "total": "B.product",
+          "risk": "Risiko: biaya yang sudah termasuk quotation dihitung lagi, atau sebaliknya."
+        }
+      ],
+      "figure": {
+        "id": "VIS-CH06.01-072",
+        "kind": "stackedCost",
+        "caption": "Biaya produk variabel per unit. Skala sama untuk kedua jalur."
+      },
+      "matrix": {
+        "title": "Membaca quotation: tandai setiap baris",
+        "head": [
+          "Status",
+          "Artinya",
+          "Yang lo lakukan"
+        ],
+        "rows": [
+          [
+            "TERMASUK",
+            "Sudah ada di harga vendor",
+            "Jangan dihitung lagi"
+          ],
+          [
+            "BELUM",
+            "Tidak ada di quotation",
+            "Tambahkan ke cost sheet"
+          ],
+          [
+            "ESTIMASI",
+            "Angka perkiraan sendiri",
+            "Konfirmasi sebelum harga final"
+          ]
+        ]
+      },
+      "action": "Ambil satu quotation atau invoice. Tandai setiap baris TERMASUK, BELUM atau ESTIMASI. Baris ESTIMASI wajib dikonfirmasi sebelum lo menetapkan harga.",
+      "note": "BUSINESS SIMULATION · CASE-A, CASE-B · SIM11. Angka fiktif untuk pembelajaran; biaya variabel untuk analisis manajerial."
+    },
+    {
+      "page": 73,
+      "content_id": "CH06.01",
+      "layout": "T04",
+      "layout_name": "Technical illustration",
+      "kicker": "06.01 — PRODUCT ANATOMY",
+      "title": "Anatomi biaya sebuah tas.",
+      "dek": "Setiap keputusan teknis punya konsekuensi harga. Mengganti outer material, zipper, lining atau cara jahit bukan cuma mengubah tampilan. Quotation dan margin ikut bergerak.",
+      "figure": {
+        "id": "VIS-CH06.01-073",
+        "kind": "bagExploded",
+        "caption": "Exploded view konseptual CASE-B. Nomor mengacu ke baris BOM."
+      },
+      "table": {
+        "kind": "bom",
+        "case": "CASE-B",
+        "top": 3
+      },
+      "body": [
+        "Susun BOM (bill of materials) untuk satu unit yang layak jual. Bahan yang dibeli per roll dihitung dari pemakaian per unit ditambah waste normal, dengan cara yang sama setiap kali. Catat kuantitas, satuan, harga dan tanggal quotation, lalu cocokkan lagi dengan hasil sample."
+      ],
+      "action": "Lingkari tiga komponen termahal. Cari alternatif yang tidak mengorbankan fungsi, keamanan atau kualitas yang lo janjikan ke customer.",
+      "note": "BUSINESS SIMULATION · CASE-B · SIM11. Ilustrasi teknis konseptual, bukan pola jahit atau techpack final. Material bersifat generik (misalnya polyester D600), bukan merek tertentu."
+    },
+    {
+      "page": 74,
+      "content_id": "CH06.02",
+      "layout": "T03",
+      "layout_name": "Framework / process",
+      "kicker": "06.02 — COST BEHAVIOUR",
+      "title": "Biaya yang ikut bergerak.",
+      "dek": "Sebelum menghitung harga, kelompokkan biaya menurut perilakunya, bukan menurut nama akunnya.",
+      "buckets": [
+        {
+          "code": "A",
+          "name": "Variabel produk",
+          "rule": "Bertambah setiap 1 unit dibuat atau dibeli.",
+          "value": "B.product",
+          "unit": "/ unit",
+          "examples": "Material, jasa jahit, packaging, QC, ongkir masuk"
+        },
+        {
+          "code": "B",
+          "name": "Variabel penjualan",
+          "rule": "Muncul setiap 1 unit terjual.",
+          "value": "B.selling",
+          "unit": "/ unit",
+          "examples": "Fee channel {{B.sell.channel_fee}}, iklan {{B.sell.acquisition}}"
+        },
+        {
+          "code": "C",
+          "name": "Tetap bulanan",
+          "rule": "Relatif stabil dalam satu periode dan kapasitas.",
+          "value": "B.fixed",
+          "unit": "/ bulan",
+          "examples": "Admin, tools, sewa, gaji tetap"
+        },
+        {
+          "code": "D",
+          "name": "Satu kali (setup)",
+          "rule": "Terjadi sekali untuk memulai.",
+          "value": "B.setup",
+          "unit": "sekali",
+          "examples": "Sample, pola, development awal"
+        }
+      ],
+      "flow": [
+        {
+          "q": "Kalau lo menjual 1 unit lagi bulan ini, apakah biaya ini bertambah?",
+          "yes": "Terjadi saat produk dibuat/dibeli → A. Saat produk terjual → B.",
+          "no": "Lanjut ke pertanyaan berikut."
+        },
+        {
+          "q": "Apakah biaya ini berulang setiap periode?",
+          "yes": "C — tetap bulanan.",
+          "no": "D — satu kali (setup)."
+        }
+      ],
+      "body": [
+        "Perilaku biaya punya batas. Kontrak, MOQ dan kapasitas bisa mengubahnya: sewa gudang tetap sampai stok melewati kapasitas, jasa jahit per unit bisa berubah saat order di bawah minimum."
+      ],
+      "warning": "Angka beda periode jangan dijumlahkan. {{B.product}} per unit dan {{B.fixed}} per bulan baru bisa digabung setelah lo menetapkan jumlah unit.",
+      "photo": {
+        "asset": "PH03_needle_fabric",
+        "caption": "Jasa jahit dibayar per unit, jadi masuk biaya variabel produk. Foto ilustrasi (CC0)."
+      },
+      "action": "Masukkan setiap biaya lo ke A, B, C atau D. Kalau ragu, jawab dua pertanyaan uji di atas.",
+      "note": "BUSINESS SIMULATION · CASE-B. Konsep biaya variabel/tetap: SRC-002."
+    },
+    {
+      "page": 75,
+      "content_id": "CH06.02",
+      "layout": "T06",
+      "layout_name": "Financial simulation",
+      "kicker": "06.02 — OVERHEAD ALLOCATION",
+      "title": "Overhead bukan uang gratis.",
+      "dek": "Alokasi overhead membantu menentukan harga. Tapi alokasi hanya kembali ke kas kalau unitnya benar-benar terjual.",
+      "calc": [
+        {
+          "label": "Biaya tetap / bulan",
+          "token": "B.fixed"
+        },
+        {
+          "op": "÷"
+        },
+        {
+          "label": "Volume rencana",
+          "token": "S12.planned",
+          "suffix": " unit"
+        },
+        {
+          "op": "="
+        },
+        {
+          "label": "Alokasi / unit",
+          "token": "S12.alloc",
+          "hi": true
+        },
+        {
+          "op": "→"
+        },
+        {
+          "label": "Basis pricing",
+          "token": "S12.pricingBase",
+          "sub": "{{B.product}} + {{S12.alloc}}"
+        }
+      ],
+      "figure": {
+        "id": "VIS-CH06.02-075",
+        "kind": "overheadRecovery",
+        "caption": "Overhead yang terpulihkan naik bersama unit terjual; biaya tetapnya tidak ikut turun."
+      },
+      "table": {
+        "kind": "overheadUnits",
+        "units": [
+          40,
+          60,
+          100,
+          120
+        ]
+      },
+      "body": [
+        "Alokasi {{S12.alloc}} per unit adalah alat perencanaan harga, bukan tagihan vendor dan bukan kas cadangan yang otomatis tersedia. Kalau hanya {{S12.sold}} unit terjual, alokasi baru memulihkan {{S12.recovered}}. Sisa {{S12.unrecovered}} tetap harus ditanggung bisnis."
+      ],
+      "module": "MOD-06A",
+      "action": "Pilih volume rencana yang realistis, lalu cek alokasinya pada skenario penjualan lebih rendah, misalnya 60% dari rencana.",
+      "note": "BUSINESS SIMULATION · CASE-B · SIM12. Alokasi biaya tetap untuk pricing manajerial, bukan aturan valuasi persediaan (lihat SRC-001)."
+    },
+    {
+      "page": 76,
+      "content_id": "CH06.02",
+      "layout": "T06R",
+      "layout_name": "Financial reconciliation",
+      "kicker": "06.02 — RECONCILIATION",
+      "title": "Jangan hitung biaya dua kali.",
+      "dek": "Dua cara membaca contoh yang sama harus menghasilkan laba yang sama. Kalau hasilnya beda, ada biaya yang tercatat dua kali, atau terlewat.",
+      "paths": [
+        {
+          "name": "Cara 1 — Kontribusi penuh",
+          "lines": [
+            [
+              "{{S12.sold}} unit × {{B.contribution}}",
+              "{{B.base60.contribution}}"
+            ],
+            [
+              "− Biaya tetap bulanan",
+              "−{{B.fixed}}"
+            ]
+          ]
+        },
+        {
+          "name": "Cara 2 — Setelah alokasi",
+          "lines": [
+            [
+              "{{S12.sold}} unit × {{S12.remainder}}",
+              "{{S12.remainderTotal}}"
+            ],
+            [
+              "− Overhead belum terpulihkan",
+              "−{{S12.unrecovered}}"
+            ]
+          ]
+        }
+      ],
+      "result": {
+        "label": "Laba operasional bulanan",
+        "token": "S12.profit",
+        "sub": "Hasil sama: setiap biaya tercatat tepat sekali."
+      },
+      "pitfalls": [
+        {
+          "name": "Overhead",
+          "text": "Alokasi sudah masuk basis harga, lalu biaya tetap dikurangkan lagi penuh di akhir bulan."
+        },
+        {
+          "name": "Fee channel",
+          "text": "Memakai nilai settlement yang sudah dipotong fee, lalu fee dikurangkan sekali lagi."
+        },
+        {
+          "name": "Diskon",
+          "text": "Pendapatan sudah memakai harga promo, lalu diskon dicatat lagi sebagai biaya."
+        }
+      ],
+      "action": "Di cost sheet, pisahkan kolom biaya produk variabel dan alokasi overhead. Jalankan kedua cara ini setiap bulan sebagai cek rekonsiliasi.",
+      "note": "BUSINESS SIMULATION · CASE-B base case {{S12.sold}} unit · SIM12. Sebelum setup satu kali {{B.setup}} dan pajak. Akuntansi persediaan formal mengikuti standar yang berlaku (SRC-001)."
+    },
+    {
+      "page": 77,
+      "content_id": "CH06.03",
+      "layout": "T02",
+      "layout_name": "Editorial knowledge",
+      "kicker": "06.03 — MARKUP VS MARGIN",
+      "title": "Markup bukan margin.",
+      "dek": "Keduanya berangkat dari selisih yang sama. Yang berbeda adalah pembaginya.",
+      "statements": [
+        {
+          "term": "Markup",
+          "def": "selisih ÷ biaya",
+          "text": "Seberapa besar lo menaikkan harga dari biaya."
+        },
+        {
+          "term": "Margin",
+          "def": "selisih ÷ harga jual",
+          "text": "Seberapa besar bagian harga jual yang tersisa setelah biaya produk."
+        }
+      ],
+      "figure": {
+        "id": "VIS-CH06.03-077",
+        "kind": "priceSplit",
+        "caption": "CASE-B: selisih {{B.gross}} dibaca dengan dua pembagi."
+      },
+      "body": [
+        "Masalahnya muncul waktu seseorang bilang \"ambil 40%\" tanpa menyebut basisnya. Dengan biaya {{S13.demoCost}}, markup 40% menghasilkan harga {{S13.demoMarkupPrice}}, dan margin-nya cuma {{S13.demoMarkupMargin}}. Untuk benar-benar mendapat margin 40%, harga harus {{S13.demoMarginPrice}}, setara markup {{S13.demoMarginMarkup}}.",
+        "Selisih {{S13.demoDiff}} per unit di contoh ini bisa menentukan apakah biaya penjualan masih tertutup. Ingat juga: kedua angka ini belum memasukkan fee, iklan maupun retur."
+      ],
+      "pull": "\"40%\" tanpa basis bukan target harga. Itu tebakan.",
+      "matrix": {
+        "title": "Satu target, dua harga (biaya {{S13.demoCost}})",
+        "head": [
+          "Basis",
+          "Rumus",
+          "Harga",
+          "Hasil"
+        ],
+        "rows": [
+          [
+            "Markup 40%",
+            "biaya × 1,40",
+            "{{S13.demoMarkupPrice}}",
+            "margin {{S13.demoMarkupMargin}}"
+          ],
+          [
+            "Margin 40%",
+            "biaya ÷ 0,60",
+            "{{S13.demoMarginPrice}}",
+            "markup {{S13.demoMarginMarkup}}"
+          ]
+        ]
+      },
+      "action": "Tulis metodenya di setiap perhitungan harga: \"markup 40% dari biaya\" atau \"margin 40% dari harga\". Jangan cuma \"40%\".",
+      "note": "SIM13 · mini-simulasi independen (biaya {{S13.demoCost}}) dan CASE-B. Harga dibulatkan ke rupiah terdekat."
+    },
+    {
+      "page": 78,
+      "content_id": "CH06.03",
+      "layout": "T07B",
+      "layout_name": "Formula & conversion matrix",
+      "kicker": "06.03 — PRICING MATHEMATICS",
+      "title": "Matematika harga.",
+      "dek": "Rumus yang perlu lo pegang cuma dua. Sisanya konversi.",
+      "formulas": [
+        {
+          "name": "Harga dari markup",
+          "f": "biaya × (1 + markup)"
+        },
+        {
+          "name": "Harga dari margin",
+          "f": "biaya ÷ (1 − margin)"
+        },
+        {
+          "name": "Markup → margin",
+          "f": "markup ÷ (1 + markup)"
+        },
+        {
+          "name": "Margin → markup",
+          "f": "margin ÷ (1 − margin)"
+        }
+      ],
+      "formula_note": "Persentase ditulis sebagai desimal (40% = 0,40). Margin target harus di bawah 100%.",
+      "figure": {
+        "id": "VIS-CH06.03-078",
+        "kind": "markupMarginCurve",
+        "caption": "Margin selalu lebih kecil dari markup dan tidak pernah mencapai 100%."
+      },
+      "table": {
+        "kind": "marginTargets",
+        "case": "CASE-B",
+        "margins": [
+          0.3,
+          0.35,
+          "base",
+          0.4,
+          0.45,
+          0.5
+        ]
+      },
+      "case_box": "CASE-B: {{B.product}} ÷ (1 − 0,40) = {{S13.price40}} untuk margin produk 40%. Harga baseline {{B.price}} memberi margin produk {{B.margin}} (markup {{B.markup}}), {{S13.gap40}} di bawah target 40%. Ini margin produk, belum setelah biaya jual.",
+      "caution": "Kalau basis biaya sudah termasuk alokasi overhead ({{S12.pricingBase}}), margin pada harga {{B.price}} turun menjadi {{S12.marginOnPricingBase}}. Selalu sebutkan basisnya.",
+      "module": "MOD-06B",
+      "note": "BUSINESS SIMULATION · CASE-B · SIM13. Harga target adalah hasil matematika, bukan bukti bahwa pasar bersedia membayar."
+    },
+    {
+      "page": 79,
+      "content_id": "CH06.03",
+      "layout": "T09P",
+      "layout_name": "Worksheet + POV slot",
+      "kicker": "06.03 — PRICE DECISION",
+      "title": "Harga adalah keputusan bisnis.",
+      "dek": "Kalkulator memberi harga minimum. Pasar yang menentukan apakah harga itu masuk akal.",
+      "tests": [
+        {
+          "n": "01",
+          "name": "Uji biaya",
+          "q": "Apakah harga menutup biaya produk, biaya jual dan target kontribusi?"
+        },
+        {
+          "n": "02",
+          "name": "Uji pasar",
+          "q": "Apakah customer bersedia membayar harga itu, dibanding alternatif yang mereka punya?"
+        }
+      ],
+      "formula": {
+        "title": "Harga minimum (fee dalam % harga)",
+        "f": "(biaya produk + iklan/unit + target kontribusi) ÷ (1 − fee%)",
+        "example": "CASE-B: ({{B.product}} + {{B.sell.acquisition}} + {{B.contribution}}) ÷ {{B.oneMinusFee}} = {{S13.minPriceNumerator}} ÷ {{B.oneMinusFee}} = {{S13.minPrice}}"
+      },
+      "worksheet": {
+        "title": "Worksheet harga minimum — isi dengan produk lo",
+        "rows": [
+          "Biaya produk variabel / unit",
+          "Iklan / akuisisi per unit",
+          "Biaya jual lain per unit (handling)",
+          "Target kontribusi per unit",
+          "Fee channel (% harga)",
+          "Harga minimum = (1+2+3+4) ÷ (1 − 5)",
+          "Harga alternatif di pasar #1 / #2 / #3"
+        ],
+        "decision": [
+          "Lanjut uji terbatas",
+          "Revisi biaya (Develop)",
+          "Revisi value (Define)",
+          "Evaluasi channel"
+        ]
+      },
+      "flow": {
+        "q": "Harga minimum ≤ harga yang masuk akal bagi pasar?",
+        "yes": "Uji harga secara terbatas (CH09).",
+        "no": "Kembali ke Define (value) atau Develop (biaya), atau evaluasi channel."
+      },
+      "pov": {
+        "status": "POV_PENDING_APPROVAL",
+        "prompt": "Slot perspektif praktisi Armanda Rizki: bagaimana menguji harga sebelum produksi. Teks belum ditulis dan belum disetujui. Tidak ada kutipan yang dibuat-buat."
+      },
+      "module": "MOD-06B",
+      "note": "BUSINESS SIMULATION · CASE-B · SIM13/SIM14. Fee {{B.feeRate0}} adalah asumsi simulasi, bukan tarif platform."
+    },
+    {
+      "page": 80,
+      "content_id": "CH06.04",
+      "layout": "T02P",
+      "layout_name": "Editorial knowledge + photography",
+      "kicker": "06.04 — SELLING COSTS",
+      "title": "Biaya untuk mendapatkan satu penjualan.",
+      "dek": "Produk yang sama bisa menyisakan uang berbeda, tergantung di mana dan bagaimana ia terjual.",
+      "photo": {
+        "asset": "PH06_packing",
+        "caption": "Packing dan handling adalah biaya per order. Foto ilustrasi (CC0)."
+      },
+      "matrix": {
+        "title": "Lapisan biaya penjualan",
+        "head": [
+          "Lapisan",
+          "Basis umum",
+          "Yang perlu dicek"
+        ],
+        "rows": [
+          [
+            "Komisi / fee channel",
+            "% harga bersih",
+            "Dihitung sebelum atau sesudah diskon?"
+          ],
+          [
+            "Biaya pembayaran",
+            "% atau per transaksi",
+            "Ditanggung pembeli atau penjual?"
+          ],
+          [
+            "Subsidi promo / voucher",
+            "% atau nominal",
+            "Hanya bagian yang ditanggung brand"
+          ],
+          [
+            "Iklan / akuisisi",
+            "rata-rata per unit",
+            "Spend ÷ unit yang benar-benar teratribusi"
+          ],
+          [
+            "Handling & packing",
+            "per order",
+            "Kemasan kirim, label, tenaga"
+          ],
+          [
+            "Retur & refund",
+            "% penjualan",
+            "Estimasi kerugian, bukan seluruh nilai retur"
+          ]
+        ]
+      },
+      "rules": [
+        "Mulai dari pendapatan setelah diskon yang ditanggung penjual dan refund.",
+        "Kalau lo memakai nilai settlement yang sudah dipotong fee, jangan kurangi fee lagi.",
+        "Pajak yang dipungut untuk disetor bukan pendapatan bisnis."
+      ],
+      "fee_notice": "Chapter ini tidak memuat tarif platform aktual. Tarif berubah dan berbeda per akun, kategori dan program. Cek dashboard seller dan halaman bantuan resmi, lalu catat tanggal berlakunya.",
+      "action": "Unduh satu laporan transaksi. Cocokkan dengan uang yang benar-benar masuk ke rekening, lalu catat basis setiap potongan dan tanggal berlakunya.",
+      "note": "INDUSTRY PRACTICE (umum) · tanpa klaim tarif. Struktur biaya per channel harus diverifikasi pada akun yang dipakai."
+    },
+    {
+      "page": 81,
+      "content_id": "CH06.04",
+      "layout": "T06W",
+      "layout_name": "Financial waterfall",
+      "kicker": "06.04 — UNIT ECONOMICS",
+      "title": "Ke mana uang lo pergi?",
+      "dek": "Dari {{B.price}}, yang tersisa untuk membayar biaya tetap hanya {{B.contribution}}.",
+      "figure": {
+        "id": "VIS-CH06.04-081",
+        "kind": "waterfall",
+        "caption": "CASE-B per unit. Fee {{B.feeRate0}} dan iklan {{B.sell.acquisition}}/unit adalah asumsi simulasi."
+      },
+      "kpis": [
+        {
+          "label": "Margin produk",
+          "token": "B.margin",
+          "sub": "selisih ÷ harga, sebelum biaya jual"
+        },
+        {
+          "label": "Contribution margin",
+          "token": "B.cm",
+          "sub": "kontribusi ÷ harga, setelah biaya jual",
+          "hi": true
+        }
+      ],
+      "monthly": {
+        "title": "Satu bulan, base case {{S12.sold}} unit",
+        "lines": [
+          [
+            "Total kontribusi",
+            "{{B.base60.contribution}}"
+          ],
+          [
+            "Biaya tetap",
+            "−{{B.fixed}}"
+          ],
+          [
+            "Laba operasional",
+            "{{B.base60.profit}}"
+          ]
+        ],
+        "sub": "Sebelum setup {{B.setup}} dan pajak."
+      },
+      "body": [
+        "Kontribusi bukan laba bersih. Ia adalah uang yang tersedia untuk membayar biaya tetap; baru setelah biaya tetap tertutup ada laba. Jarak antara {{B.margin}} dan {{B.cm}} adalah porsi harga yang dimakan biaya penjualan."
+      ],
+      "module": "MOD-06C",
+      "action": "Hitung dua persentase untuk produk lo: margin produk dan contribution margin. Kalau jaraknya lebar, cek fee, iklan dan retur lebih dulu.",
+      "note": "BUSINESS SIMULATION · CASE-B · SIM14. Konsep contribution margin: SRC-002."
+    },
+    {
+      "page": 82,
+      "content_id": "CH06.04",
+      "layout": "T07C",
+      "layout_name": "Channel comparison",
+      "kicker": "06.04 — CHANNEL ECONOMICS",
+      "title": "Produk sama. Channel beda.",
+      "dek": "Bandingkan channel dari kontribusi yang tersisa, bukan dari fee yang terlihat.",
+      "figure": {
+        "id": "VIS-CH06.04-082",
+        "kind": "channelBars",
+        "caption": "Komposisi harga {{B.price}} per channel skenario."
+      },
+      "table": {
+        "kind": "channelMatrix"
+      },
+      "body": [
+        "Channel B punya fee jauh lebih kecil, tapi butuh biaya akuisisi dua kali lipat. Hasilnya hanya {{S14.chB.diff}} lebih baik per unit, dan itu belum memperhitungkan volume, retur dan waktu pencairan. Sebaliknya, kenaikan fee 3 poin di channel A (skenario A′) memangkas kontribusi menjadi {{S14.fee15.contribution}}."
+      ],
+      "qual": [
+        "Volume yang realistis per channel",
+        "Return rate dan biaya retur",
+        "Waktu pencairan dana",
+        "Akses ke data customer untuk repeat order"
+      ],
+      "action": "Uji biaya aktual, volume, retur dan waktu pencairan untuk setiap channel sebelum memilih. Catat tanggal sumber setiap angka fee.",
+      "note": "BUSINESS SIMULATION · variasi CASE-B · SIM14 (fixture fee 15%). Channel A/B/A′ adalah skenario, bukan perbandingan tarif platform nyata."
+    },
+    {
+      "page": 83,
+      "content_id": "CH06.05",
+      "layout": "T05",
+      "layout_name": "Business case study",
+      "kicker": "06.05 — CONTRIBUTION MARGIN",
+      "title": "Kontribusi yang membayar tagihan.",
+      "dek": "Laba operasional = total kontribusi − biaya tetap. Kalau kontribusi per unit tidak positif, menambah volume justru memperbesar rugi.",
+      "figure": {
+        "id": "VIS-CH06.05-083",
+        "kind": "unitScale",
+        "caption": "CASE-B: break-even, base case, batch awal dan target pada satu skala."
+      },
+      "case": {
+        "tag": "CASE-B · INDEPENDENT BAG BRAND",
+        "lines": [
+          [
+            "Break-even bulanan",
+            "ceil({{B.fixed}} ÷ {{B.contribution}})",
+            "{{B.be}} unit"
+          ],
+          [
+            "Target laba {{B.target}}",
+            "ceil(({{B.fixed}} + {{B.target}}) ÷ {{B.contribution}})",
+            "{{B.targetUnits}} unit"
+          ],
+          [
+            "Batch awal",
+            "stok yang direncanakan",
+            "{{B.qty}} unit"
+          ]
+        ],
+        "reading": "Target {{B.targetUnits}} unit melebihi batch awal {{B.qty}} unit. Target ini adalah kebutuhan matematis, bukan forecast demand, dan tidak bisa dipenuhi tanpa pengadaan tambahan."
+      },
+      "table": {
+        "kind": "caseMatrix"
+      },
+      "pointer": "Di CH07: pada base case CASE-B, kas sempat turun ke {{B.minCash}} sebelum uang penjualan diterima.",
+      "action": "Pisahkan target unit dari forecast demand. Bawa angka break-even dan target ke CH07 untuk diuji terhadap stok dan kas.",
+      "note": "BUSINESS SIMULATION · CASE-A/B/C · SIM17 · SRC-003. Harga dan biaya per unit konstan; setup dan pajak tidak termasuk; target = laba operasional bulanan."
+    },
+    {
+      "page": 84,
+      "content_id": "CH06.05",
+      "layout": "T06D",
+      "layout_name": "Discount simulation",
+      "kicker": "06.05 — DISCOUNT ECONOMICS",
+      "title": "Diskon punya harga.",
+      "dek": "Diskon 10% tidak berarti laba turun 10%. Pada CASE-B, kontribusi per unit turun {{S15.drop}}.",
+      "chain": [
+        {
+          "label": "Harga normal",
+          "token": "B.price"
+        },
+        {
+          "label": "Diskon {{S15.rate}}",
+          "value_text": "−{{S15.rate}}"
+        },
+        {
+          "label": "Harga bersih",
+          "token": "S15.net"
+        },
+        {
+          "label": "Fee {{B.feeRate0}} harga diskon",
+          "token": "S15.fee",
+          "minus": true
+        },
+        {
+          "label": "Produk + iklan",
+          "token": "B.productPlusAds",
+          "minus": true
+        },
+        {
+          "label": "Kontribusi promo",
+          "token": "S15.contribution",
+          "hi": true
+        }
+      ],
+      "figure": {
+        "id": "VIS-CH06.05-084",
+        "kind": "discountCurve",
+        "caption": "Unit yang dibutuhkan agar total kontribusi sama dengan {{S12.sold}} unit tanpa diskon ({{S15.baselineTotal}})."
+      },
+      "kpis": [
+        {
+          "label": "Unit untuk menyamai baseline",
+          "token": "S15.match",
+          "suffix": " unit",
+          "sub": "+{{S15.uplift}} volume",
+          "hi": true
+        },
+        {
+          "label": "Break-even setelah diskon",
+          "token": "S15.be",
+          "suffix": " unit",
+          "sub": "sebelumnya {{B.be}} unit"
+        },
+        {
+          "label": "Batas diskon",
+          "token": "S15.maxDisc",
+          "sub": "di atas ini, setiap unit rugi"
+        }
+      ],
+      "module": "MOD-06D",
+      "action": "Sebelum promo, hitung volume tambahan yang dibutuhkan, lalu cek apakah demand, stok dan kapasitas benar-benar mendukung.",
+      "note": "BUSINESS SIMULATION · variasi CASE-B · SIM15. Diskon ditanggung penjual; fee diasumsikan dihitung dari harga setelah diskon; iklan per unit tetap."
+    },
+    {
+      "page": 85,
+      "content_id": "CH06.05",
+      "layout": "T06S",
+      "layout_name": "Sensitivity analysis",
+      "kicker": "06.05 — SENSITIVITY",
+      "title": "Perubahan kecil, konsekuensi besar.",
+      "dek": "Analisis sensitivitas menunjukkan variabel mana yang paling cepat menggerus kontribusi, jadi lo tahu angka mana yang harus dijaga paling ketat.",
+      "figure": {
+        "id": "VIS-CH06.05-085",
+        "kind": "tornado",
+        "caption": "Perubahan kontribusi per unit jika satu variabel bergeser ±10% (lainnya tetap)."
+      },
+      "table": {
+        "kind": "sensitivityScenarios"
+      },
+      "body": [
+        "Kenaikan material {{S07.delta}} saja sudah mendorong target dari {{B.targetUnits}} ke {{S07.tu}} unit. Kenaikan material {{SN.step}} dan kenaikan iklan {{SN.step}} punya dampak finansial yang sama, walau penyebabnya berbeda. Kalau keduanya terjadi bersamaan, target unit hampir dua kali lipat."
+      ],
+      "caveat": "Perhitungan ini hanya mengisolasi efek biaya. Perubahan kualitas, harga atau iklan juga bisa menggeser demand.",
+      "module": "MOD-06C",
+      "action": "Buat tiga skenario: base, biaya naik, biaya turun. Tetapkan batas biaya yang memicu REVISE produk atau penawaran.",
+      "note": "BUSINESS SIMULATION · CASE-B · SIM07 (fixture +{{S07.delta}}) dan SIM14."
+    },
+    {
+      "page": 86,
+      "content_id": "CH06.06",
+      "layout": "T07S",
+      "layout_name": "SKU audit matrix",
+      "kicker": "06.06 — SKU AUDIT",
+      "title": "Audit SKU, bukan cuma omzet.",
+      "dek": "Produk yang paling laku belum tentu yang paling banyak membayar tagihan.",
+      "figure": {
+        "id": "VIS-CH06.06-086",
+        "kind": "skuBubbles",
+        "caption": "Dua SKU fiktif. Volume tinggi tidak sama dengan kontribusi tinggi."
+      },
+      "body": [
+        "SKU X terjual dua kali lebih banyak, tapi Y menyumbang {{SKU.Y.total}} dibanding {{SKU.X.total}}. Jangan langsung menghentikan X. Cek dulu apakah X membawa pembeli yang kemudian membeli Y, dan biaya tetap mana yang benar-benar hilang kalau X berhenti."
+      ],
+      "checklist": {
+        "title": "Enam pertanyaan audit per SKU",
+        "items": [
+          "Total kontribusi per bulan",
+          "Stok tersisa dan umur stok",
+          "Retur dan defect",
+          "Modal yang terikat di stok",
+          "Peran dalam transaksi: pembuka, pelengkap, bundle",
+          "Biaya tetap yang hilang jika SKU dihentikan"
+        ]
+      },
+      "photo": {
+        "asset": "PH08_clothes_rack",
+        "caption": "Foto ilustrasi (CC0)."
+      },
+      "action": "Urutkan SKU berdasarkan total kontribusi, lalu jawab enam pertanyaan di atas sebelum memutuskan restock, revisi harga atau menghentikan SKU.",
+      "note": "BUSINESS SIMULATION · SIM16 · mini-simulasi independen, bukan data tambahan CASE-C."
+    },
+    {
+      "page": 87,
+      "content_id": "CH06.06",
+      "layout": "T09",
+      "layout_name": "Implementation worksheet",
+      "kicker": "06.06 — IMPLEMENTATION",
+      "title": "Kerjakan angka lo.",
+      "dek": "Cost sheet ini bisa diisi manual, kapan pun, dengan atau tanpa akses aplikasi.",
+      "table": {
+        "kind": "costsheet",
+        "blank_rows": 3
+      },
+      "formulas": [
+        [
+          "Harga bersih",
+          "harga − diskon yang ditanggung penjual"
+        ],
+        [
+          "Fee",
+          "harga bersih × fee%"
+        ],
+        [
+          "Kontribusi / unit",
+          "harga bersih − biaya produk − fee − iklan − biaya jual lain"
+        ],
+        [
+          "Margin produk",
+          "(harga bersih − biaya produk) ÷ harga bersih"
+        ],
+        [
+          "Contribution margin",
+          "kontribusi ÷ harga bersih"
+        ],
+        [
+          "Break-even",
+          "ceil(biaya tetap ÷ kontribusi), hanya jika kontribusi > 0"
+        ]
+      ],
+      "pcc": {
+        "title": "Profit Clarity Calculator: alur kerja konseptual",
+        "label": "KONSEPTUAL — field, tampilan dan fitur aktual PCC belum diaudit.",
+        "steps": [
+          "Biaya produk (barang jadi atau komponen)",
+          "Alokasi overhead",
+          "Harga & target margin",
+          "Fee, iklan & kontribusi: pakai worksheet ini bila belum tersedia di aplikasi",
+          "Cocokkan basis biaya PCC dengan kolom cost sheet"
+        ],
+        "link_text": "Daftar akun Clarity Lab",
+        "link": "https://claritylab.id/register",
+        "register_note": "Daftar dengan **email yang sama dengan email pembelian**, lalu kirim konfirmasi registrasi via WhatsApp. Aktivasi VCP, PCC dan DE dilakukan manual oleh tim Clarity Lab.",
+        "access": "Akses PCC sebagai bonus berlaku 14 hari sejak aktivasi (30 hari total dengan upgrade). Worksheet dan rumus di halaman ini tetap bisa lo pakai setelah akses berakhir."
+      },
+      "action": "Isi minimal satu SKU untuk satu channel. Simpan tanggal sumber setiap angka (quotation, invoice, laporan channel).",
+      "note": "PCC · SIM11–SIM16. Panduan konseptual; nama field dan UI aktual belum diaudit (AUD-13)."
+    },
+    {
+      "page": 88,
+      "content_id": "CH06.06",
+      "layout": "T10",
+      "layout_name": "Chapter takeaway & decision gate",
+      "kicker": "06.06 — DECISION GATE CF04",
+      "title": "Saatnya memutuskan.",
+      "dek": "Angka yang rapi bukan alasan untuk langsung produksi. Gate CF04 menjawab satu pertanyaan: apakah ekonomi produk ini layak dibawa ke tahap berikutnya?",
+      "gates": [
+        {
+          "code": "GO",
+          "when": "Biaya terdokumentasi, kontribusi base case positif, target punya rencana validasi.",
+          "next": "Lanjut ke CH07: modal & kas."
+        },
+        {
+          "code": "REVISE",
+          "when": "Kontribusi tipis atau negatif, atau harga minimum di atas harga yang masuk akal bagi pasar.",
+          "next": "Perbaiki harga, biaya atau channel."
+        },
+        {
+          "code": "HOLD",
+          "when": "Quotation, fee atau demand belum terverifikasi.",
+          "next": "Lengkapi data; tetapkan tanggal review."
+        },
+        {
+          "code": "STOP",
+          "when": "Tidak ada kombinasi harga, biaya dan channel yang memberi kontribusi positif dalam batas risiko.",
+          "next": "Hentikan proposal ini, bukan otomatis bisnisnya."
+        }
+      ],
+      "case_reading": "CASE-B: kontribusi positif ({{B.contribution}}/unit), tapi target {{B.targetUnits}} unit melebihi batch {{B.qty}} unit dan demand belum diuji. Status CF04: GO ke CH07 untuk analisis kas; HOLD untuk komitmen produksi penuh.",
+      "takeaways": [
+        "Harga jual bukan keuntungan. Ikuti uang sampai kontribusi.",
+        "Setiap biaya dicatat tepat sekali.",
+        "Sebut basisnya: markup dari biaya, margin dari harga.",
+        "Bandingkan channel dan promo dari kontribusi, bukan dari fee atau omzet.",
+        "Target unit bukan forecast. Uji terhadap stok dan kas."
+      ],
+      "outputs": [
+        "Cost sheet per SKU",
+        "Pricing plan per channel",
+        "Tiga skenario sensitivitas",
+        "Catatan gate CF04 + tanggal review"
+      ],
+      "gate_note": "Gate tidak mengotorisasi produksi massal. Checklist yang lengkap tidak otomatis berarti GO.",
+      "note": "CF04 · The Clarity Framework (04 §2). Keputusan final komitmen modal ada di CF05 (CH08)."
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC-001",
+      "title": "IAS 2 Inventories",
+      "org": "IFRS Foundation",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/",
+      "use": "Konsep valuasi persediaan; bukan klaim penerapan untuk setiap UMKM Indonesia.",
+      "status": "NEEDS_RECHECK",
+      "accessed": "2026-12-17 (V01, tidak diverifikasi ulang di build V02)"
+    },
+    {
+      "id": "SRC-002",
+      "title": "Principles of Managerial Accounting, 3.1 Contribution Margin",
+      "org": "OpenStax",
+      "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-1-explain-contribution-margin-and-calculate-contribution-margin-per-unit-contribution-margin-ratio-and-total-contribution-margin",
+      "use": "Konsep biaya variabel/tetap dan contribution margin.",
+      "status": "NEEDS_RECHECK",
+      "accessed": "2026-12-17 (V01, tidak diverifikasi ulang di build V02)"
+    },
+    {
+      "id": "SRC-003",
+      "title": "Principles of Managerial Accounting, 3.2 Break-Even Point",
+      "org": "OpenStax",
+      "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-2-calculate-a-break-even-point-in-units-and-dollars",
+      "use": "Konsep break-even dalam unit.",
+      "status": "NEEDS_RECHECK",
+      "accessed": "2026-12-17 (V01, tidak diverifikasi ulang di build V02)"
+    }
+  ]
+}

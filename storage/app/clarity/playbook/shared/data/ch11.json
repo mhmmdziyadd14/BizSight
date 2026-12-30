@@ -1,0 +1,1882 @@
+{
+ "schema": "CLARITY-CONTENT-1.0",
+ "version": "CH11-V01.0",
+ "status": "BATCH B5 PROOF — editorial production from manuscript V01 with logged corrections; not approved for publication",
+ "data_ref": "04_INCOME_SIMULATIONS/06_INCOME_SIMULATION_MASTER_DATA_V01.json",
+ "formula_ref": "04_INCOME_SIMULATIONS/engine/clarity-calc.mjs",
+ "derived_from": "03_MASTER_CONTENT/PART_V/CH11/28_CH11_RETENTION_INVENTORY_SCALING_MANUSCRIPT_V01.md",
+ "chapter": {
+  "id": "CH11",
+  "number": "11",
+  "part": "V",
+  "title": "Retention, Inventory & Scaling",
+  "title_id": "Retensi, Persediaan & Scaling",
+  "framework": [
+   "CF07"
+  ],
+  "stage": "GROW",
+  "paths": [
+   "A",
+   "B",
+   "C"
+  ],
+  "page_range": [
+   145,
+   158
+  ],
+  "customer_question": "Bagaimana menumbuhkan laba tanpa membakar kas?",
+  "output": "Growth dashboard, restock record, scaling gate dan roadmap 90 hari",
+  "kit": "KIT-05 · PCC/DE/VCP sesuai kebutuhan",
+  "next": {
+   "id": "CH12",
+   "title": "The 14-Day Implementation Program",
+   "page": 159
+  }
+ },
+ "sections": [
+  {
+   "content_id": "CH11.01",
+   "title": "Audit bisnis dan lima growth levers",
+   "short": "Growth levers",
+   "pages": [
+    145,
+    146
+   ]
+  },
+  {
+   "content_id": "CH11.02",
+   "title": "Repeat purchase, customer experience, bundle dan cross-sell",
+   "short": "Retensi & bundle",
+   "pages": [
+    147,
+    148
+   ]
+  },
+  {
+   "content_id": "CH11.03",
+   "title": "Sell-through, aging stock, deadstock dan inventory recovery",
+   "short": "Persediaan",
+   "pages": [
+    149,
+    150,
+    151
+   ]
+  },
+  {
+   "content_id": "CH11.04",
+   "title": "Restock berdasarkan demand, lead time, margin dan kas",
+   "short": "Restock & SIM24",
+   "pages": [
+    152,
+    153,
+    154
+   ]
+  },
+  {
+   "content_id": "CH11.05",
+   "title": "SKU expansion, kapasitas vendor dan scaling gates",
+   "short": "Scaling & SIM25",
+   "pages": [
+    155,
+    156
+   ]
+  },
+  {
+   "content_id": "CH11.06",
+   "title": "Growth dashboard, prioritas dan review 90 hari",
+   "short": "Dashboard & 90 hari",
+   "pages": [
+    157,
+    158
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "id": "MOD-01A",
+   "sim": "SIM17",
+   "name": "Fashion Income Planner",
+   "page": 156,
+   "scope": "Uji target unit dengan kontribusi dan biaya tetap setelah stress (P0, modul yang sama dengan CH01)"
+  }
+ ],
+ "pages": [
+  {
+   "page": 145,
+   "content_id": "CH11.01",
+   "layout": "T01",
+   "layout_name": "Chapter opener",
+   "opener": {
+    "photo": {
+     "asset": "PH10_carton",
+     "caption": "Foto ilustratif (CC0). Bukan stok atau gudang brand nyata."
+    },
+    "headline": "Tumbuhkan laba, bukan cuma omzet.",
+    "intro": [
+     "Lo sudah berhasil menjual produk. Pertanyaan berikutnya bukan otomatis berapa banyak barang yang harus diproduksi lagi, tapi bagian mana dari bisnis yang sudah bekerja dan bagian mana yang masih menahan keuntungan.",
+     "Mulai dari satu periode yang selesai: rekonsiliasi order dibayar, retur, unit terjual, biaya produk terjual, biaya jual, biaya tetap, kas, stok dan kewajiban. Pisahkan data aktual dari estimasi."
+    ],
+    "pull": "Jangan mengarang baseline."
+   },
+   "lower": {
+    "left": [
+     {
+      "type": "outputs",
+      "title": "Lima pertanyaan bab ini",
+      "items": [
+       "Lever mana yang paling menahan laba?",
+       "Apakah customer punya alasan kembali?",
+       "Berapa stok yang benar-benar bergerak?",
+       "Berapa restock yang masuk akal untuk kas lo?",
+       "Apakah bisnis siap scale, atau belum?"
+      ]
+     },
+     {
+      "type": "outputs",
+      "title": "Bawa dari CH10",
+      "items": [
+       "Weekly sales review dan data order",
+       "Kontribusi setelah ads, stok dan kas aktual"
+      ]
+     }
+    ],
+    "right": [
+     {
+      "type": "toc"
+     },
+     {
+      "type": "outputs",
+      "title": "Output bab",
+      "items": [
+       "Growth dashboard dan restock record (KIT-05)",
+       "Scaling gate: GO terbatas atau HOLD",
+       "Roadmap 90 hari"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "page": 146,
+   "content_id": "CH11.01",
+   "layout": "T09G",
+   "layout_name": "Five growth levers",
+   "kicker": "11.01 — FIVE GROWTH LEVERS",
+   "title": "Lima cara tumbuh tanpa menambah koleksi.",
+   "dek": "CASE-C: harga {{C.price}}, biaya produk {{C.product}}, biaya tetap {{C.fixed|w}} per bulan, kas awal {{C.capital|w}} dan stok awal {{C.qty}} unit senilai {{C.stockCost|w}} yang sudah dibayar sebelum periode. Dengan biaya jual awal {{Copt.sellBefore}} dan {{Copt.units}} unit terjual, omzet {{C.base.revenue|w}} dan laba operasional {{Copt.before|w}}. Baseline ilustratif, bukan laporan brand nyata.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 5,
+       "items": [
+        {
+         "tag": "01",
+         "title": "More customers",
+         "body": "Pembeli baru dengan biaya yang masuk akal."
+        },
+        {
+         "tag": "02",
+         "title": "Better margins",
+         "body": "Kurangi kebocoran biaya tanpa merusak nilai.",
+         "hi": true
+        },
+        {
+         "tag": "03",
+         "title": "Higher order value",
+         "body": "Nilai keranjang lewat penawaran relevan."
+        },
+        {
+         "tag": "04",
+         "title": "Repeat purchase",
+         "body": "Alasan customer kembali saat butuh."
+        },
+        {
+         "tag": "05",
+         "title": "Capital efficiency",
+         "body": "Perputaran persediaan dan kas."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "leverBridge",
+       "id": "VIS-CH11-02",
+       "caption": "Biaya jual {{Copt.sellBefore}} → {{Copt.sellAfter}} pada {{Copt.units}} unit: laba naik {{Copt.improvement|w}} (sekitar {{Copt.pct0}}). Omzet tidak berubah."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/8",
+       "cls": "tight",
+       "title": "Satu lever, satu indikator pengaman",
+       "head": [
+        "Lever",
+        "Metrik utama",
+        "Countermetric"
+       ],
+       "rows": [
+        [
+         "Customers",
+         "Customer baru, CAC",
+         "Kontribusi, fulfillment"
+        ],
+        [
+         "Margin",
+         "Kontribusi / unit",
+         "Demand, retur"
+        ],
+        [
+         "Order value",
+         "AOV",
+         "Kontribusi / order"
+        ],
+        [
+         "Repeat",
+         "Repeat purchase rate",
+         "Biaya diskon, komplain"
+        ],
+        [
+         "Capital",
+         "Sell-through, kas",
+         "Stockout, lead time"
+        ]
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "warn",
+         "label": "VOLUME BISA TURUN",
+         "text": "Dalam praktik, memangkas biaya marketing bisa menurunkan volume. Uji perubahannya dan ukur hasilnya."
+        },
+        {
+         "type": "action",
+         "text": "Catat hipotesis, baseline, perubahan, budget cap, ukuran hasil dan tanggal review."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-C (DL-017): baseline biaya jual {{Copt.sellBefore}} dari standalone_examples.C_optimization; kondisi saat ini {{Copt.sellAfter}} = data kanonik CASE-C."
+  },
+  {
+   "page": 147,
+   "content_id": "CH11.02",
+   "layout": "T09L",
+   "layout_name": "Retention lifecycle",
+   "kicker": "11.02 — RETENTION STARTS WITH THE PRODUCT",
+   "title": "Customer kembali karena produknya, bukan vouchernya.",
+   "dek": "Kualitas, kesesuaian informasi, ketepatan pengiriman dan penanganan masalah menentukan apakah customer punya alasan membeli lagi. Untuk tas atau footwear yang umur pakainya panjang, repeat purchase mungkin tidak terjadi dalam waktu singkat.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "nodes",
+       "col": "1/13",
+       "title": "Follow-up setelah barang diterima",
+       "items": [
+        [
+         "01",
+         "Konfirmasi kondisi barang"
+        ],
+        [
+         "02",
+         "Instruksi perawatan"
+        ],
+        [
+         "03",
+         "Tanya pengalaman"
+        ],
+        [
+         "04",
+         "Selesaikan keluhan"
+        ],
+        [
+         "05",
+         "Tawaran relevan, dengan izin"
+        ]
+       ],
+       "caption": "Komunikasi pemasaran hanya dengan izin yang sesuai, dan selalu ada cara berhenti menerima pesan."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "formulas",
+       "col": "1/8",
+       "items": [
+        [
+         "Repeat purchase rate",
+         "customer unik yang membeli ≥ 2 kali dalam jendela ÷ customer unik yang membeli dalam jendela yang sama"
+        ],
+        [
+         "Contoh independen",
+         "{{RP.repeat}} ÷ {{RP.base}} = {{RP.rate}} · bukan benchmark industri"
+        ]
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "warn",
+         "label": "COHORT BARU",
+         "text": "Customer yang baru masuk belum punya waktu observasi yang sama. Catat definisi dan periodenya."
+        },
+        {
+         "type": "boxNavy",
+         "label": "JANGAN BARTER ULASAN",
+         "text": "Jangan tukar insentif dengan kewajiban memberi ulasan positif."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 3,
+       "title": "Jalur hubungan yang sesuai kategori",
+       "items": [
+        {
+         "tag": "APPAREL",
+         "title": "Melengkapi outfit",
+         "body": "Produk yang dipakai bersama, bukan sekadar SKU baru."
+        },
+        {
+         "tag": "TAS",
+         "title": "Organizer & perawatan",
+         "body": "Hanya yang benar-benar kompatibel."
+        },
+        {
+         "tag": "FOOTWEAR",
+         "title": "Perawatan sesuai material",
+         "body": "Jangan paksakan frekuensi beli yang tidak sesuai kategori.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Repeat purchase lo · isi",
+       "cls": "blank tall",
+       "head": [
+        "Jendela pengamatan",
+        "Customer unik",
+        "Membeli ≥ 2 kali",
+        "Repeat rate",
+        "Catatan cohort"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Contoh independen, dihitung engine. Bukan benchmark."
+  },
+  {
+   "page": 148,
+   "content_id": "CH11.02",
+   "layout": "T06B",
+   "layout_name": "Bundle economics",
+   "kicker": "11.02 — BUNDLE WITHOUT LOSING YOUR MARGIN",
+   "title": "Bundle menaikkan AOV, belum tentu kontribusi.",
+   "dek": "Contoh independen: produk utama {{BN.mP}} (biaya variabel {{BN.mV}}), aksesori {{BN.aP}} (biaya variabel tambahan {{BN.aV}}). Dijual bersama {{BN.bP}}. Asumsi: biaya sudah mencakup semua biaya variabel relevan, tanpa perubahan fee, pengiriman atau akuisisi.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "bundle",
+       "id": "VIS-CH11-04",
+       "caption": "Bundle {{BN.bC}}: +{{BN.vsMain}} dibanding produk utama saja, −{{BN.vsSep}} dibanding dua produk dibeli terpisah."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/8",
+       "cls": "tight",
+       "title": "Kontribusi per order",
+       "head": [
+        "Pilihan",
+        "Harga",
+        "Biaya variabel",
+        "Kontribusi"
+       ],
+       "rows": [
+        [
+         "Produk utama",
+         "{{BN.mP}}",
+         "{{BN.mV}}",
+         "{{BN.mC}}"
+        ],
+        [
+         "Aksesori",
+         "{{BN.aP}}",
+         "{{BN.aV}}",
+         "{{BN.aC}}"
+        ],
+        [
+         "Dua produk terpisah",
+         "{{BN.sepP}}",
+         "{{BN.bV}}",
+         "{{BN.sepC}}"
+        ],
+        [
+         "Bundle",
+         "{{BN.bP}}",
+         "{{BN.bV}}",
+         "{{BN.bC}}"
+        ]
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "formulas",
+         "items": [
+          [
+           "AOV",
+           "net revenue ÷ order"
+          ],
+          [
+           "Kontribusi / order",
+           "total kontribusi ÷ order"
+          ]
+         ]
+        },
+        {
+         "type": "pull",
+         "text": "Pantau keduanya, bukan AOV saja."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "boxLine",
+       "col": "1/7",
+       "label": "KAPAN BUNDLE MASUK AKAL",
+       "text": "Kalau sebagian pembeli produk utama sebelumnya tidak membeli aksesori, bundle bisa menambah {{BN.vsMain}} per order. Kalau mereka memang sudah membeli keduanya, bundle mengurangi {{BN.vsSep}}."
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "KOMPATIBILITAS",
+       "text": "Jangan klaim produk cocok tanpa pemeriksaan. Hitung ulang kalau fee, ongkir atau biaya akuisisi berubah."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/13",
+       "title": "Uji pasangan SKU",
+       "rows": [
+        "Pasangan SKU · alasan · cek kompatibilitas",
+        "Biaya tambahan · stok · harga bundle · kontribusi / order",
+        "Scope uji kecil · tanggal review"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Contoh independen, dihitung dan dicek engine."
+  },
+  {
+   "page": 149,
+   "content_id": "CH11.03",
+   "layout": "T06I",
+   "layout_name": "Inventory is not cash",
+   "kicker": "11.03 — INVENTORY IS NOT CASH",
+   "title": "Persediaan belum menjadi kas.",
+   "dek": "Membeli barang mengurangi kas saat dibayar. Dalam model manajerial ini, biaya barang baru masuk laba saat barang terjual. Nilai stok pada biaya bukan jaminan nilai jual atau kas yang akan kembali.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "inventoryGrid",
+       "id": "VIS-CH11-05",
+       "caption": "CASE-C tanpa penerimaan stok baru atau retur: {{C.base.sold}} dari {{C.qty}} unit terjual."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "chain",
+       "col": "1/13",
+       "cls": "light",
+       "items": [
+        {
+         "label": "Sell-through",
+         "value": "{{ST.rate}}"
+        },
+        {
+         "label": "Sisa stok",
+         "value": "{{C.base.unsold}} unit"
+        },
+        {
+         "label": "Nilai stok (biaya)",
+         "token": "C.base.stock"
+        },
+        {
+         "label": "Kas akhir",
+         "token": "C.base.cash",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "formulas",
+       "col": "1/8",
+       "items": [
+        [
+         "Sell-through periode",
+         "net units sold ÷ (opening sellable stock + sellable receipts)"
+        ],
+        [
+         "CASE-C",
+         "{{C.base.sold}} ÷ {{C.qty}} = {{ST.rate}}"
+        ],
+        [
+         "Denominator nol",
+         "tampilkan N/A, bukan 0%"
+        ]
+       ]
+      },
+      {
+       "type": "warn",
+       "col": "8/13",
+       "label": "JANGAN DIKURANGI DUA KALI",
+       "text": "Kas awal {{C.capital|w}} terpisah dari stok yang sudah dibayar. Jangan kurangi pembelian stok awal lagi di arus kas periode ini."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "boxLine",
+       "col": "1/7",
+       "label": "REKONSILIASI",
+       "text": "Catat retur, transfer, kerusakan dan penyesuaian. Jangan campurkan denominator yang berbeda antar periode."
+      },
+      {
+       "type": "boxNavy",
+       "col": "7/13",
+       "label": "STOK RUSAK ATAU HILANG",
+       "text": "Evaluasi tersendiri. Barang yang tidak bisa dipulihkan tidak ikut dihitung sebagai stok sellable."
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-C base (150 terjual), semua penerimaan dan pembayaran periode selesai. Dihitung engine."
+  },
+  {
+   "page": 150,
+   "content_id": "CH11.03",
+   "layout": "T09A",
+   "layout_name": "Inventory aging",
+   "cls": "paper",
+   "kicker": "11.03 — INVENTORY AGING",
+   "title": "Umur stok, per batch.",
+   "dek": "Usia stok membantu lo melihat barang yang butuh perhatian. Pakai umur batch aktual, bukan umur listing, dan pisahkan stok yang belum boleh dijual dari stok sellable.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Aging per batch · isi",
+       "cls": "blank tall",
+       "head": [
+        "SKU / batch",
+        "Tanggal masuk",
+        "Unit sellable",
+        "Karantina",
+        "Umur",
+        "Biaya / unit",
+        "Penjualan terakhir",
+        "Tindakan"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 4,
+       "title": "Contoh kategori umur internal · struktur pengamatan, bukan ambang wajib",
+       "items": [
+        {
+         "tag": "0–30 HARI",
+         "title": "Pantau"
+        },
+        {
+         "tag": "31–60 HARI",
+         "title": "Cek demand & listing"
+        },
+        {
+         "tag": "61–90 HARI",
+         "title": "Rencana pemulihan"
+        },
+        {
+         "tag": "> 90 HARI",
+         "title": "Keputusan tertulis",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/7",
+       "label": "STOK TUA ≠ DEADSTOCK",
+       "text": "Periksa kondisi, demand, seasonality, alternatif channel, harga yang realistis dan biaya pemulihan. Produk musiman, basic apparel dan tas dengan siklus panjang tidak harus memakai ambang yang sama."
+      },
+      {
+       "type": "action",
+       "col": "7/13",
+       "text": "Hitung stok fisik per batch, bandingkan dengan ledger, dokumentasikan selisih, dan tahan barang bermasalah dari penjualan sampai diperiksa."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Selisih stok fisik vs ledger · isi",
+       "cls": "blank",
+       "head": [
+        "Batch",
+        "Ledger",
+        "Fisik",
+        "Selisih",
+        "Penyebab dugaan",
+        "Status"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Worksheet manual KIT-05. Kategori umur adalah contoh struktur, bukan benchmark."
+  },
+  {
+   "page": 151,
+   "content_id": "CH11.03",
+   "layout": "T06R",
+   "layout_name": "Recover capital",
+   "kicker": "11.03 — RECOVER CAPITAL WITHOUT HIDING LOSSES",
+   "title": "Pulihkan kas tanpa menyembunyikan rugi.",
+   "dek": "Saat stok bergerak lambat, pertimbangkan perbaikan informasi produk, pindah channel, bundling, markdown terukur, perbaikan atau disposal yang bertanggung jawab. Jangan menutupi cacat atau membuat urgensi palsu.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "ledger",
+       "col": "1/7",
+       "title": "Clearance · contoh independen",
+       "lines": [
+        [
+         "Penerimaan {{CL.qty}} × {{CL.price}}",
+         "{{CL.gross}}",
+         false
+        ],
+        [
+         "Biaya jual tambahan {{CL.qty}} × {{CL.extra}}",
+         "{{CL.extra}}",
+         true
+        ],
+        [
+         "Kas bersih dari transaksi",
+         "{{CL.cash}}",
+         false
+        ],
+        [
+         "Biaya produk terjual {{CL.qty}} × {{CL.cost}}",
+         "{{CL.cogs}}",
+         true
+        ]
+       ],
+       "total": [
+        "Hasil sebelum biaya tetap",
+        "{{CL.result}}"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "7/13",
+       "blocks": [
+        {
+         "type": "chain",
+         "cls": "light",
+         "items": [
+          {
+           "label": "Kas masuk",
+           "token": "CL.cash",
+           "hi": true
+          },
+          {
+           "label": "Hasil",
+           "token": "CL.result"
+          }
+         ]
+        },
+        {
+         "type": "warn",
+         "label": "JANGAN DOBEL",
+         "text": "Kalau nilai barang sudah diturunkan sebelumnya, jangan hitung kerugian yang sama dua kali."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 5,
+       "title": "Pilihan sebelum markdown",
+       "items": [
+        {
+         "tag": "01",
+         "title": "Perbaiki info produk",
+         "body": "Foto, ukuran, use case."
+        },
+        {
+         "tag": "02",
+         "title": "Pindah channel",
+         "body": "Dengan biaya yang dihitung."
+        },
+        {
+         "tag": "03",
+         "title": "Bundling",
+         "body": "Cek kontribusi / order."
+        },
+        {
+         "tag": "04",
+         "title": "Markdown terukur",
+         "body": "Batas harga dan durasi.",
+         "hi": true
+        },
+        {
+         "tag": "05",
+         "title": "Perbaikan / disposal",
+         "body": "Yang bertanggung jawab."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/7",
+       "label": "PEMULIHAN KAS ≠ STRATEGI SEHAT",
+       "text": "Menjual di bawah biaya bisa dipertimbangkan untuk memulihkan kas, tapi bukan otomatis strategi yang sehat. Bandingkan dengan biaya tambahan, waktu, risiko reputasi dan alternatif."
+      },
+      {
+       "type": "pull",
+       "col": "7/13",
+       "text": "Kas kembali {{CL.cash}}. Rugi tetap {{CL.result}}."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/13",
+       "title": "Recovery worksheet",
+       "rows": [
+        "Quantity · biaya buku / manajemen",
+        "Harga jual bersih yang diharapkan · biaya jual tambahan",
+        "Estimasi kas kembali · estimasi hasil",
+        "Write-down sebelumnya · alternatif",
+        "Keputusan · tanggal review"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Contoh independen: {{CL.qty}} unit berbiaya {{CL.cost}}, harga clearance {{CL.price}}, biaya jual tambahan {{CL.extra}}/unit, semua terjual. Dihitung engine."
+  },
+  {
+   "page": 152,
+   "content_id": "CH11.04",
+   "layout": "T06F",
+   "layout_name": "Restock formula",
+   "kicker": "11.04 — RESTOCK FOLLOWS DEMAND, NOT EXCITEMENT",
+   "title": "Restock adalah keputusan modal baru.",
+   "dek": "Mulai dari kebutuhan selama horizon yang mencakup lead time dan periode review. Penjualan masa lalu adalah salah satu input, bukan jaminan penjualan berikutnya.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "formulas",
+       "col": "1/13",
+       "items": [
+        [
+         "Kebutuhan indikatif",
+         "max(0, forecast demand + safety stock − uncommitted sellable stock − eligible incoming stock)"
+        ],
+        [
+         "Forecast konsisten",
+         "kalau stok sudah dikurangi komitmen order, demand tidak boleh memasukkan order yang sama lagi"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 4,
+       "title": "Empat input, empat sumber bukti",
+       "items": [
+        {
+         "tag": "DEMAND",
+         "title": "Forecast horizon",
+         "body": "Demand aktual, musim, promo yang direncanakan."
+        },
+        {
+         "tag": "BUFFER",
+         "title": "Safety stock",
+         "body": "Ditentukan dari ketidakpastian, bukan perasaan."
+        },
+        {
+         "tag": "STOCK",
+         "title": "Sellable, belum dialokasikan",
+         "body": "Tanpa stok karantina atau rusak."
+        },
+        {
+         "tag": "INBOUND",
+         "title": "Pesanan masuk",
+         "body": "Yang terkonfirmasi dan diperkirakan tiba tepat waktu.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "list",
+       "col": "1/7",
+       "style": "boxchk",
+       "title": "Sebelum memilih jumlah aktual",
+       "items": [
+        "MOQ dan kelipatan order",
+        "Lead time dan kapasitas fulfillment",
+        "Biaya landed dan jadwal bayar",
+        "Kas dan batas kerugian",
+        "Status kualitas batch sebelumnya"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "7/13",
+       "blocks": [
+        {
+         "type": "warn",
+         "label": "JANGAN BULATKAN OTOMATIS",
+         "text": "Jangan membulatkan naik ke MOQ kalau melewati batas kemampuan bisnis."
+        },
+        {
+         "type": "pull",
+         "text": "Restock mengikuti demand, bukan antusiasme."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "cls": "tight",
+       "title": "Kesalahan hitung yang sering terjadi",
+       "head": [
+        "Kesalahan",
+        "Akibat",
+        "Perbaikan"
+       ],
+       "rows": [
+        [
+         "Order yang sudah dialokasikan dihitung lagi di forecast",
+         "Restock kebesaran",
+         "Pakai stok yang belum dialokasikan atau keluarkan order itu dari demand"
+        ],
+        [
+         "Stok karantina atau rusak dihitung sellable",
+         "Restock kekecilan, stockout",
+         "Hitung hanya stok yang lolos QC"
+        ],
+        [
+         "Inbound yang belum pasti dikurangkan",
+         "Kekurangan saat barang telat",
+         "Kurangkan hanya inbound yang terkonfirmasi tepat waktu"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Rumus sama dengan fungsi restockNeed di engine (SIM24)."
+  },
+  {
+   "page": 153,
+   "content_id": "CH11.04",
+   "layout": "T06S",
+   "layout_name": "SIM24 restock",
+   "kicker": "11.04 — SIM24: CASE-C RESTOCK DECISION",
+   "title": "SIM24: berapa restock CASE-C?",
+   "dek": "Stok tersisa {{R24.stock}} unit. Asumsi forecast tambahan {{R24.demand}} unit selama horizon yang relevan, buffer {{R24.buffer}} unit, tanpa inbound. Kebutuhan indikatif {{R24.demand}} + {{R24.buffer}} − {{R24.stock}} = {{R24.units}} unit, komitmen barang {{R24.goods|w}} pada {{C.product}}/unit.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "restockScenarios",
+       "id": "VIS-CH11-09",
+       "caption": "Tiga forecast, buffer dan stok yang sama. Garis oranye: kalau supplier meminta MOQ {{R24.moq}}."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "cls": "tight",
+       "head": [
+        "Forecast demand",
+        "{{R24.d0}}",
+        "{{R24.d1}}",
+        "{{R24.d2}}"
+       ],
+       "rows": [
+        [
+         "Buffer",
+         "{{R24.buffer}}",
+         "{{R24.buffer}}",
+         "{{R24.buffer}}"
+        ],
+        [
+         "Stok sellable",
+         "{{R24.stock}}",
+         "{{R24.stock}}",
+         "{{R24.stock}}"
+        ],
+        [
+         "Restock indikatif",
+         "{{R24.u0}}",
+         "{{R24.u1}}",
+         "{{R24.u2}}"
+        ],
+        [
+         "Komitmen barang",
+         "{{R24.g0}}",
+         "{{R24.g1}}",
+         "{{R24.g2}}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "ledger",
+       "col": "1/7",
+       "title": "Kas CASE-C · forecast {{R24.demand}}",
+       "lines": [
+        [
+         "Kas penutupan periode",
+         "{{C.base.cash}}",
+         false
+        ],
+        [
+         "Restock dibayar penuh segera",
+         "{{R24.goods}}",
+         true
+        ],
+        [
+         "Kas setelah restock",
+         "{{R24.cashAfter}}",
+         false
+        ],
+        [
+         "Reserve minimum ilustratif",
+         "{{D99.reserve}}",
+         true
+        ]
+       ],
+       "total": [
+        "Di atas reserve, sebelum biaya lain",
+        "{{R24.above}}"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "7/13",
+       "blocks": [
+        {
+         "type": "boxNavy",
+         "label": "MOQ {{R24.moq}} ≠ PERSETUJUAN {{R24.moq}}",
+         "text": "Kebutuhan {{R24.units}} tidak otomatis jadi {{R24.moq}}. Bandingkan risiko kelebihan {{R24.excess}} unit, negosiasi batch, vendor alternatif dan cash timeline."
+        },
+        {
+         "type": "warn",
+         "label": "BUKAN PERSETUJUAN PEMBELIAN",
+         "text": "Angka ini indikatif, sebelum kewajiban lain dan sebelum validasi demand."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "SIM24 · BUSINESS SIMULATION · CASE-C, dihitung restockNeed dan dicek terhadap fixture data master (120 unit, {{R24.goods}}). Reserve {{D99.reserve}} ilustratif, bukan rekomendasi."
+  },
+  {
+   "page": 154,
+   "content_id": "CH11.04",
+   "layout": "T09R",
+   "layout_name": "Restock gate",
+   "cls": "paper",
+   "kicker": "11.04 — RESTOCK GATE & CASH TIMELINE",
+   "title": "Cek saldo terendah sebelum PO.",
+   "dek": "Saldo akhir = saldo awal + penerimaan − pengeluaran. Yang menentukan kebutuhan dana adalah saldo terendah, terhadap nol dan terhadap reserve. Jangan mengandalkan saldo akhir saja.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Cash timeline restock · isi per hari atau minggu",
+       "cls": "blank",
+       "head": [
+        "Tanggal",
+        "Event",
+        "Masuk",
+        "Keluar",
+        "Saldo",
+        "Di atas reserve?"
+       ],
+       "rows": [
+        [
+         "",
+         "Saldo awal",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "Bayar vendor",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "Biaya jual / tetap",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "Settlement penjualan",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "record",
+       "col": "1/8",
+       "title": "Restock Record · KIT-05",
+       "fields": [
+        "SKU · forecast horizon · bukti",
+        "Lead time · stok tersedia · inbound",
+        "Jumlah usulan · MOQ",
+        "Full landed cost · jadwal bayar",
+        "Kas minimum · reserve · batas kerugian",
+        "Status QC",
+        "Scope keputusan · owner · tanggal review"
+       ],
+       "decision": [
+        "GO",
+        "REVISE",
+        "HOLD",
+        "STOP"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "boxLine",
+         "label": "CASE-A",
+         "text": "Batch awal {{A.qty}} unit tidak cukup untuk target {{A.targetUnits}} unit/bulan tanpa pengadaan ulang. Jangan asumsikan supplier selalu punya stok atau uang penjualan selalu langsung cair."
+        },
+        {
+         "type": "boxNavy",
+         "label": "CASE-B",
+         "text": "Pada baseline {{B.base.sold}} unit terjual, saldo terendah hanya {{B.minCash}}. Restock memakai kondisi kas aktual baru, bukan modal awal {{B.capital|w}} lagi."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 3,
+       "title": "Skenario yang wajib diuji",
+       "items": [
+        {
+         "tag": "01",
+         "title": "Settlement terlambat",
+         "body": "Penerimaan bergeser, pembayaran tetap."
+        },
+        {
+         "tag": "02",
+         "title": "Biaya naik",
+         "body": "Harga vendor, ongkir, fee."
+        },
+        {
+         "tag": "03",
+         "title": "Demand lebih rendah",
+         "body": "Stok tertahan, kas belum kembali.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-A dan CASE-B kanonik. Timeline nyata memakai tanggal pembayaran aktual."
+  },
+  {
+   "page": 155,
+   "content_id": "CH11.05",
+   "layout": "T09S",
+   "layout_name": "SKU expansion",
+   "kicker": "11.05 — EXPAND SKU ONLY WITH A REASON",
+   "title": "SKU baru butuh alasan, bukan sekadar ide.",
+   "dek": "SKU baru menambah pekerjaan sourcing, development, foto, listing, persediaan, QC dan layanan. Mulai dengan bukti kebutuhan dan evaluasi setiap varian secara terpisah.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 3,
+       "title": "Yang diperiksa per kategori",
+       "items": [
+        {
+         "tag": "APPAREL",
+         "title": "Ukuran yang sesuai customer",
+         "body": "Jangan kurangi ukuran yang dibutuhkan demi sedikit SKU."
+        },
+        {
+         "tag": "FOOTWEAR",
+         "title": "Fit dan size curve",
+         "body": "Diperiksa per varian, bukan diasumsikan."
+        },
+        {
+         "tag": "TAS",
+         "title": "Manfaat yang jelas",
+         "body": "Warna atau kompartemen baru harus punya alasan.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Evaluasi varian · isi",
+       "cls": "blank tall",
+       "head": [
+        "Varian",
+        "Bukti kebutuhan",
+        "Kapasitas vendor",
+        "Kontribusi",
+        "Stok & kas",
+        "Status"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "list",
+       "col": "1/7",
+       "style": "boxchk",
+       "title": "Kapasitas vendor, dengan bukti",
+       "items": [
+        "Volume yang disepakati",
+        "Kualitas sesuai standar",
+        "Jadwal produksi",
+        "Material dan spesifikasi",
+        "Pilot dan perubahan spesifikasi (VCP / worksheet)"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "7/13",
+       "blocks": [
+        {
+         "type": "boxNavy",
+         "label": "KEMBALI KE CF05",
+         "text": "Persetujuan sebelumnya tidak berlaku otomatis untuk SKU, kuantitas atau vendor yang berbeda."
+        },
+        {
+         "type": "action",
+         "text": "Perbarui PCC atau costing manual saat harga vendor, fee atau material berubah."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "nodes",
+       "col": "1/13",
+       "title": "Urutan keputusan SKU baru",
+       "items": [
+        [
+         "01",
+         "Bukti kebutuhan"
+        ],
+        [
+         "02",
+         "Spesifikasi & pilot"
+        ],
+        [
+         "03",
+         "Costing & kontribusi"
+        ],
+        [
+         "04",
+         "Kapasitas & kas"
+        ],
+        [
+         "05",
+         "Keputusan CF05"
+        ]
+       ],
+       "caption": "Setiap varian lewat urutan yang sama. Varian tanpa bukti kebutuhan berhenti di langkah 01."
+      }
+     ]
+    }
+   ],
+   "note": "Gunakan VCP atau worksheet manual. Jangan klaim kapasitas vendor tanpa konfirmasi tertulis."
+  },
+  {
+   "page": 156,
+   "content_id": "CH11.05",
+   "layout": "T06S",
+   "layout_name": "SIM25 scaling stress",
+   "kicker": "11.05 — SIM25: SCALING STRESS TEST",
+   "title": "SIM25: uji sebelum scale.",
+   "dek": "CASE-C: kontribusi {{C.contribution}}/unit, biaya tetap {{C.fixed|w}}. Pada {{C.cons.sold}}/{{C.base.sold}}/{{C.up.sold}} unit terjual, laba {{C.cons.profit|w}} / {{C.base.profit|w}} / {{C.up.profit|w}}. Target laba {{C.target|w}} butuh ceil({{SS.numBase|w}} ÷ {{C.contribution}}) = {{C.targetUnits}} unit, omzet {{C.targetRevenue}}, laba {{C.targetProfit}}.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "scalingStress",
+       "id": "VIS-CH11-12",
+       "caption": "Stok awal {{C.qty}} unit tidak cukup untuk {{C.targetUnits}} unit; volume itu butuh tambahan inventory dan cash review."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "ledger",
+       "col": "1/7",
+       "title": "Stress · {{C.targetUnits}} unit",
+       "lines": [
+        [
+         "Kontribusi base",
+         "{{C.contribution}}",
+         false
+        ],
+        [
+         "Biaya jual naik",
+         "{{SS.sellUp}}",
+         true
+        ],
+        [
+         "Kontribusi stress",
+         "{{SS.contribution}}",
+         false
+        ],
+        [
+         "Biaya tetap {{C.fixed|w}} + {{SS.fixedUp|w}}",
+         "{{SS.fixed}}",
+         true
+        ]
+       ],
+       "total": [
+        "Laba pada {{C.targetUnits}} unit",
+        "{{SS.profit}}"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "7/13",
+       "blocks": [
+        {
+         "type": "formulas",
+         "items": [
+          [
+           "Target baru",
+           "ceil({{SS.num|w}} ÷ {{SS.contribution}}) = {{SS.tu}} unit"
+          ]
+         ]
+        },
+        {
+         "type": "module",
+         "id": "MOD-01A",
+         "text": "Masukkan kontribusi dan biaya tetap versi stress lo, lalu lihat target unitnya."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/7",
+       "label": "CASE-B: LABA ≠ KAS SIAP",
+       "text": "{{B.up.sold}} dari {{B.qty}} unit terjual: laba setelah development {{B.up.afterSetup}}, tapi saldo minimum {{T10.min90}} kalau biaya jual dibayar sebelum settlement. Funding gap harus ditutup dulu."
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "GATE",
+       "text": "Produk/QC, demand, kontribusi, cash reserve, batas kerugian, kapasitas dan fulfillment diperiksa dengan bukti. GO terbatas pada scope, budget dan tanggal review; HOLD kalau data kritis belum ada."
+      }
+     ]
+    }
+   ],
+   "note": "SIM25 · BUSINESS SIMULATION · CASE-C dan CASE-B kanonik; stress (+{{SS.sellUp}} biaya jual, +{{SS.fixedUp|w}} biaya tetap) adalah variasi independen, bukan prediksi efek scaling. Dihitung engine."
+  },
+  {
+   "page": 157,
+   "content_id": "CH11.06",
+   "layout": "T09D",
+   "layout_name": "Monthly business review",
+   "kicker": "11.06 — MONTHLY BUSINESS REVIEW",
+   "title": "Dashboard untuk memilih tindakan.",
+   "dek": "CASE-C setelah optimasi, {{C.base.sold}} unit terjual. Tidak ada data jumlah order atau customer unik di baseline, jadi AOV, CAC dan repeat rate tidak bisa dihitung tanpa data tambahan: tampil N/A, bukan nol.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "chain",
+       "col": "1/13",
+       "cls": "light",
+       "items": [
+        {
+         "label": "Revenue",
+         "token": "C.base.revenue"
+        },
+        {
+         "label": "Kontribusi · {{KPI.cm}}",
+         "token": "C.base.contribution"
+        },
+        {
+         "label": "Laba operasional · {{KPI.om}}",
+         "token": "C.base.profit",
+         "hi": true
+        },
+        {
+         "label": "Kas penutupan, sebelum restock",
+         "token": "C.base.cash"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 5,
+       "items": [
+        {
+         "tag": "SELL-THROUGH",
+         "title": "{{ST.rate}}"
+        },
+        {
+         "tag": "STOK TERSISA",
+         "title": "{{C.base.stock|w}}"
+        },
+        {
+         "tag": "AOV",
+         "title": "N/A",
+         "body": "Tidak ada data order."
+        },
+        {
+         "tag": "CAC",
+         "title": "N/A",
+         "body": "Tidak ada data customer baru."
+        },
+        {
+         "tag": "REPEAT",
+         "title": "N/A",
+         "body": "Tidak ada data customer unik.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Monthly review lo · isi",
+       "cls": "blank",
+       "head": [
+        "KPI",
+        "Aktual",
+        "Target",
+        "Bukti / tindakan"
+       ],
+       "rows": [
+        [
+         "Net revenue",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Kontribusi / laba operasional",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Kas / kewajiban",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Sell-through / aging",
+         "",
+         "",
+         ""
+        ],
+        [
+         "CAC / repeat purchase",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Retur / fulfillment",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "action",
+       "col": "1/13",
+       "text": "Pilih satu kendala utama. Bandingkan hasil aktual dengan hipotesis, periksa efek sampingnya, lalu putuskan."
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "decisions",
+       "col": "1/13",
+       "items": [
+        [
+         "LANJUT",
+         "Perubahan didukung bukti",
+         "Biaya jual turun, volume stabil."
+        ],
+        [
+         "REVISI",
+         "Arah benar, perlu perbaikan",
+         "Bundle naik, kontribusi turun."
+        ],
+        [
+         "TAHAN",
+         "Data belum cukup",
+         "Settlement belum cocok dengan order."
+        ],
+        [
+         "STOP",
+         "Batas kerugian terlampaui",
+         "Kontribusi negatif berulang."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-C base, dihitung engine. Persentase terhadap revenue."
+  },
+  {
+   "page": 158,
+   "content_id": "CH11.06",
+   "layout": "T09R",
+   "layout_name": "90-day roadmap",
+   "cls": "paper",
+   "kicker": "11.06 — YOUR NEXT 90 DAYS",
+   "title": "Sembilan puluh hari berikutnya.",
+   "dek": "Pakai 12 minggu penuh dan enam hari review akhir, dengan review fase di hari 30, 60 dan 90. Bisnis tanpa penjualan bisa memakai 90 hari untuk validasi, bukan memaksakan scaling.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "roadmap90",
+       "id": "VIS-CH11-14",
+       "caption": "Restock atau ekspansi hanya bila seluruh gate yang relevan terpenuhi."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "record",
+       "col": "1/8",
+       "title": "Roadmap 90 hari · KIT-05",
+       "fields": [
+        "Baseline · target",
+        "Primary lever",
+        "Tindakan 30 hari pertama",
+        "Fase kedua · fase ketiga",
+        "KPI & guardrail · budget cap",
+        "Owner · bukti",
+        "Keputusan · tanggal review"
+       ],
+       "decision": [
+        "GO",
+        "REVISE",
+        "HOLD",
+        "STOP"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "boxNavy",
+         "label": "TAKEAWAY",
+         "text": "Pertumbuhan yang sehat menjaga kemampuan memenuhi pesanan dan kewajiban, bukan sekadar membuat angka penjualan lebih besar."
+        },
+        {
+         "type": "pull",
+         "text": "Grow your profit, not just your revenue."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "next",
+       "col": "1/13",
+       "text": "CH12: susun semuanya jadi satu project dalam program 14 hari."
+      }
+     ]
+    }
+   ],
+   "note": "Output CH11: growth dashboard, restock record, scaling gate dan roadmap 90 hari (KIT-05)."
+  }
+ ],
+ "sources": [],
+ "corrections": [
+  {
+   "id": "COR-CH11-01",
+   "page": 145,
+   "ref": "XC-15",
+   "change": "Halaman 145 dijadikan opener; baseline CASE-C dan action audit dipindah ke dek hlm. 146 dan pertanyaan bab."
+  },
+  {
+   "id": "COR-CH11-02",
+   "page": "146, 157",
+   "ref": "DL-017 · Bahasa",
+   "change": "Header tabel lever (Primary metric, Countermetric) diterjemahkan sebagian; istilah bisnis Inggris dipertahankan. Label CASE-C baseline vs kondisi saat ini mengikuti DL-017."
+  },
+  {
+   "id": "COR-CH11-03",
+   "page": "147–157",
+   "ref": "Engine CALC-1.1.0",
+   "change": "Repeat rate 20%, bundle (55.000; +15.000; −9.000), sell-through 75%, clearance (750.000; −250.000), SIM24 (120 unit; 12 jt; kas 28,35 jt; di atas reserve 23,35 jt; skenario 70/120/170), SIM25 (218 unit; 10,042 jt; stress 6,862 jt dan 272 unit) dan KPI (34,67%; 17,92%) dihitung engine dan dicek terhadap data master/fixture."
+  },
+  {
+   "id": "COR-CH11-04",
+   "page": 153,
+   "ref": "Konsistensi",
+   "change": "Kas setelah restock (28,35 jt) dihitung tanpa owner draw; berbeda dari variasi CH07 hlm. 99 (25,35 jt) yang memasukkan penarikan owner 3 jt. Dua token terpisah supaya tidak tertukar."
+  },
+  {
+   "id": "COR-CH11-05",
+   "page": "146, 148, 149, 153, 156, 158",
+   "ref": "Editorial notes VIS-CH11",
+   "change": "Lever bridge, bundle economics, inventory grid, restock scenarios, scaling stress dan roadmap 90 hari dibuat sebagai diagram vektor original dari engine. VIS-CH11-01/03/06/07/08/10/11/13 diwujudkan sebagai worksheet, tabel dan kartu di halaman."
+  },
+  {
+   "id": "COR-CH11-06",
+   "page": 156,
+   "ref": "XC-14 / brief §17",
+   "change": "Halaman 156 jadi mount Income Planner (MOD-01A, P0). Kalkulator SIM24 restock, SIM25 scaling dan growth dashboard interaktif tidak dibuat (di luar P0, butuh persetujuan); versi manual ada di halaman."
+  },
+  {
+   "id": "COR-CH11-07",
+   "page": 157,
+   "ref": "Manuscript p157",
+   "change": "Keputusan review ditulis LANJUT / REVISI / TAHAN / STOP sesuai kalimat manuskrip (dilanjutkan, direvisi, ditahan atau dihentikan)."
+  },
+  {
+   "id": "COR-CH11-08",
+   "page": 145,
+   "ref": "X9",
+   "change": "Opener memakai ulang PH10_carton (CC0) karena API foto masih kena batas; foto final menunggu X9."
+  }
+ ]
+}

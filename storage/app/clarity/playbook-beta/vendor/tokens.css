@@ -1,0 +1,46 @@
+/* CLARITY LAB — Editorial Design Tokens V02 (shared by PDF and PWA)
+   Industrial Editorial × Modern Business Intelligence */
+@import url('fonts/fonts.css');
+
+:root {
+  /* Brand (approved) */
+  --cl-navy: #0B192C;
+  --cl-orange: #F05423;
+  --cl-black: #111111;
+  --cl-white: #FFFFFF;
+  /* Functional tints derived from brand (not new brand colours) */
+  --cl-orange-deep: #B83A12;   /* small orange text on white: 5.6:1 */
+  --cl-navy-70: #3C4756;
+  --cl-navy-50: #6B7480;
+  --cl-navy-30: #A9AFB7;
+  --cl-navy-15: #D5D8DC;
+  --cl-navy-08: #E8EAEC;
+  --cl-paper: #F3F0E9;         /* warm stock for worksheet / knowledge pages */
+  --cl-orange-12: #FDE3D9;
+
+  /* Type families (OFL) */
+  --f-display: 'Archivo', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --f-text: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
+  --f-data: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Print type scale (pt) */
+  --t-mega: 64pt;     /* chapter number */
+  --t-display: 38pt;  /* opener title */
+  --t-h1: 27pt;       /* page title */
+  --t-h2: 13pt;       /* block heading */
+  --t-dek: 12.2pt;    /* standfirst */
+  --t-body: 9.6pt;    /* reading text */
+  --t-small: 8.2pt;   /* tables */
+  --t-micro: 6.8pt;   /* captions, labels, notes */
+  --lh-body: 1.48;
+
+  /* Spacing (mm) and grid */
+  --page-w: 210mm;
+  --page-h: 270mm;
+  --m-top: 17mm;
+  --m-bottom: 17mm;
+  --m-side: 15mm;
+  --gutter: 4.5mm;
+  --cols: 12;
+  --rule: 0.35mm;
+}

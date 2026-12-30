@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fashion Business Playbook · Part I–V — Playbook App</title>
+<meta name="claude:search" content="Interactive reading app for Parts I to V of a fashion business playbook, in Indonesian: the full book, thirteen chapters (170 pages) on the income opportunity, learning paths, planning income, product development, sourcing, quotations, quality control, product costing, overhead, markup versus margin, channel pricing, discounts, capital, cash flow forecasting, owner draws, readiness, risk, decision memos, first customers, offers, listings, sales tests, channels, content, paid ads tracking, ROAS versus contribution, weekly sales reviews, retention, bundles, sell-through, restock, scaling stress tests, a monthly dashboard and a 14-day implementation program. Includes an income planner calculator for contribution, break-even and target units, overhead, markup versus margin, cost sensitivity and discount calculators, a 14-day tracker, a path selector, fillable worksheets, bookmarks, search and separate reading and implementation progress. Navy and orange editorial design.">
+<meta name="description" content="Playbook App CLARITY LAB: buku lengkap Part I–V (CH00–CH12, 170 halaman) dengan pemilih jalur, Fashion Income Planner, kalkulator pricing CH06 dan 14-Day Tracker.">
+<meta name="theme-color" content="#0B192C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Playbook">
+<link rel="stylesheet" href="shared/tokens.css">
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="part.css">
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke konten</a>
+<header class="topbar">
+  <button class="icon-btn" id="btn-nav" aria-label="Buka navigasi" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="wm" href="#/baca">CLARITY LAB<i>.</i> <span>Playbook</span></a>
+  <div class="tb-ch" id="tb-ch" aria-hidden="true">Part I–V</div>
+  <div class="tb-actions">
+    <button class="icon-btn" id="btn-search" aria-label="Cari di Part I–V"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+    <button class="icon-btn" id="btn-bm" aria-label="Tandai halaman ini" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+    <button class="install" id="btn-install" hidden>Pasang app</button>
+  </div>
+  <div class="readbar" aria-hidden="true"><span id="readbar"></span></div>
+</header>
+
+<nav id="nav" class="nav" aria-label="Navigasi playbook">
+  <div class="nav-inner">
+    <section class="nav-block">
+      <div class="nav-lab">Progres lo · Part I–V</div>
+      <div class="meters">
+        <div class="meter"><div class="m-top"><span>Membaca</span><b id="m-read">0%</b></div><div class="m-bar"><span id="m-read-bar"></span></div><small id="m-read-sub">0 halaman</small></div>
+        <div class="meter impl"><div class="m-top"><span>Implementasi</span><b id="m-impl">0%</b></div><div class="m-bar"><span id="m-impl-bar"></span></div><small id="m-impl-sub">0 langkah selesai</small></div>
+      </div>
+      <p class="nav-note">Membaca ≠ mengerjakan. Implementasi naik hanya saat lo menandai action point dan output selesai.</p>
+    </section>
+    <section class="nav-block">
+      <div class="nav-lab">Jalur belajar</div>
+      <div class="paths" role="radiogroup" aria-label="Jalur belajar" id="paths"></div>
+      <p class="nav-note" id="path-desc"></p>
+    </section>
+    <section class="nav-block">
+      <div class="nav-lab" id="toc-lab">Bab ini</div>
+      <ol class="toc" id="toc"></ol>
+    </section>
+    <section class="nav-block">
+      <div class="nav-lab">App</div>
+      <ul class="applinks">
+        <li><a href="#/modul">Modul interaktif <span class="pill">10</span></a></li>
+        <li><a href="#/kit">Implementation Kits <span class="pill">5</span></a></li>
+        <li><a href="#/progres">Progres &amp; checklist</a></li>
+        <li><a href="#/penanda">Penanda <span class="pill" id="bm-count">0</span></a></li>
+        <li><a href="#/tools">VCP · PCC · DE</a></li>
+        <li><a href="#/akses">Status akses</a></li>
+      </ul>
+    </section>
+    <section class="nav-block">
+      <div class="nav-lab">Semua bab</div>
+      <ul class="chapters" id="chapters"></ul>
+    </section>
+    <p class="nav-foot">Playbook App · Part I–V proof · <span id="calcver"></span><br><span id="buildver"></span><br>Semua angka adalah simulasi pembelajaran, bukan janji penjualan atau pendapatan.</p>
+  </div>
+</nav>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="bnav" id="bnav" aria-label="Navigasi utama">
+  <a href="#/baca" data-bn="baca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1.5 5.5-1.5 8 0v15c-2.5-1.5-5-1.5-8 0zM12 5c2.5-1.5 5-1.5 8 0v15c-3-1.5-5.5-1.5-8 0"/></svg><span>Baca</span></a>
+  <a href="#/modul" data-bn="modul"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h3M8 12h8M8 16h5"/></svg><span>Modul</span></a>
+  <a href="#/kit" data-bn="kit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4"/></svg><span>Kit</span></a>
+  <a href="#/progres" data-bn="progres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progres</span></a>
+  <button type="button" id="bn-menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button>
+</nav>
+
+
+<main id="main" tabindex="-1">
+  <div id="view-read" class="view" aria-live="off"></div>
+  <div id="view-panel" class="view panel" hidden></div>
+</main>
+
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Cari di Part I–V" hidden>
+  <div class="search-box">
+    <div class="search-row"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input id="search-q" type="search" aria-label="Cari di Part I–V" placeholder="Cari: kontribusi, overhead, MOQ, cash gap, ROAS, restock…" autocomplete="off" aria-describedby="search-count">
+      <button class="icon-btn" id="search-close" aria-label="Tutup pencarian"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <div id="search-count" class="search-count" aria-live="polite"></div>
+    <ol id="search-results" class="search-results"></ol>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px">Playbook App butuh JavaScript. Versi PDF tetap bisa dibaca penuh tanpa aplikasi.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

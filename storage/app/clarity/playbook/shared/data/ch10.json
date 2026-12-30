@@ -1,0 +1,2146 @@
+{
+ "schema": "CLARITY-CONTENT-1.0",
+ "version": "CH10-V01.0",
+ "status": "BATCH B4 PROOF — editorial production from manuscript V01 with logged corrections; not approved for publication",
+ "data_ref": "04_INCOME_SIMULATIONS/06_INCOME_SIMULATION_MASTER_DATA_V01.json",
+ "formula_ref": "04_INCOME_SIMULATIONS/engine/clarity-calc.mjs",
+ "derived_from": "03_MASTER_CONTENT/PART_IV/CH10/26_CH10_SELLING_MARKETING_SYSTEM_MANUSCRIPT_V01.md",
+ "chapter": {
+  "id": "CH10",
+  "number": "10",
+  "part": "IV",
+  "title": "Selling & Marketing System",
+  "title_id": "Sistem Penjualan & Marketing",
+  "framework": [
+   "CF06"
+  ],
+  "stage": "LAUNCH",
+  "paths": [
+   "A",
+   "B",
+   "C"
+  ],
+  "page_range": [
+   129,
+   144
+  ],
+  "customer_question": "Bagaimana membangun penjualan yang terukur?",
+  "output": "Channel plan, creative plan, marketing economics dan weekly sales review",
+  "kit": "KIT-04 · PCC/DE sesuai kebutuhan",
+  "next": {
+   "id": "CH11",
+   "title": "Retention, Inventory & Scaling",
+   "page": 145
+  }
+ },
+ "sections": [
+  {
+   "content_id": "CH10.01",
+   "title": "Marketplace, social commerce, DTC, chat dan offline",
+   "short": "Channel",
+   "pages": [
+    129,
+    130,
+    131
+   ]
+  },
+  {
+   "content_id": "CH10.02",
+   "title": "Attention–interest–offer–conversion–fulfillment–retention",
+   "short": "Sistem penjualan",
+   "pages": [
+    132,
+    133
+   ]
+  },
+  {
+   "content_id": "CH10.03",
+   "title": "Konten organik: angle, demo, social proof dan CTA",
+   "short": "Konten",
+   "pages": [
+    134,
+    135,
+    136
+   ]
+  },
+  {
+   "content_id": "CH10.04",
+   "title": "Paid ads: hipotesis, tracking, creative test dan budget cap",
+   "short": "Paid ads",
+   "pages": [
+    137,
+    138,
+    139
+   ]
+  },
+  {
+   "content_id": "CH10.05",
+   "title": "CAC, conversion rate, AOV, ROAS dan kontribusi setelah ads",
+   "short": "Metrik & SIM23",
+   "pages": [
+    140,
+    141,
+    142
+   ]
+  },
+  {
+   "content_id": "CH10.06",
+   "title": "Diagnosis funnel dan weekly sales review",
+   "short": "Diagnosis & review",
+   "pages": [
+    143,
+    144
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "id": "MOD-01A",
+   "sim": "SIM17",
+   "name": "Fashion Income Planner",
+   "page": 142,
+   "scope": "Uji target unit dengan kontribusi setelah biaya akuisisi lo (P0, modul yang sama dengan CH01)"
+  }
+ ],
+ "pages": [
+  {
+   "page": 129,
+   "content_id": "CH10.01",
+   "layout": "T01",
+   "layout_name": "Chapter opener",
+   "opener": {
+    "photo": {
+     "asset": "PH07_card_checkout",
+     "caption": "Foto ilustratif (CC0). Bukan transaksi atau channel nyata."
+    },
+    "headline": "Marketing yang baik tidak berhenti di order.",
+    "intro": [
+     "Marketing bukan sekadar membuat konten, dan sales bukan sekadar memasang produk di marketplace. Lo sedang membangun jalur dari orang yang belum kenal produk sampai jadi customer yang menerima barang, dan mungkin membeli lagi.",
+     "Pilih channel berdasarkan kebutuhan customer, kemampuan menjelaskan produk, biaya transaksi, kapasitas layanan dan waktu kas masuk."
+    ],
+    "pull": "Ukur kontribusi, bukan cuma order."
+   },
+   "lower": {
+    "left": [
+     {
+      "type": "outputs",
+      "title": "Lima pertanyaan bab ini",
+      "items": [
+       "Channel mana yang cocok dan berapa biayanya?",
+       "Di tahap mana penjualan tersendat?",
+       "Konten apa yang menjawab pertanyaan pembeli?",
+       "Berapa batas iklan sebelum tes?",
+       "Berapa kontribusi setelah ads, bukan ROAS saja?"
+      ]
+     },
+     {
+      "type": "outputs",
+      "title": "Bawa dari CH09",
+      "items": [
+       "Offer sheet, listing dan Launch Report",
+       "Data order, biaya aktual dan feedback"
+      ]
+     }
+    ],
+    "right": [
+     {
+      "type": "toc"
+     },
+     {
+      "type": "outputs",
+      "title": "Output bab",
+      "items": [
+       "Channel plan dan creative plan (KIT-04)",
+       "Marketing economics: kontribusi setelah ads",
+       "Weekly sales review dan keputusan"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "page": 130,
+   "content_id": "CH10.01",
+   "layout": "T10C",
+   "layout_name": "Channel options",
+   "kicker": "10.01 — BUILD A CHANNEL STRATEGY",
+   "title": "Setiap channel punya biaya dan batasan.",
+   "dek": "Jangan anggap platform tertentu punya fitur atau tarif yang tetap. Catat sumber resmi, tanggal, kategori dan program saat menghitung biaya aktual.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 3,
+       "items": [
+        {
+         "tag": "MARKETPLACE",
+         "title": "Customer membandingkan",
+         "body": "Evaluasi cara customer mencari produk, persaingan harga, biaya program, aturan listing dan settlement."
+        },
+        {
+         "tag": "DTC",
+         "title": "Lo yang menarik traffic",
+         "body": "Evaluasi traffic, halaman produk, checkout, pembayaran, pengiriman dan layanan."
+        },
+        {
+         "tag": "SOCIAL COMMERCE",
+         "title": "Konten ke transaksi",
+         "body": "Evaluasi hubungan konten, penemuan produk dan transaksi sesuai fitur yang tersedia."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Yang perlu diperiksa per channel",
+       "head": [
+        "Channel",
+        "Biaya yang dicek",
+        "Pertanyaan operasional"
+       ],
+       "rows": [
+        [
+         "Marketplace",
+         "Fee, promo, ads, settlement",
+         "Apakah kontribusi setelah semua biaya memadai?"
+        ],
+        [
+         "DTC",
+         "Traffic, payment, hosting, support",
+         "Apakah checkout dan fulfillment berjalan?"
+        ],
+        [
+         "Social / chat",
+         "Konten, waktu, payment, support",
+         "Bisakah order dicatat tanpa duplikasi?"
+        ],
+        [
+         "Offline",
+         "Tempat, tenaga, transport, stok",
+         "Apakah volume menutup biaya acara?"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "boxLine",
+       "col": "1/7",
+       "label": "CHAT & OFFLINE",
+       "text": "WhatsApp atau chat bisa jadi jalur konsultasi, tapi waktu membalas dan mencatat order tetap biaya operasional. Offline memungkinkan pembeli mencoba barang; hitung tempat, staf, perjalanan dan stok."
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "IZIN & KETENTUAN",
+       "text": "Jangan menghubungi orang tanpa izin atau menutupi ketentuan pembayaran."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Channel plan lo · isi",
+       "cls": "blank tall",
+       "head": [
+        "Channel",
+        "Peran (utama / pendukung)",
+        "Biaya yang dicek",
+        "Sumber resmi & tanggal"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Tidak ada tarif atau fitur platform aktual di halaman ini."
+  },
+  {
+   "page": 131,
+   "content_id": "CH10.01",
+   "layout": "T06C",
+   "layout_name": "Channel economics",
+   "kicker": "10.01 — CHANNEL ECONOMICS WORKSHEET",
+   "title": "Fee lebih rendah belum tentu lebih untung.",
+   "dek": "Bandingkan channel pada periode dan scope yang setara. Contoh independen: produk {{CHN.price}}, biaya produk {{CHN.product}}. Tidak ada tarif platform aktual di contoh ini.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/8",
+       "title": "Dua channel · contoh independen",
+       "head": [
+        "Per order (1 unit)",
+        "Channel A",
+        "Channel B"
+       ],
+       "rows": [
+        [
+         "Harga",
+         "{{CHN.price}}",
+         "{{CHN.price}}"
+        ],
+        [
+         "Biaya produk",
+         "{{CHN.product}}",
+         "{{CHN.product}}"
+        ],
+        [
+         "Biaya jual non-ads",
+         "{{CHN.A.non}}",
+         "{{CHN.B.non}}"
+        ],
+        [
+         "Kontribusi sebelum akuisisi",
+         "{{CHN.A.before}}",
+         "{{CHN.B.before}}"
+        ],
+        [
+         "Biaya akuisisi per order",
+         "{{CHN.A.acq}}",
+         "{{CHN.B.acq}}"
+        ],
+        [
+         "Kontribusi setelah akuisisi",
+         "{{CHN.A.after}}",
+         "{{CHN.B.after}}"
+        ]
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "bars",
+         "title": "Kontribusi setelah akuisisi",
+         "items": [
+          {
+           "label": "Channel A",
+           "token": "CHN.A.after",
+           "hi": true
+          },
+          {
+           "label": "Channel B",
+           "token": "CHN.B.after"
+          }
+         ],
+         "caption": "B lebih murah di biaya jual, tapi lebih mahal di akuisisi."
+        },
+        {
+         "type": "warn",
+         "label": "BELUM SELESAI",
+         "text": "Biaya tetap channel dan jadwal settlement masih perlu dievaluasi."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Channel economics",
+       "rows": [
+        "Channel · customer",
+        "Harga",
+        "Biaya produk",
+        "Biaya variabel non-ads",
+        "Biaya akuisisi",
+        "Kontribusi",
+        "Biaya tetap channel",
+        "Tanggal settlement",
+        "Kapasitas",
+        "Bukti",
+        "Budget tes · review"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "action",
+         "text": "Isi satu kolom per channel yang lo uji, untuk periode yang sama."
+        },
+        {
+         "type": "pull",
+         "text": "Bandingkan kontribusi, bukan fee."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 3,
+       "title": "Yang sering terlewat saat membandingkan channel",
+       "items": [
+        {
+         "tag": "01",
+         "title": "Biaya program & promo",
+         "body": "Ikut menentukan biaya jual per order."
+        },
+        {
+         "tag": "02",
+         "title": "Retur & refund",
+         "body": "Mengurangi pendapatan dan bisa menambah biaya."
+        },
+        {
+         "tag": "03",
+         "title": "Waktu settlement",
+         "body": "Kontribusi sama, kas bisa masuk di waktu berbeda.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Contoh independen (bukan CASE-A/B/C), dihitung dan dicek engine. Biaya produk + non-ads sama dengan rincian SIM23 (DL-007)."
+  },
+  {
+   "page": 132,
+   "content_id": "CH10.02",
+   "layout": "T09D",
+   "layout_name": "Sales system",
+   "kicker": "10.02 — THE SIX-STAGE SALES SYSTEM",
+   "title": "Enam tahap, bukan satu corong lurus.",
+   "dek": "Ini peta kerja, bukan perjalanan yang selalu linear. Customer bisa menemukan produk lewat rekomendasi, membeli ulang tanpa melihat iklan, atau kembali ke tahap pertimbangan.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "salesSystem",
+       "id": "VIS-CH10-04",
+       "caption": "Garis putus-putus: jalur yang tidak lewat urutan lurus."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Satu indikator, satu tindakan per tahap",
+       "head": [
+        "Tahap",
+        "Yang terjadi",
+        "Indikator",
+        "Tindakan lo"
+       ],
+       "rows": [
+        [
+         "Attention",
+         "Calon customer melihat produk",
+         "Reach / impressions",
+         ""
+        ],
+        [
+         "Interest",
+         "Mencari tahu lebih jauh",
+         "Klik, visit",
+         ""
+        ],
+        [
+         "Offer",
+         "Memahami nilai, harga, ketentuan",
+         "Pertanyaan, respons",
+         ""
+        ],
+        [
+         "Conversion",
+         "Pesanan terjadi",
+         "Order dan pembayaran",
+         ""
+        ],
+        [
+         "Fulfillment",
+         "Bisnis memenuhi pesanan",
+         "Terkirim, retur",
+         ""
+        ],
+        [
+         "Retention",
+         "Customer kembali",
+         "Repeat purchase, feedback",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/7",
+       "label": "DEFINISI KONSISTEN",
+       "text": "Pakai definisi yang sama setiap minggu. Kalau definisi berubah, angka sebelum dan sesudahnya tidak bisa dibandingkan langsung."
+      },
+      {
+       "type": "action",
+       "col": "7/13",
+       "text": "Isi kolom “Tindakan lo” untuk produk lo. Tahap tanpa tindakan biasanya tahap yang belum diukur."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "pull",
+       "col": "1/13",
+       "text": "Penjualan belum selesai sampai barang diterima."
+      }
+     ]
+    }
+   ],
+   "note": "Diagram konseptual original. Bukan model atribusi."
+  },
+  {
+   "page": 133,
+   "content_id": "CH10.02",
+   "layout": "T09X",
+   "layout_name": "Funnel to operations",
+   "kicker": "10.02 — CONNECT THE FUNNEL TO OPERATIONS",
+   "title": "Masalah di funnel sering ada di operasi.",
+   "dek": "Menambah iklan belum tentu menyelesaikan masalah. Periksa dulu di tahap mana orang berhenti, lalu cari penyebab yang paling mungkin.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Gejala → yang perlu dicek dulu",
+       "head": [
+        "Gejala",
+        "Kemungkinan penyebab",
+        "Cek dulu, sebelum menambah iklan"
+       ],
+       "rows": [
+        [
+         "Video tas banyak klik, order sedikit",
+         "Listing tidak menjelaskan ukuran laptop yang muat",
+         "Apakah informasi cukup untuk memutuskan?"
+        ],
+        [
+         "Order masuk, pengiriman telat",
+         "Kapasitas fulfillment",
+         "Perbaiki kapasitas dulu, bukan creative"
+        ],
+        [
+         "Order naik, kontribusi negatif",
+         "Biaya per order lebih besar dari kontribusi",
+         "Traffic tambahan bisa memperbesar rugi"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Diagnosis satu tahap",
+       "rows": [
+        "Tahap",
+        "Observasi",
+        "Sumber dan periode data",
+        "Hipotesis",
+        "Penjelasan alternatif",
+        "Tindakan",
+        "Metrik perubahan",
+        "Batas biaya",
+        "Tanggal review"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "boxNavy",
+         "label": "SATU ANGKA BUKAN DIAGNOSIS",
+         "text": "Jangan perlakukan satu angka sebagai diagnosis pasti. Selalu tulis penjelasan alternatifnya."
+        },
+        {
+         "type": "warn",
+         "label": "REKONSILIASI DULU",
+         "text": "Samakan definisi event dan sumber data sebelum membandingkan funnel."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "nodes",
+       "col": "1/13",
+       "title": "Urutan diagnosis",
+       "items": [
+        [
+         "01",
+         "Observasi"
+        ],
+        [
+         "02",
+         "Hipotesis"
+        ],
+        [
+         "03",
+         "Penjelasan alternatif"
+        ],
+        [
+         "04",
+         "Satu tindakan"
+        ],
+        [
+         "05",
+         "Review"
+        ]
+       ],
+       "caption": "Satu perubahan per siklus, supaya hasilnya bisa dibaca."
+      }
+     ]
+    }
+   ],
+   "note": "Contoh ilustratif, tanpa angka benchmark."
+  },
+  {
+   "page": 134,
+   "content_id": "CH10.03",
+   "layout": "T09K",
+   "layout_name": "Content pillars",
+   "kicker": "10.03 — CONTENT THAT ANSWERS A BUSINESS QUESTION",
+   "title": "Satu konten, satu pertanyaan pembeli.",
+   "dek": "Konten fashion bisa memperlihatkan use case, fungsi produk, bukti kualitas, dan offer. Pakai foto dan demonstrasi nyata kalau menyatakan performa aktual.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Empat pilar konten · contoh tas",
+       "head": [
+        "Pilar",
+        "Contoh",
+        "Metrik yang diamati"
+       ],
+       "rows": [
+        [
+         "Use case",
+         "Rutinitas commuter",
+         "Relevansi respons, klik"
+        ],
+        [
+         "Demo",
+         "Cara mengatur isi tas",
+         "Pertanyaan, visit"
+        ],
+        [
+         "Proof",
+         "Detail jahitan dan ukuran aktual",
+         "Objection yang terjawab"
+        ],
+        [
+         "Offer",
+         "Isi paket, harga, CTA",
+         "Order dan kontribusi"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 4,
+       "title": "Pertanyaan yang dijawab konten tas",
+       "items": [
+        {
+         "tag": "USE CASE",
+         "title": "Barang kerja gue muat?"
+        },
+        {
+         "tag": "DEMO",
+         "title": "Kompartemen diakses gimana?"
+        },
+        {
+         "tag": "PROOF",
+         "title": "Material dan finishing seperti apa?"
+        },
+        {
+         "tag": "OFFER",
+         "title": "Apa yang gue terima di harga ini?",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/7",
+       "label": "KLAIM BUTUH UJI",
+       "text": "Jangan pakai klaim waterproof, kekuatan atau keamanan tanpa pengujian yang relevan."
+      },
+      {
+       "type": "action",
+       "col": "7/13",
+       "text": "Tulis empat pertanyaan pembeli produk lo, satu per pilar. Itu daftar konten pertama lo."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Rencana konten lo · isi",
+       "cls": "blank tall",
+       "head": [
+        "Pilar",
+        "Pertanyaan pembeli",
+        "Format / bukti",
+        "Metrik"
+       ],
+       "rows": [
+        [
+         "Use case",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Demo",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Proof",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Offer",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Contoh ilustratif tas. Bukan data performa konten."
+  },
+  {
+   "page": 135,
+   "content_id": "CH10.03",
+   "layout": "T09A",
+   "layout_name": "Three angles",
+   "kicker": "10.03 — CREATE THREE ANGLES FROM ONE PRODUCT",
+   "title": "Tiga angle dari satu produk.",
+   "dek": "Pakai satu produk dan satu offer untuk tiga pendekatan. Sesuaikan dengan produk aktual. CTA mengarahkan ke informasi dan pembelian, tanpa tekanan palsu.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 3,
+       "items": [
+        {
+         "tag": "A · PROBLEM-DRIVEN",
+         "title": "“Barang kecil sering susah dicari di tas?”",
+         "body": "Situasi sehari-hari dan solusi yang relevan."
+        },
+        {
+         "tag": "B · PRODUCT-DRIVEN",
+         "title": "“Ini cara kompartemen ini dipakai.”",
+         "body": "Demonstrasi fitur dan cara memakai."
+        },
+        {
+         "tag": "C · PROOF-DRIVEN",
+         "title": "“Sebelum beli, cek ukuran bukaan dan detailnya.”",
+         "body": "Detail yang bisa diverifikasi.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Creative brief",
+       "rows": [
+        "ID",
+        "Hipotesis",
+        "Audiens",
+        "Hook",
+        "Scene",
+        "Klaim / bukti",
+        "Versi offer",
+        "CTA",
+        "Biaya produksi",
+        "Tanggal"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "boxNavy",
+         "label": "SOCIAL PROOF",
+         "text": "Hanya dari feedback nyata, dengan izin dan konteks."
+        },
+        {
+         "type": "warn",
+         "label": "TANPA KELANGKAAN PALSU",
+         "text": "Jangan membuat kelangkaan atau testimoni fiktif."
+        },
+        {
+         "type": "pull",
+         "text": "Offer sama, angle beda."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Log creative · isi",
+       "cls": "blank tall",
+       "head": [
+        "ID",
+        "Angle",
+        "Tanggal",
+        "Biaya",
+        "Order dibayar",
+        "Kontribusi",
+        "Catatan"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Hook contoh ilustratif. Format creative brief ada di KIT-04."
+  },
+  {
+   "page": 136,
+   "content_id": "CH10.03",
+   "layout": "T09W",
+   "layout_name": "Content rhythm",
+   "kicker": "10.03 — ORGANIC CONTENT OPERATING RHYTHM",
+   "title": "Ritme konten mingguan.",
+   "dek": "Contoh jadwal satu minggu, bukan frekuensi optimal universal. Sesuaikan dengan waktu yang lo punya.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "head": [
+        "Hari",
+        "Kegiatan",
+        "Catatan lo"
+       ],
+       "rows": [
+        [
+         "Senin",
+         "Catat pertanyaan customer",
+         ""
+        ],
+        [
+         "Selasa",
+         "Produksi demo",
+         ""
+        ],
+        [
+         "Rabu",
+         "Terbitkan use case",
+         ""
+        ],
+        [
+         "Kamis",
+         "Jawab pertanyaan, perbaiki listing",
+         ""
+        ],
+        [
+         "Jumat",
+         "Terbitkan proof atau offer",
+         ""
+        ],
+        [
+         "Sabtu",
+         "Evaluasi order dan kontribusi",
+         ""
+        ],
+        [
+         "Minggu",
+         "Rencanakan perubahan",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "defs",
+       "col": "1/13",
+       "items": [
+        [
+         "Discovery",
+         "Ditemukan",
+         "Dinilai dari jangkauan yang relevan."
+        ],
+        [
+         "Education",
+         "Dipahami",
+         "Dinilai dari pertanyaan dan objection yang terjawab."
+        ],
+        [
+         "Transaksi",
+         "Dibeli",
+         "Dinilai dari order dan kontribusi."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "boxLine",
+       "col": "1/7",
+       "label": "ORGANIC TIDAK GRATIS",
+       "text": "Catat waktu, produksi aset, jasa dan biaya distribusi. Kalau biaya produksi fixed atau sekali bayar, jangan hitung lagi sebagai biaya variabel per order tanpa rekonsiliasi."
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "ATRIBUSI TERBATAS",
+       "text": "Jangan nilai semua konten dari likes atau langsung dari penjualan. Hubungkan sumber order sejauh data memungkinkan, dan akui keterbatasannya."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "pull",
+       "col": "1/13",
+       "text": "Ritme yang bisa dijalankan lebih berguna daripada jadwal yang ideal."
+      }
+     ]
+    }
+   ],
+   "note": "Jadwal ilustratif."
+  },
+  {
+   "page": 137,
+   "content_id": "CH10.04",
+   "layout": "T09E",
+   "layout_name": "Ads as experiments",
+   "kicker": "10.04 — PAID ADS ARE EXPERIMENTS",
+   "title": "Iklan berbayar adalah eksperimen.",
+   "dek": "Iklan membeli distribusi, bukan menjamin pembelian. Tulis hipotesisnya sebelum menjalankan iklan, dan pastikan approval CF05 berlaku untuk scope itu.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Test brief iklan",
+       "rows": [
+        "Siapa yang ingin dijangkau",
+        "Pesan yang diuji",
+        "Offer yang dipakai",
+        "Cara menilai keberhasilan",
+        "Batas pengeluaran",
+        "Batas rugi",
+        "Tanggal evaluasi",
+        "Kapasitas stok dan pelayanan",
+        "Approval CF05 · scope"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "boxNavy",
+         "label": "TIDAK ADA STRUKTUR OPTIMAL",
+         "text": "Buku ini tidak menjanjikan struktur campaign, jumlah ad set atau budget harian yang optimal."
+        },
+        {
+         "type": "action",
+         "text": "Mulai dengan desain tes yang sanggup dijalankan bisnis lo sekarang."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 4,
+       "title": "Yang bisa mengacaukan perbandingan creative",
+       "items": [
+        {
+         "tag": "01",
+         "title": "Audiens berubah"
+        },
+        {
+         "tag": "02",
+         "title": "Harga berubah"
+        },
+        {
+         "tag": "03",
+         "title": "Halaman berubah"
+        },
+        {
+         "tag": "04",
+         "title": "Periode berbeda"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/13",
+       "label": "SAMPEL KECIL",
+       "text": "Jangan menyatakan creative pemenang dari sampel kecil tanpa mempertimbangkan variasi dan kualitas transaksi."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Log tes iklan · isi",
+       "cls": "blank tall",
+       "head": [
+        "Tes",
+        "Hipotesis",
+        "Cap",
+        "Spend aktual",
+        "Order dibayar",
+        "Kontribusi setelah ads",
+        "Keputusan"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Bandingkan creative dengan offer dan kondisi yang sebanding sejauh mungkin."
+  },
+  {
+   "page": 138,
+   "content_id": "CH10.04",
+   "layout": "T09T",
+   "layout_name": "Tracking",
+   "kicker": "10.04 — TRACK WHAT ACTUALLY HAPPENS",
+   "title": "Lacak yang benar-benar terjadi.",
+   "dek": "Sebelum belanja iklan, tes sendiri perjalanan customer dari link sampai order tercatat. Cocokkan laporan platform dengan data transaksi.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "nodes",
+       "col": "1/13",
+       "title": "Tes perjalanan sebelum belanja",
+       "items": [
+        [
+         "01",
+         "Link"
+        ],
+        [
+         "02",
+         "Halaman"
+        ],
+        [
+         "03",
+         "Checkout"
+        ],
+        [
+         "04",
+         "Konfirmasi pembayaran"
+        ],
+        [
+         "05",
+         "Order tercatat"
+        ]
+       ],
+       "caption": "Diagram konseptual. Tidak ada tampilan platform."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "defs",
+       "col": "1/13",
+       "items": [
+        [
+         "Checkout initiated",
+         "Mulai bayar",
+         "Belum tentu selesai."
+        ],
+        [
+         "Purchase event",
+         "Event platform",
+         "Definisi dan periode platform."
+        ],
+        [
+         "Order paid",
+         "Uang diterima",
+         "Sesuai data transaksi lo."
+        ],
+        [
+         "Fulfilled order",
+         "Terkirim",
+         "Barang sudah dipenuhi."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "list",
+       "col": "1/7",
+       "style": "boxchk",
+       "title": "Catat per transaksi",
+       "items": [
+        "Campaign / creative ID, channel, tanggal",
+        "Spend, definisi event, attribution window",
+        "Order ID dan status pembayaran",
+        "ID transaksi untuk deteksi duplikasi"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "7/13",
+       "blocks": [
+        {
+         "type": "boxNavy",
+         "label": "TRACKING BELUM BISA DIPERCAYA?",
+         "text": "HOLD kenaikan budget dan perbaiki pengukurannya dulu."
+        },
+        {
+         "type": "warn",
+         "label": "DATA CUSTOMER",
+         "text": "Jaga data pelanggan, pakai izin yang diperlukan, jangan taruh data pribadi di dashboard publik. Tracking, consent dan aturan hukum perlu dicek ke sumber resmi."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Rekonsiliasi platform vs transaksi · isi",
+       "cls": "blank tall",
+       "head": [
+        "Periode",
+        "Purchase event (platform)",
+        "Order paid (data lo)",
+        "Selisih",
+        "Penjelasan"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Perbedaan laporan platform dan data transaksi tidak selalu berarti kesalahan platform: definisi dan periode bisa berbeda."
+  },
+  {
+   "page": 139,
+   "content_id": "CH10.04",
+   "layout": "T06B",
+   "layout_name": "Budget cap",
+   "kicker": "10.04 — SET A BUDGET CAP BEFORE THE TEST",
+   "title": "Tetapkan batas budget sebelum tes.",
+   "dek": "Contoh independen: budget iklan {{AD.spend}}, kontribusi sebelum iklan {{AD.before}} per order satu unit. Kalau nol order, kontribusi setelah iklan {{AD.after0}}: biaya iklan tetap terjadi.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "chain",
+       "col": "1/13",
+       "items": [
+        {
+         "label": "Budget iklan",
+         "token": "AD.spend"
+        },
+        {
+         "label": "Kontribusi / order",
+         "token": "AD.before"
+        },
+        {
+         "label": "Order minimum",
+         "value": "{{AD.beOrders}} order",
+         "sub": "{{AD.beOrders}} × {{AD.before}} − {{AD.spend}}"
+        },
+        {
+         "label": "Lebih setelah iklan",
+         "token": "AD.beCover",
+         "hi": true,
+         "sub": "belum menutup biaya tetap"
+        }
+       ],
+       "caption": "Order minimum dibulatkan ke atas: {{AD.spend}} ÷ {{AD.before}}."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "adScenarios",
+       "id": "VIS-CH10-11",
+       "caption": "Nol order tetap menghabiskan budget. ROAS bisa terlihat naik sementara kontribusi masih negatif."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Budget cap",
+       "rows": [
+        "Cap",
+        "Spend aktual",
+        "Batas rugi",
+        "Mulai / selesai",
+        "Checkpoint data",
+        "Kondisi stop",
+        "Owner"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "warn",
+         "label": "JANGAN HITUNG DUA KALI",
+         "text": "Jangan masukkan alokasi akuisisi per unit sekaligus mengurangi seluruh spend aktual untuk transaksi yang sama."
+        },
+        {
+         "type": "boxLine",
+         "label": "PISAHKAN BIAYA",
+         "text": "Creative sekali bayar, iklan, operasional dan fee dicatat terpisah. Kalau retur atau settlement berubah, perbarui skenario."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "SIM23 · BUSINESS SIMULATION · contoh independen, dihitung adEconomics (CALC-1.1.0). Budget dari kas dan batas rugi, bukan janji ROAS."
+  },
+  {
+   "page": 140,
+   "content_id": "CH10.05",
+   "layout": "T09G",
+   "layout_name": "Metrics glossary",
+   "kicker": "10.05 — KNOW YOUR METRICS",
+   "title": "Kenali metrik dan penyebutnya.",
+   "dek": "Rasio tidak terdefinisi kalau penyebutnya nol. Unit bukan order. Revenue teratribusi bukan otomatis revenue tambahan.",
+   "rows": [
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "formulas",
+       "col": "1/13",
+       "items": [
+        [
+         "CTR",
+         "clicks ÷ impressions"
+        ],
+        [
+         "Conversion rate",
+         "orders ÷ visits (atau penyebut lain yang didefinisikan)"
+        ],
+        [
+         "AOV",
+         "net revenue ÷ orders"
+        ],
+        [
+         "CPA",
+         "spend ÷ attributed orders"
+        ],
+        [
+         "CAC",
+         "acquisition spend ÷ customer baru yang relevan"
+        ],
+        [
+         "ROAS",
+         "attributed net revenue ÷ ad spend"
+        ]
+       ],
+       "caption": "Penyebut nol → tulis N/A, bukan 0."
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "formulas",
+       "col": "1/13",
+       "items": [
+        [
+         "Kontribusi setelah ads",
+         "pendapatan bersih relevan − biaya produk terjual − biaya jual variabel non-ads − spend iklan aktual"
+        ],
+        [
+         "Laba operasional",
+         "kontribusi setelah semua biaya variabel dan ads − biaya tetap periode"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/7",
+       "label": "CPA ≠ CAC",
+       "text": "CPA dan CAC hanya sama kalau scope biayanya sama dan setiap order berasal dari satu customer baru."
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "MULTI-UNIT",
+       "text": "Untuk order lebih dari satu unit, hitung biaya dan kontribusi tiap item, lalu jumlahkan ke order. Jangan hitung biaya yang sama dua kali."
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Hitung metrik lo · isi",
+       "cls": "blank",
+       "head": [
+        "Metrik",
+        "Pembilang",
+        "Penyebut",
+        "Hasil (N/A kalau penyebut 0)"
+       ],
+       "rows": [
+        [
+         "CTR",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Conversion rate",
+         "",
+         "",
+         ""
+        ],
+        [
+         "AOV",
+         "",
+         "",
+         ""
+        ],
+        [
+         "CPA",
+         "",
+         "",
+         ""
+        ],
+        [
+         "CAC",
+         "",
+         "",
+         ""
+        ],
+        [
+         "ROAS",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Definisi kerja buku ini. Platform bisa memakai definisi berbeda; cek sumber resmi."
+  },
+  {
+   "page": 141,
+   "content_id": "CH10.05",
+   "layout": "T06W",
+   "layout_name": "SIM23",
+   "kicker": "10.05 — SIM23: ROAS IS NOT PROFIT",
+   "title": "ROAS bukan laba.",
+   "dek": "Contoh independen, bukan CASE-C: spend {{AD.spend}}, {{AD.orders}} order teratribusi (1 order = 1 customer = 1 unit), harga {{AD.price}}, kontribusi sebelum ads {{AD.before}} ({{AD.product}} biaya produk + {{AD.non}} biaya jual non-ads).",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "adWaterfall",
+       "id": "VIS-CH10-13",
+       "caption": "ROAS {{AD.roas}} terlihat sehat, tapi setelah biaya tetap variasi {{AD.fixed}} hasilnya {{AD.op}}."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "chain",
+       "col": "1/13",
+       "cls": "light",
+       "items": [
+        {
+         "label": "Revenue",
+         "token": "AD.revenue"
+        },
+        {
+         "label": "ROAS",
+         "value": "{{AD.roas}}"
+        },
+        {
+         "label": "CPA",
+         "value": "{{AD.cpa}}"
+        },
+        {
+         "label": "Kontribusi setelah ads",
+         "token": "AD.after",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "cls": "tight",
+       "head": [
+        "Order (1 unit)",
+        "Revenue",
+        "ROAS",
+        "CPA",
+        "Kontribusi setelah ads"
+       ],
+       "rows": [
+        [
+         "{{AD.o0}}",
+         "{{AD.r0}}",
+         "{{AD.roas0}}",
+         "{{AD.cpa0}}",
+         "{{AD.after0}}"
+        ],
+        [
+         "{{AD.o1}}",
+         "{{AD.r1}}",
+         "{{AD.roas1}}",
+         "{{AD.cpa1}}",
+         "{{AD.after1}}"
+        ],
+        [
+         "{{AD.o2}}",
+         "{{AD.r2}}",
+         "{{AD.roas2}}",
+         "{{AD.cpa2}}",
+         "{{AD.after2}}"
+        ],
+        [
+         "{{AD.o3}}",
+         "{{AD.r3}}",
+         "{{AD.roas3}}",
+         "{{AD.cpa3}}",
+         "{{AD.after3}}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "ledger",
+       "col": "1/7",
+       "title": "SIM23 · {{AD.orders}} order",
+       "lines": [
+        [
+         "Revenue",
+         "{{AD.revenue}}",
+         false
+        ],
+        [
+         "Biaya produk",
+         "{{AD.goods}}",
+         true
+        ],
+        [
+         "Biaya jual non-ads",
+         "{{AD.nonTotal}}",
+         true
+        ],
+        [
+         "Belanja iklan",
+         "{{AD.spend}}",
+         true
+        ],
+        [
+         "Kontribusi setelah ads",
+         "{{AD.after}}",
+         false
+        ],
+        [
+         "Biaya tetap (variasi)",
+         "{{AD.fixed}}",
+         true
+        ]
+       ],
+       "total": [
+        "Hasil operasional",
+        "{{AD.op}}"
+       ]
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "BUKAN PREDIKSI",
+       "text": "Semua skenario mengasumsikan biaya per unit konstan, order valid dan tidak ada retur tambahan. Tabel skenario belum dikurangi biaya tetap atau pajak; ledger di kiri memakai biaya tetap variasi independen."
+      }
+     ]
+    }
+   ],
+   "note": "SIM23 · BUSINESS SIMULATION · contoh independen (DL-007), dihitung adEconomics dan dicek terhadap fixture data master."
+  },
+  {
+   "page": 142,
+   "content_id": "CH10.05",
+   "layout": "T06Q",
+   "layout_name": "Acquisition ceiling",
+   "kicker": "10.05 — SET YOUR ACQUISITION CEILING",
+   "title": "Tentukan batas biaya akuisisi.",
+   "dek": "Break-even ROAS sebelum biaya tetap = harga ÷ kontribusi sebelum ads (satu order satu unit). SIM23: {{AD.price}} ÷ {{AD.before}} = {{AD.beRoas}}. Batas CPA sebelum biaya tetap = {{AD.maxCpa}}. Target laba butuh batas yang lebih ketat.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "acqCeiling",
+       "id": "VIS-CH10-14",
+       "caption": "CASE-A: dari {{CEIL.before}} per order, {{CEIL.need}} harus dipakai untuk biaya tetap dan target laba."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "formulas",
+       "col": "1/8",
+       "items": [
+        [
+         "Batas akuisisi per order",
+         "kontribusi sebelum akuisisi − (target laba + biaya tetap) ÷ target order"
+        ],
+        [
+         "CASE-A",
+         "{{CEIL.before}} − ({{A.target}} + {{A.fixed}}) ÷ {{A.targetUnits}} = {{CEIL.max}}"
+        ]
+       ]
+      },
+      {
+       "type": "ledger",
+       "col": "8/13",
+       "title": "CASE-A · akuisisi {{CEIL.acq30}} per order",
+       "lines": [
+        [
+         "Kontribusi sebelum akuisisi",
+         "{{CEIL.before}}",
+         false
+        ],
+        [
+         "Akuisisi",
+         "{{CEIL.acq30}}",
+         true
+        ],
+        [
+         "Kontribusi per order",
+         "{{CEIL.c30}}",
+         false
+        ]
+       ],
+       "total": [
+        "Laba pada {{A.targetUnits}} order, setelah biaya tetap {{A.fixed}}",
+        "{{CEIL.p30}}"
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/7",
+       "label": "POSITIF, TAPI TARGET LEWAT",
+       "text": "Kontribusi masih positif, tapi target {{A.target|w}} tidak tercapai. Kalau batasnya negatif, rencana tidak layak pada volume dan biaya itu, bahkan tanpa ads. Revisi harga, biaya, target atau volume berdasarkan bukti."
+      },
+      {
+       "type": "module",
+       "col": "7/13",
+       "id": "MOD-01A",
+       "text": "Masukkan kontribusi setelah biaya akuisisi lo dan lihat target unitnya."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Batas akuisisi lo · isi",
+       "cls": "blank tall",
+       "head": [
+        "Kontribusi sebelum akuisisi",
+        "Target laba + biaya tetap",
+        "Target order",
+        "Batas akuisisi",
+        "Akuisisi aktual"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-A: harga {{A.price}}, biaya produk {{A.product}}, biaya non-akuisisi {{CEIL.nonAcq}}. Rumus mengasumsikan semua order dari customer baru dan biaya dialokasikan rata."
+  },
+  {
+   "page": 143,
+   "content_id": "CH10.06",
+   "layout": "T06F",
+   "layout_name": "Funnel diagnosis",
+   "kicker": "10.06 — DIAGNOSE THE FUNNEL WITHOUT GUESSING",
+   "title": "Diagnosis funnel tanpa menebak.",
+   "dek": "Contoh independen: {{FN.imp}} impressions, {{FN.clicks}} klik, {{FN.visits}} visit, {{FN.orders}} order dibayar. Angka ini menggambarkan tahap pengamatan, bukan benchmark.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "funnel",
+       "id": "VIS-CH10-15",
+       "caption": "CTR {{FN.ctr}}, visit per klik {{FN.visitRate}}, order per visit {{FN.conv}}."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Di mana berhentinya, apa yang dicek",
+       "head": [
+        "Pola",
+        "Bisa berkaitan dengan"
+       ],
+       "rows": [
+        [
+         "Klik tanpa visit",
+         "Loading, link, tracking atau definisi event"
+        ],
+        [
+         "Visit tanpa order",
+         "Offer, harga, kecocokan audiens, informasi atau checkout"
+        ],
+        [
+         "Order dengan kontribusi rendah",
+         "Audit biaya"
+        ],
+        [
+         "Penjualan dengan kas rendah",
+         "Settlement, persediaan dan kewajiban"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Satu hipotesis, satu perubahan",
+       "rows": [
+        "Hipotesis",
+        "Perubahan yang diukur",
+        "Baseline",
+        "Data setelah perubahan",
+        "Kondisi lain yang ikut berubah"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "warn",
+         "label": "JANGAN KLAIM SEBAB",
+         "text": "Kalau kondisi berubah bersamaan, jangan klaim kausalitas yang tidak terbukti."
+        },
+        {
+         "type": "boxNavy",
+         "label": "DATA TIDAK LENGKAP",
+         "text": "Status HOLD untuk kesimpulan atau kenaikan budget."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Funnel lo · isi",
+       "cls": "blank tall",
+       "head": [
+        "Periode",
+        "Impressions",
+        "Clicks",
+        "Visits",
+        "Order dibayar",
+        "CTR",
+        "Visit / klik",
+        "Order / visit"
+       ],
+       "rows": [
+        [
+         "Baseline",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Setelah perubahan",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Contoh independen, rasio dihitung engine. Gunakan KIT-04; jangan nilai hasil hanya dari ROAS."
+  },
+  {
+   "page": 144,
+   "content_id": "CH10.06",
+   "layout": "T09R",
+   "layout_name": "Weekly review",
+   "cls": "paper",
+   "kicker": "10.06 — YOUR WEEKLY SALES REVIEW",
+   "title": "Weekly sales review lo.",
+   "dek": "Pakai periode yang konsisten. Jangan samakan hasil mingguan dengan laba bulanan tanpa alokasi yang jelas.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "record",
+       "col": "1/8",
+       "title": "Weekly Sales Review · KIT-04",
+       "fields": [
+        "Periode · channel · versi offer / creative",
+        "Spend · impressions · clicks · visits",
+        "Order dibayar · unit terkirim · customer baru",
+        "Refund · net revenue",
+        "Biaya variabel non-ads",
+        "Kontribusi setelah ads",
+        "Biaya tetap · hasil operasional",
+        "Settlement / kas · stok",
+        "Bottleneck utama",
+        "Bukti / counterevidence",
+        "Tes berikutnya · budget cap · tanggal review"
+       ],
+       "decision": [
+        "GO",
+        "REVISE",
+        "HOLD",
+        "STOP"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "boxNavy",
+         "label": "ROAS TINGGI ≠ NAIKKAN SPEND",
+         "text": "Kenaikan spend butuh evaluasi demand, kontribusi, kas, stok, kapasitas dan risiko. Tidak otomatis karena ROAS tinggi."
+        },
+        {
+         "type": "pull",
+         "text": "Marketing yang baik menghasilkan transaksi yang bisa dipenuhi dan kontribusi yang terukur."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "decisions",
+       "col": "1/13",
+       "items": [
+        [
+         "GO",
+         "Lanjut eksperimen dalam batas yang sudah dinilai",
+         "Ulangi creative B dengan cap yang sama satu minggu lagi."
+        ],
+        [
+         "REVISE",
+         "Perbaiki hipotesis, offer, biaya atau proses",
+         "Ganti CTA, perbaiki info ukuran."
+        ],
+        [
+         "HOLD",
+         "Data atau kesiapan belum cukup",
+         "Tracking order belum cocok dengan transaksi."
+        ],
+        [
+         "STOP",
+         "Batas risiko terlampaui atau model tidak layak",
+         "Kontribusi setelah ads negatif tiga minggu."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Riwayat review · isi, jangan ditimpa",
+       "cls": "blank",
+       "head": [
+        "Minggu",
+        "Spend",
+        "Order dibayar",
+        "Kontribusi setelah ads",
+        "Kas",
+        "Keputusan"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "next",
+       "col": "1/13",
+       "text": "Part V: tumbuhkan laba lewat retensi, keputusan restock dan scaling yang dihitung."
+      }
+     ]
+    }
+   ],
+   "note": "Output Part IV: offer sheet, Launch Report, channel plan, creative brief, budget cap dan weekly sales review."
+  }
+ ],
+ "sources": [],
+ "corrections": [
+  {
+   "id": "COR-CH10-01",
+   "page": 129,
+   "ref": "XC-15",
+   "change": "Halaman 129 dijadikan opener; uraian marketplace / DTC / social commerce dipindah ke kartu hlm. 130."
+  },
+  {
+   "id": "COR-CH10-02",
+   "page": "130, 134",
+   "ref": "Bahasa",
+   "change": "Header tabel berbahasa Inggris (Cost to inspect, Operational question, Pillar, Metric to observe) diterjemahkan; istilah bisnis Inggris dipertahankan."
+  },
+  {
+   "id": "COR-CH10-03",
+   "page": "131, 139, 141, 142",
+   "ref": "DL-007 · Engine CALC-1.1.0 adEconomics",
+   "change": "Channel economics, budget cap, SIM23 (ROAS 5,97x, CPA 33.333,33, kontribusi setelah ads 535.000, −65.000 setelah biaya tetap variasi) dan batas akuisisi CASE-A (10.227,27; laba 1.260.000 pada akuisisi 30.000) dihitung engine dan dicek terhadap fixture. SIM23 tetap contoh independen (DL-007)."
+  },
+  {
+   "id": "COR-CH10-04",
+   "page": 141,
+   "ref": "Konsistensi format",
+   "change": "ROAS ditulis dua desimal untuk semua baris (0,00x untuk nol order, bukan 0x); CPA nol order N/A."
+  },
+  {
+   "id": "COR-CH10-05",
+   "page": "139, 141",
+   "ref": "Editorial notes VIS-CH10-11/13",
+   "change": "Bar skenario 0/5/15/25 order dipindah ke hlm. 139 (budget cap, skenario nol order); waterfall SIM23 tetap di hlm. 141. Keduanya diagram vektor original dari engine."
+  },
+  {
+   "id": "COR-CH10-06",
+   "page": "132, 142, 143",
+   "ref": "Editorial notes VIS-CH10-04/14/15",
+   "change": "Sistem enam tahap (non-linear), batas akuisisi CASE-A dan funnel contoh dibuat sebagai diagram vektor original; tanpa benchmark atau tampilan platform."
+  },
+  {
+   "id": "COR-CH10-07",
+   "page": 142,
+   "ref": "XC-14 / brief §17",
+   "change": "Halaman 142 jadi mount Income Planner (MOD-01A, P0). Kalkulator marketing economics SIM23, funnel diagnostic, creative log dan channel comparison interaktif tidak dibuat (di luar P0, butuh persetujuan); versi manual ada di halaman."
+  },
+  {
+   "id": "COR-CH10-08",
+   "page": 129,
+   "ref": "X9",
+   "change": "Opener memakai ulang PH07_card_checkout (CC0) karena pencarian foto baru terkena batas API; foto final menunggu X9."
+  }
+ ]
+}

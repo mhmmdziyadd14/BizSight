@@ -362,6 +362,122 @@
                         </template>
                     </div>
                     @endforeach
+
+                    <!-- Playbook Mobile App (PWA) Section -->
+                    <h3 class="text-[11px] font-black text-orange-500 uppercase tracking-widest border-b border-gray-100 dark:border-white/5 pb-1.5 pt-2">Playbook Mobile App (PWA)</h3>
+
+                    <!-- PWA Full App (PWA_2027) -->
+                    <div class="bg-gray-50 dark:bg-navy-950 p-3 rounded-xl border border-gray-100 dark:border-white/5">
+                        <input type="hidden" name="playbook[pwa_2027]" :value="selectedUser.playbook ? selectedUser.playbook.pwa_2027 : 'none'">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-extrabold text-navy dark:text-white leading-tight">Interactive Playbook (Full App)</div>
+                                <div class="text-[9px] font-medium text-gray-400 dark:text-gray-500">/playbook · 13 bab + PDF · Permanen</div>
+                            </div>
+                            <template x-if="selectedUser.playbook && selectedUser.playbook.pwa_2027 === 'active'">
+                                <span class="text-[9px] font-black text-green-600 dark:text-green-400 bg-green-500/10 px-2 py-0.5 rounded-md uppercase tracking-wider border border-green-500/20">LIFETIME</span>
+                            </template>
+                            <template x-if="!selectedUser.playbook || selectedUser.playbook.pwa_2027 !== 'active'">
+                                <span class="text-[9px] font-black text-gray-400 dark:text-gray-500 bg-gray-200/60 dark:bg-white/5 px-2 py-0.5 rounded-md uppercase tracking-wider">NONAKTIF</span>
+                            </template>
+                        </div>
+                        <div class="access-mode-group" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+                            <button type="button"
+                                    @click="if(selectedUser.playbook) selectedUser.playbook.pwa_2027 = 'none'"
+                                    :class="(!selectedUser.playbook || selectedUser.playbook.pwa_2027 !== 'active') ? 'is-none' : ''"
+                                    class="access-mode-btn">
+                                Nonaktif
+                            </button>
+                            <button type="button"
+                                    @click="if(selectedUser.playbook) selectedUser.playbook.pwa_2027 = 'active'"
+                                    :class="(selectedUser.playbook && selectedUser.playbook.pwa_2027 === 'active') ? 'is-lifetime' : ''"
+                                    class="access-mode-btn">
+                                Aktif (Lifetime)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Playbook 7-Day Beta (BETA7) -->
+                    <div class="bg-gray-50 dark:bg-navy-950 p-3 rounded-xl border border-gray-100 dark:border-white/5">
+                        <input type="hidden" name="playbook[beta7]" :value="selectedUser.playbook ? selectedUser.playbook.beta7 : 'keep'">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-extrabold text-navy dark:text-white leading-tight">Playbook 7-Day Beta (Trial)</div>
+                                <div class="text-[9px] font-medium text-gray-400 dark:text-gray-500">/playbook-beta · 7 hari WIB · 1x/akun</div>
+                            </div>
+                            <template x-if="selectedUser.playbook && selectedUser.playbook.beta7_state === 'active'">
+                                <span class="text-[9px] font-black text-purple-600 dark:text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded-md uppercase tracking-wider border border-purple-500/20">AKTIF</span>
+                            </template>
+                            <template x-if="selectedUser.playbook && selectedUser.playbook.beta7_state === 'scheduled'">
+                                <span class="text-[9px] font-black text-orange-500 bg-orange-500/10 px-2 py-0.5 rounded-md uppercase tracking-wider border border-orange-500/20">TERJADWAL</span>
+                            </template>
+                            <template x-if="selectedUser.playbook && selectedUser.playbook.beta7_state === 'expired'">
+                                <span class="text-[9px] font-black text-red-500 bg-red-500/10 px-2 py-0.5 rounded-md uppercase tracking-wider border border-red-500/20">EXPIRED</span>
+                            </template>
+                            <template x-if="selectedUser.playbook && selectedUser.playbook.beta7_state === 'revoked'">
+                                <span class="text-[9px] font-black text-gray-400 bg-gray-200/60 dark:bg-white/5 px-2 py-0.5 rounded-md uppercase tracking-wider">DICABUT</span>
+                            </template>
+                            <template x-if="!selectedUser.playbook || selectedUser.playbook.beta7_state === 'none'">
+                                <span class="text-[9px] font-black text-gray-400 dark:text-gray-500 bg-gray-200/60 dark:bg-white/5 px-2 py-0.5 rounded-md uppercase tracking-wider">NONAKTIF</span>
+                            </template>
+                        </div>
+
+                        <!-- Never activated before: allow 1x activation -->
+                        <template x-if="selectedUser.playbook && !selectedUser.playbook.beta7_exists">
+                            <div>
+                                <div class="access-mode-group" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+                                    <button type="button"
+                                            @click="selectedUser.playbook.beta7 = 'keep'"
+                                            :class="selectedUser.playbook.beta7 !== 'active' ? 'is-none' : ''"
+                                            class="access-mode-btn">
+                                        Nonaktif
+                                    </button>
+                                    <button type="button"
+                                            @click="selectedUser.playbook.beta7 = 'active'"
+                                            :class="selectedUser.playbook.beta7 === 'active' ? 'is-trial' : ''"
+                                            class="access-mode-btn">
+                                        Aktifkan 7 Hari
+                                    </button>
+                                </div>
+                                <div x-show="selectedUser.playbook.beta7 === 'active'" class="mt-2.5" x-transition>
+                                    <label class="block text-[9px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1 ml-1">Tanggal Mulai Hari ke-1 (WIB)</label>
+                                    <input type="date" name="playbook[beta7_date]" x-model="selectedUser.playbook.beta7_date"
+                                           class="w-full bg-white dark:bg-navy-900 border border-gray-200 dark:border-white/10 rounded-xl px-3 py-1.5 text-xs font-semibold text-navy dark:text-white focus:border-orange-500 focus:ring-0 transition-all">
+                                    <p class="text-[9px] text-gray-400 mt-1 ml-1">Berakhir 23.59 WIB hari ke-7 (mode export-only sesudahnya).</p>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- Currently active or scheduled: allow keep or revoke -->
+                        <template x-if="selectedUser.playbook && (selectedUser.playbook.beta7_state === 'active' || selectedUser.playbook.beta7_state === 'scheduled')">
+                            <div class="mt-2">
+                                <p class="text-[10px] font-bold text-gray-500 dark:text-gray-400 mb-1.5">
+                                    Periode: <span class="text-navy dark:text-white" x-text="selectedUser.playbook.beta7_date"></span> s/d <span class="text-navy dark:text-white" x-text="selectedUser.playbook.beta7_last_day"></span> (23.59 WIB)
+                                </p>
+                                <div class="access-mode-group" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+                                    <button type="button"
+                                            @click="selectedUser.playbook.beta7 = 'keep'"
+                                            :class="selectedUser.playbook.beta7 !== 'revoked' ? 'is-lifetime' : ''"
+                                            class="access-mode-btn">
+                                        Pertahankan
+                                    </button>
+                                    <button type="button"
+                                            @click="selectedUser.playbook.beta7 = 'revoked'"
+                                            :class="selectedUser.playbook.beta7 === 'revoked' ? 'is-none' : ''"
+                                            class="access-mode-btn">
+                                        Cabut Akses
+                                    </button>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- Expired or revoked: 1x per account rule -->
+                        <template x-if="selectedUser.playbook && selectedUser.playbook.beta7_exists && selectedUser.playbook.beta7_state !== 'active' && selectedUser.playbook.beta7_state !== 'scheduled'">
+                            <p class="text-[10px] font-medium text-gray-400 mt-2">
+                                Riwayat beta: <span x-text="selectedUser.playbook.beta7_date"></span> s/d <span x-text="selectedUser.playbook.beta7_last_day"></span>. Tidak bisa diperpanjang (aturan 1x per akun).
+                            </p>
+                        </template>
+                    </div>
                 </div>
             </div>
         </form>

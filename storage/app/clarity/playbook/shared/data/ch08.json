@@ -1,0 +1,1398 @@
+{
+ "schema": "CLARITY-CONTENT-1.0",
+ "version": "CH08-V01.0",
+ "status": "BATCH B3 PROOF — editorial production from manuscript V01 with logged corrections (pp. 106–116 translated per DL-018); not approved for publication",
+ "data_ref": "04_INCOME_SIMULATIONS/06_INCOME_SIMULATION_MASTER_DATA_V01.json",
+ "formula_ref": "04_INCOME_SIMULATIONS/engine/clarity-calc.mjs",
+ "derived_from": "03_MASTER_CONTENT/PART_III/CH08/23_CH08_BUSINESS_READINESS_RISK_MANUSCRIPT_V01.md",
+ "chapter": {
+  "id": "CH08",
+  "number": "08",
+  "part": "III",
+  "title": "Business Readiness & Risk",
+  "title_id": "Kesiapan Bisnis & Risiko",
+  "framework": [
+   "CF05"
+  ],
+  "stage": "VALIDATE",
+  "paths": [
+   "A",
+   "B",
+   "C"
+  ],
+  "page_range": [
+   105,
+   116
+  ],
+  "customer_question": "Siap dibuat, tapi siapkah bisnisnya menanggung risikonya?",
+  "output": "Readiness matrix, tiga skenario, risk register, batas rugi, test quantity dan Decision Memo",
+  "kit": "KIT-03 · KIT-04 · DE opsional",
+  "next": {
+   "id": "CH09",
+   "title": "Getting Your First Customers",
+   "page": 117
+  }
+ },
+ "sections": [
+  {
+   "content_id": "CH08.01",
+   "title": "Readiness matrix: produk, demand, ekonomi, kas dan kapasitas",
+   "short": "Readiness",
+   "pages": [
+    105,
+    106
+   ]
+  },
+  {
+   "content_id": "CH08.02",
+   "title": "Konservatif, base, upside: sell-through, stok dan kas",
+   "short": "Tiga skenario",
+   "pages": [
+    107,
+    108,
+    109
+   ]
+  },
+  {
+   "content_id": "CH08.03",
+   "title": "Risk register, batas rugi dan mitigasi",
+   "short": "Risiko & batas rugi",
+   "pages": [
+    110,
+    111
+   ]
+  },
+  {
+   "content_id": "CH08.04",
+   "title": "Test quantity, reserve dan kesiapan fulfillment",
+   "short": "Batch uji & fulfillment",
+   "pages": [
+    112,
+    113
+   ]
+  },
+  {
+   "content_id": "CH08.05",
+   "title": "Keputusan, bukti dan tanggal review",
+   "short": "Keputusan",
+   "pages": [
+    114,
+    115,
+    116
+   ]
+  }
+ ],
+ "modules": [],
+ "pages": [
+  {
+   "page": 105,
+   "content_id": "CH08.01",
+   "layout": "T01",
+   "layout_name": "Chapter opener",
+   "opener": {
+    "photo": {
+     "asset": "PH15_clipboard",
+     "caption": "Foto ilustratif (CC0). Bukan dokumen keputusan nyata."
+    },
+    "headline": "Siap dibuat belum tentu siap dijual.",
+    "intro": [
+     "Sample sudah bagus, vendor siap, harga sudah ditentukan. Apakah itu cukup untuk membayar DP produksi? Belum tentu.",
+     "Keputusan harus menyebut tindakan yang sedang diperiksa. GO untuk interview tidak sama dengan GO untuk sample atau batch 100 unit."
+    ],
+    "pull": "Jangan lompati persyaratan kritis."
+   },
+   "lower": {
+    "left": [
+     {
+      "type": "outputs",
+      "title": "Empat pertanyaan kesiapan",
+      "items": [
+       "Apakah produk sesuai kebutuhan?",
+       "Apakah demand punya bukti?",
+       "Apakah kontribusi dan kas mendukung tindakan ini?",
+       "Apakah operasi mampu memenuhi pesanan?"
+      ]
+     },
+     {
+      "type": "outputs",
+      "title": "Bawa dari CH03–CH07",
+      "items": [
+       "Product direction, sample/spec, quote, cost sheet",
+       "Target unit, cash forecast, demand log"
+      ]
+     }
+    ],
+    "right": [
+     {
+      "type": "toc"
+     },
+     {
+      "type": "outputs",
+      "title": "Output bab",
+      "items": [
+       "Readiness matrix dan tiga skenario (KIT-03)",
+       "Risk register, batas rugi, test quantity",
+       "Decision Memo untuk CH09"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "page": 106,
+   "content_id": "CH08.01",
+   "layout": "T10R",
+   "layout_name": "Readiness matrix",
+   "kicker": "08.01 — THE READINESS MATRIX",
+   "title": "Lima dimensi, satu status per dimensi.",
+   "dek": "Kalau salah satu output berubah, buka lagi evaluasi yang terdampak. Jangan menunggu semua risiko hilang; pilih tindakan terbatas yang sesuai bukti dan kemampuan.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "cls": "tall",
+       "head": [
+        "Dimensi",
+        "Bukti yang dibutuhkan",
+        "Status",
+        "Aksi / owner"
+       ],
+       "rows": [
+        [
+         "Produk",
+         "Scope, spec, sample yang sudah disetujui (sesuai kebutuhan)",
+         "",
+         ""
+        ],
+        [
+         "Demand",
+         "Bukti customer dan transaksi/uji yang relevan",
+         "",
+         ""
+        ],
+        [
+         "Ekonomi",
+         "Quote terbaru, kontribusi, biaya tetap, skenario",
+         "",
+         ""
+        ],
+        [
+         "Kas",
+         "Forecast bertanggal, kewajiban dan reserve",
+         "",
+         ""
+        ],
+        [
+         "Kapasitas",
+         "Vendor, QC, fulfillment dan timeline",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "defs",
+       "col": "1/13",
+       "items": [
+        [
+         "PASS",
+         "Memenuhi",
+         "Kondisi terdokumentasi terpenuhi."
+        ],
+        [
+         "REVISE",
+         "Perlu diubah",
+         "Ada yang harus diganti dulu."
+        ],
+        [
+         "HOLD",
+         "Tertahan",
+         "Bukti atau prasyarat belum ada."
+        ],
+        [
+         "STOP",
+         "Berhenti",
+         "Usulan saat ini tidak layak."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/7",
+       "label": "KOSONG BUKAN PASS",
+       "text": "Informasi yang hilang bukan PASS. N/A hanya dengan alasan. Kegagalan keselamatan/kualitas kritis, ketidakmampuan memenuhi pesanan, atau cash gap yang belum selesai memblokir GO untuk komitmen terkait."
+      },
+      {
+       "type": "stack",
+       "col": "7/13",
+       "blocks": [
+        {
+         "type": "p",
+         "texts": [
+          "Kelengkapan bukan skor persetujuan. Untuk reseller, spesifikasi supplier dan kriteria penerimaan bisa menggantikan techpack original bila relevan."
+         ]
+        },
+        {
+         "type": "warn",
+         "label": "TIDAK ADA ANGKA MINIMUM UNIVERSAL",
+         "text": "Kekuatan bukti harus sebanding dengan scope dan risikonya. Tidak ada jumlah interview atau penjualan minimum yang berlaku untuk semua."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Contoh ilustratif · CASE-B, dua dimensi dari CH07",
+       "head": [
+        "Dimensi",
+        "Bukti di contoh",
+        "Status",
+        "Aksi"
+       ],
+       "rows": [
+        [
+         "Ekonomi",
+         "Kontribusi {{B.contribution}}, laba setelah setup {{B.base.afterSetup}} pada 60 unit",
+         "PASS untuk scope evaluasi",
+         "Perbarui quote sebelum komitmen"
+        ],
+        [
+         "Kas",
+         "Saldo terendah {{B.minCash}}, reserve contoh {{R.reserve|w}}",
+         "HOLD untuk DP bulk",
+         "Negosiasi termin atau quantity (hlm. 114)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Format lengkap di KIT-03. Status ditulis sebagai teks, bukan skor atau gauge."
+  },
+  {
+   "page": 107,
+   "content_id": "CH08.02",
+   "layout": "T06S",
+   "layout_name": "SIM20 scenarios",
+   "kicker": "08.02 — SIM20: BUILD THREE POSSIBLE FUTURES",
+   "title": "Bangun tiga kemungkinan.",
+   "dek": "CASE-B: {{B.qty}} unit dibuat, harga {{B.price}}, biaya produk {{B.product}}, biaya jual {{B.selling}}, kontribusi {{B.contribution}}, biaya tetap {{B.fixed|w}}, setup {{B.setup|w}}. Konservatif, base, upside: bukan probabilitas atau forecast.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "head": [
+        "Terjual",
+        "{{B.cons.sold}}",
+        "{{B.base.sold}}",
+        "{{B.up.sold}}"
+       ],
+       "rows": [
+        [
+         "Pendapatan",
+         "{{B.cons.revenue}}",
+         "{{B.base.revenue}}",
+         "{{B.up.revenue}}"
+        ],
+        [
+         "COGS",
+         "{{B.cons.cogs}}",
+         "{{B.base.cogs}}",
+         "{{B.up.cogs}}"
+        ],
+        [
+         "Biaya jual",
+         "{{B.cons.sellCost}}",
+         "{{B.base.sellCost}}",
+         "{{B.up.sellCost}}"
+        ],
+        [
+         "Laba operasional",
+         "{{B.cons.profit}}",
+         "{{B.base.profit}}",
+         "{{B.up.profit}}"
+        ],
+        [
+         "Setelah development",
+         "{{B.cons.afterSetup}}",
+         "{{B.base.afterSetup}}",
+         "{{B.up.afterSetup}}"
+        ],
+        [
+         "Sisa unit",
+         "{{B.cons.unsold}}",
+         "{{B.base.unsold}}",
+         "{{B.up.unsold}}"
+        ],
+        [
+         "Nilai stok (biaya)",
+         "{{B.cons.stock}}",
+         "{{B.base.stock}}",
+         "{{B.up.stock}}"
+        ],
+        [
+         "Kas akhir*",
+         "{{B.cons.cash}}",
+         "{{B.base.cash}}",
+         "{{B.up.cash}}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "boxLine",
+       "col": "1/7",
+       "label": "* KAS AKHIR",
+       "text": "Semua penerimaan dan biaya selesai dalam periode, tanpa transaksi lain. Kas akhir upside hanya tercapai kalau ada pendanaan atau perubahan jadwal saat kas awal tidak cukup (hlm. 108)."
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "BUKAN DARI KAS AKHIR",
+       "text": "Tidak ada skenario yang boleh disebut feasible hanya dari kas akhirnya."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/8",
+       "title": "Skenario lo · isi",
+       "cls": "blank",
+       "head": [
+        "",
+        "Konservatif",
+        "Base",
+        "Upside"
+       ],
+       "rows": [
+        [
+         "Terjual",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Laba operasional",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Setelah setup",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Stok tersisa",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Saldo terendah",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Kas akhir",
+         "",
+         "",
+         ""
+        ]
+       ]
+      },
+      {
+       "type": "action",
+       "col": "8/13",
+       "text": "Isi tabel ini untuk produk lo dengan tiga angka terjual yang masuk akal dari bukti demand, bukan dari target."
+      }
+     ]
+    }
+   ],
+   "note": "SIM20 · BUSINESS SIMULATION · CASE-B fiktif. Semua angka dari data master, dicek ulang oleh engine."
+  },
+  {
+   "page": 108,
+   "content_id": "CH08.02",
+   "layout": "T06G",
+   "layout_name": "Upside cash gap",
+   "kicker": "08.02 — THE UPSIDE CAN CREATE A CASH GAP",
+   "title": "Upside juga bisa bikin cash gap.",
+   "dek": "Timing CASE-B yang sama untuk ketiga skenario: development dan barang dibayar dulu, semua biaya jual dibayar sebelum settlement, biaya tetap setelah settlement. Saldo terendah = {{T10.b2}} − terjual × {{B.selling}}.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "scenarioGap",
+       "id": "VIS-CH08-108",
+       "caption": "Makin banyak terjual, makin besar biaya jual yang dibayar di depan dalam model ini."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "cls": "tight",
+       "head": [
+        "Skenario",
+        "Saldo terendah",
+        "Gap terhadap nol",
+        "Gap terhadap reserve {{R.reserve|w}}"
+       ],
+       "rows": [
+        [
+         "Konservatif · {{B.cons.sold}}",
+         "{{S20.cons.min}}",
+         "{{S20.cons.fgap}}",
+         "{{S20.cons.rgap}}"
+        ],
+        [
+         "Base · {{B.base.sold}}",
+         "{{S20.base.min}}",
+         "{{S20.base.fgap}}",
+         "{{S20.base.rgap}}"
+        ],
+        [
+         "Upside · {{B.up.sold}}",
+         "{{S20.up.min}}",
+         "{{S20.up.fgap}}",
+         "{{S20.up.rgap}}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/7",
+       "label": "LABA POSITIF, TETAP TIDAK BISA JALAN",
+       "text": "Tanpa pendanaan tambahan atau jadwal baru, upside tidak bisa dijalankan seperti dimodelkan, walaupun laba akhirnya positif. Evaluasi dua sisi: demand lemah dan tekanan kas saat demand tinggi."
+      },
+      {
+       "type": "stack",
+       "col": "7/13",
+       "blocks": [
+        {
+         "type": "warn",
+         "label": "FEE DIPOTONG?",
+         "text": "Fee asli bisa dipotong dari settlement. Modelkan jadwal yang sebenarnya."
+        },
+        {
+         "type": "action",
+         "text": "Jalankan skenario produk lo dengan settlement telat, biaya naik atau retur. Jangan beri probabilitas tanpa bukti."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "SIM20 · saldo per skenario dihitung cashLedger (CALC-1.1.0); kas akhir cocok dengan data master. Reserve {{R.reserve|w}} ilustratif."
+  },
+  {
+   "page": 109,
+   "content_id": "CH08.02",
+   "layout": "T06X",
+   "layout_name": "Inventory exposure",
+   "kicker": "08.02 — INVENTORY IS EXPOSURE, NOT A GUARANTEED LOSS",
+   "title": "Stok adalah eksposur, belum tentu rugi.",
+   "dek": "Konservatif menyisakan {{B.cons.unsold}} unit senilai {{B.cons.stock|w}} (biaya). Itu persediaan, bukan otomatis kerugian yang terealisasi; tapi kas terikat dan pemulihannya bergantung pada demand dan kondisi barang.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "bars",
+       "col": "1/7",
+       "title": "Stok tersisa (nilai biaya)",
+       "items": [
+        {
+         "label": "Konservatif · {{B.cons.unsold}} unit",
+         "token": "B.cons.stock",
+         "hi": true
+        },
+        {
+         "label": "Base · {{B.base.unsold}} unit",
+         "token": "B.base.stock"
+        },
+        {
+         "label": "Upside · {{B.up.unsold}} unit",
+         "token": "B.up.stock"
+        }
+       ],
+       "caption": "Nilai biaya, bukan harga jual atau uang tunai."
+      },
+      {
+       "type": "ledger",
+       "col": "7/13",
+       "title": "Ilustrasi: tidak ada yang terjual",
+       "lines": [
+        [
+         "Kas setelah setup, barang, biaya tetap",
+         "{{S20.zero.cash}}",
+         false
+        ],
+        [
+         "Rugi periode (setelah setup)",
+         "{{S20.zero.loss}}",
+         false
+        ],
+        [
+         "Stok {{B.qty}} unit (biaya)",
+         "{{B.stockCost}}",
+         false
+        ]
+       ],
+       "total": [
+        "Rugi kumulatif kalau stok tidak bisa dipulihkan",
+        "{{S20.zero.writeDown}}"
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "boxLine",
+       "col": "1/7",
+       "label": "TIGA HAL YANG BERBEDA",
+       "text": "Bedakan rugi skenario, kas yang sudah dikomitmenkan, dan potensi penurunan nilai stok. Write-down penuh di atas adalah ilustrasi terburuk, bukan forecast."
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "MARGIN TINGGI BUKAN PENGGANTI",
+       "text": "Margin tinggi tidak menggantikan timeline kas atau review stok. Pakai skenario rugi maksimum dengan nilai sisa dan refund yang masuk akal, bukan persentase asal."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "action",
+       "col": "1/13",
+       "text": "Bandingkan tiga skenario lo dengan enam angka: kontribusi, laba operasional, hasil setelah setup, stok, saldo terendah dan kas akhir."
+      }
+     ]
+    }
+   ],
+   "note": "Model sederhana: tanpa penjualan, tidak ada biaya jual variabel. Konsep valuasi persediaan [SRC-CH08-01]."
+  },
+  {
+   "page": 110,
+   "content_id": "CH08.03",
+   "layout": "T10K",
+   "layout_name": "Risk register",
+   "kicker": "08.03 — BUILD A RISK REGISTER",
+   "title": "Risiko itu kejadian spesifik, bukan perasaan.",
+   "dek": "Tulis penyebab, kejadian, dampak, bukti, mitigasi, owner dan tanggal review. Prioritaskan berdasarkan keparahan dan kemungkinan dari bukti yang ada. Unknown tidak sama dengan rendah.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Contoh fiktif",
+       "head": [
+        "Risiko / kejadian",
+        "Bukti",
+        "Dampak",
+        "Mitigasi",
+        "Owner / pemicu"
+       ],
+       "rows": [
+        [
+         "Vendor telat",
+         "Lead time belum dikonfirmasi",
+         "Launch mundur",
+         "Konfirmasi jadwal, buffer, alternatif",
+         ""
+        ],
+        [
+         "Demand lemah",
+         "Baru waitlist",
+         "Eksposur stok",
+         "Batch terbatas, tidak beli banyak",
+         ""
+        ],
+        [
+         "Defect",
+         "Ada isu di sample",
+         "Rework / retur",
+         "Revisi, pilot / QC",
+         ""
+        ],
+        [
+         "Settlement telat",
+         "Jadwal belum diverifikasi",
+         "Funding gap",
+         "Reserve, negosiasi tanggal",
+         ""
+        ],
+        [
+         "Biaya naik",
+         "Quote kedaluwarsa",
+         "Kontribusi turun",
+         "Perbarui quote / harga",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Risk register lo · isi",
+       "cls": "blank tall",
+       "head": [
+        "Risiko / kejadian",
+        "Bukti",
+        "Dampak",
+        "Mitigasi",
+        "Owner / pemicu"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "boxLine",
+       "col": "1/7",
+       "label": "RENDAH / SEDANG / TINGGI",
+       "text": "Rating kualitatif adalah penilaian kerja, bukan probabilitas statistik."
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "KESELAMATAN & HUKUM",
+       "text": "Isu keselamatan dan kepatuhan hukum perlu verifikasi pihak yang kompeten. Jangan ditukar dengan skor penjualan yang tinggi."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "pull",
+       "col": "1/13",
+       "text": "Unknown bukan rendah."
+      }
+     ]
+    }
+   ],
+   "note": "Contoh risiko fiktif. Format lengkap di KIT-03/KIT-04."
+  },
+  {
+   "page": 111,
+   "content_id": "CH08.03",
+   "layout": "T06Z",
+   "layout_name": "Loss boundary",
+   "kicker": "08.03 — DEFINE THE LOSS YOU CAN ACCEPT",
+   "title": "Tentukan rugi yang sanggup lo tanggung.",
+   "dek": "Budget eksperimen dan batas rugi itu dua hal. Budget adalah kas yang boleh dipakai untuk satu scope; rugi adalah penurunan ekonomi yang mungkin terjadi setelah pemulihan yang realistis.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "ledger",
+       "col": "1/7",
+       "title": "CASE-A uji {{A.qty}} unit · tidak ada penjualan",
+       "lines": [
+        [
+         "Barang",
+         "{{A.stockCost}}",
+         true
+        ],
+        [
+         "Biaya tetap",
+         "{{A.fixed}}",
+         true
+        ],
+        [
+         "Biaya jual variabel (model sederhana)",
+         "Rp0",
+         false
+        ],
+        [
+         "Rugi periode",
+         "{{A.fixed}}",
+         false
+        ],
+        [
+         "Stok {{A.qty}} unit (biaya)",
+         "{{A.stockCost}}",
+         false
+        ]
+       ],
+       "total": [
+        "Kas tersisa",
+        "{{S21.zero.cash}}"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "7/13",
+       "blocks": [
+        {
+         "type": "boxNavy",
+         "label": "KALAU BARANG TIDAK BISA DIPULIHKAN",
+         "text": "Rugi kumulatif ilustratif {{S21.zero.writeDown}} sebelum pengeluaran lain."
+        },
+        {
+         "type": "warn",
+         "label": "RESERVE BUKAN BUDGET RUGI",
+         "text": "Iklan nyata bisa tetap terpakai walau tidak ada penjualan. Catat sebagai biaya aktual tersendiri, bukan hanya biaya akuisisi per unit."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/13",
+       "title": "Batas rugi",
+       "rows": [
+        "Pengeluaran yang sudah dikomitmenkan",
+        "Biaya yang tidak bisa kembali",
+        "Pemulihan stok konservatif",
+        "Eksposur refund / defect",
+        "Kemungkinan rugi",
+        "Rugi yang bisa diterima",
+        "Pemicu stop",
+        "Tanggal review"
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "action",
+       "col": "1/13",
+       "text": "Kalau kemungkinan rugi melebihi batas, revisi scope atau stop. Kalau estimasinya belum diketahui, HOLD komitmen yang mengikat sampai ada bukti."
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-A fiktif, model sederhana. Alokasi CASE-A: lihat hlm. 93."
+  },
+  {
+   "page": 112,
+   "content_id": "CH08.04",
+   "layout": "T06C",
+   "layout_name": "SIM21 batch cap",
+   "kicker": "08.04 — SIM21: SIZE YOUR TEST BATCH",
+   "title": "Ukur batch uji dari kas, bukan dari MOQ.",
+   "dek": "Ilustrasi batas berbasis kas untuk CASE-A. Alokasi konservatif: seluruh budget biaya jual dicadangkan di depan dan tidak ada penerimaan baru. Bukan forecast.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "chain",
+       "col": "1/13",
+       "items": [
+        {
+         "label": "Kas bebas",
+         "token": "A.capital",
+         "sub": "− biaya tetap {{A.fixed}} − reserve {{S21.reserve}}"
+        },
+        {
+         "label": "Tersedia",
+         "token": "S21.avail"
+        },
+        {
+         "label": "Kas per unit",
+         "token": "S21.perUnit",
+         "sub": "barang {{A.product}} + biaya jual {{A.selling}}"
+        },
+        {
+         "label": "Batas batch",
+         "value": "{{S21.cap}} unit",
+         "hi": true
+        }
+       ],
+       "caption": "Pembulatan ke bawah: {{S21.avail}} ÷ {{S21.perUnit}} = {{S21.cap}} unit."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "formulas",
+       "col": "1/13",
+       "items": [
+        [
+         "Batas batch (umum)",
+         "maks(0, bulat ke bawah((kas bebas − setup − kewajiban tetap − reserve − biaya lain yang direncanakan) ÷ (barang per unit + biaya jual yang dicadangkan per unit)))"
+        ]
+       ],
+       "caption": "Pembagi harus positif. Jangan menghitung kewajiban yang sudah ada dua kali. Jadwal pembayaran yang berbeda butuh forecast bertanggal, bukan rumus sederhana ini."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Test quantity",
+       "rows": [
+        "Batas kas",
+        "Scope uji demand",
+        "Batas fulfillment",
+        "Batas rugi",
+        "MOQ vendor",
+        "Quantity yang dipilih",
+        "Bukti"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "warn",
+         "label": "MOQ LEBIH BESAR?",
+         "text": "Kalau MOQ vendor melebihi batas, negosiasi atau HOLD. Jangan bulatkan ke atas."
+        },
+        {
+         "type": "action",
+         "text": "Ambil angka terkecil dari batas kas, demand, fulfillment dan rugi. Batch kecil tetap butuh kesiapan kualitas dan fulfillment."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "pull",
+       "col": "1/13",
+       "text": "Quantity terkecil yang lolos semua batas adalah quantity yang aman diuji."
+      }
+     ]
+    }
+   ],
+   "note": "SIM21 · dihitung fungsi batchCap engine (CALC-1.1.0): {{S21.cap}} unit = batch CASE-A."
+  },
+  {
+   "page": 113,
+   "content_id": "CH08.04",
+   "layout": "T09F",
+   "layout_name": "Fulfillment readiness",
+   "kicker": "08.04 — CAN YOU FULFILL WHAT YOU SELL?",
+   "title": "Bisakah lo memenuhi yang lo jual?",
+   "dek": "Uji stok dan komitmen: stok layak pakai, pesanan yang sudah terikat, incoming yang terkonfirmasi sebelum tanggal janji, lead time, waktu QC, kapasitas packing, customer support, penanganan refund dan defect.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "nodes",
+       "col": "1/13",
+       "title": "Jalur pesanan",
+       "items": [
+        [
+         "01",
+         "Stok layak jual"
+        ],
+        [
+         "02",
+         "Order masuk"
+        ],
+        [
+         "03",
+         "Packing"
+        ],
+        [
+         "04",
+         "Kirim"
+        ],
+        [
+         "05",
+         "Diterima"
+        ],
+        [
+         "06",
+         "Komplain / retur"
+        ]
+       ],
+       "caption": "Unit yang sedang quarantine atau rejected tidak boleh dijual."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "list",
+       "col": "1/7",
+       "style": "boxchk",
+       "title": "Checklist kesiapan",
+       "items": [
+        "Quantity per SKU sudah direkonsiliasi",
+        "Bukti sample / kualitas",
+        "Cost sheet terbaru",
+        "Listing menjelaskan status barang dengan akurat",
+        "Checkout sudah dites",
+        "Janji pengiriman masuk akal",
+        "Cash floor dan batas rugi sudah dicek",
+        "Owner komplain sudah ditunjuk"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "7/13",
+       "blocks": [
+        {
+         "type": "warn",
+         "label": "PRE-ORDER",
+         "text": "Ketentuan pengiriman dan pembatalan harus disampaikan. Kalau kemampuan memenuhi pesanan belum jelas, pakai riset tanpa pembayaran."
+        },
+        {
+         "type": "boxLine",
+         "label": "BISNIS YANG SUDAH JALAN",
+         "text": "Pisahkan batch baru dari stok awal yang sudah dibayar."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "pull",
+       "col": "1/13",
+       "text": "PASS di fulfillment hanya satu syarat dari keputusan launch."
+      }
+     ]
+    }
+   ],
+   "note": "N/A butuh alasan. Worksheet detail di KIT-03 dan KIT-04."
+  },
+  {
+   "page": 114,
+   "content_id": "CH08.05",
+   "layout": "T10D",
+   "layout_name": "Decision support",
+   "kicker": "08.05 — THE DECISION ENGINE IS A DECISION SUPPORT SYSTEM",
+   "title": "Alat bantu keputusan, bukan pengambil keputusan.",
+   "dek": "Kumpulkan bukti dan bandingkan alternatif. Memo keputusan manual tetap jalan tanpa aplikasi. Empat keputusan, masing-masing untuk scope yang disebut jelas.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "decisions",
+       "col": "1/13",
+       "items": [
+        [
+         "GO",
+         "Lanjut dalam scope yang disebut",
+         "Minta quote revisi dalam budget riset yang sudah disetujui."
+        ],
+        [
+         "REVISE",
+         "Ubah asumsi atau rencana, lalu review",
+         "Ubah termin pembayaran atau quantity."
+        ],
+        [
+         "HOLD",
+         "Prasyarat belum ada atau risiko belum selesai",
+         "Tahan pembayaran bulk sampai reserve gap tertutup."
+        ],
+        [
+         "STOP",
+         "Hentikan usulan saat ini",
+         "Kontribusi negatif tanpa jalan perbaikan yang realistis."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 3,
+       "title": "Contoh CASE-B baseline",
+       "items": [
+        {
+         "tag": "LABA SETELAH SETUP",
+         "title": "{{B.base.afterSetup}}",
+         "body": "Pada 60 unit terjual."
+        },
+        {
+         "tag": "SALDO TERENDAH",
+         "title": "{{B.minCash}}",
+         "body": "Di bawah reserve ilustratif {{R.reserve|w}}.",
+         "hi": true
+        },
+        {
+         "tag": "KEPUTUSAN",
+         "title": "REVISE jadwal atau quantity; HOLD bulk",
+         "body": "Sampai reserve gap, bukti dan kesiapan teknis direview."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/7",
+       "label": "KONSEPTUAL · DECISION ENGINE",
+       "text": "DE bisa membantu merapikan biaya produk, demand, stok, kas dan risiko. Pemetaan fitur ke aplikasi yang ada harus dikonfirmasi lewat audit teknis. Bukan rekomendasi otomatis atau jaminan finansial."
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "PISAHKAN SCOPE",
+       "text": "Simpan setiap keputusan dan scope persetujuannya terpisah. GO untuk minta quote bukan GO untuk DP bulk."
+      }
+     ]
+    }
+   ],
+   "note": "Contoh ilustratif CASE-B. Tidak ada GO otomatis; GO butuh manusia, scope dan bukti."
+  },
+  {
+   "page": 115,
+   "content_id": "CH08.05",
+   "layout": "T09M",
+   "layout_name": "Decision memo",
+   "kicker": "08.05 — WRITE THE DECISION, NOT JUST THE SCORE",
+   "title": "Tulis keputusannya, bukan cuma skornya.",
+   "dek": "Kalau harga, material, quantity, vendor, timeline atau ketersediaan kas berubah, evaluasi ulang kondisi yang terdampak. Simpan catatan keputusan sebelumnya; jangan timpa riwayat bukti.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "record",
+       "col": "1/8",
+       "title": "Decision Memo · KIT-03",
+       "fields": [
+        "Project / SKU / versi",
+        "Tindakan dan komitmen maksimum",
+        "Bukti demand · sumber · tanggal",
+        "Spec dan quote terverifikasi",
+        "Asumsi biaya",
+        "Konservatif / base / upside",
+        "Peak gap dan reserve",
+        "Rugi maksimum",
+        "Risk register",
+        "Alternatif yang ditolak dan alasannya",
+        "Blocker terbuka",
+        "Owner / approver · tanggal review",
+        "Pemicu evaluasi ulang"
+       ],
+       "decision": [
+        "GO",
+        "REVISE",
+        "HOLD",
+        "STOP"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "boxLine",
+         "label": "CONTOH · CASE-B",
+         "text": "Scope: refresh quote saja, belum ada DP bulk. Minta vendor jadwal pembayaran alternatif dan scope uji yang lebih kecil, lalu perbarui forecast. Review sebelum pembelian yang mengikat."
+        },
+        {
+         "type": "warn",
+         "label": "ILUSTRASI",
+         "text": "Contoh ini bukan instruksi untuk menyetujui proyek nyata."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Riwayat keputusan · isi, jangan ditimpa",
+       "cls": "blank tall",
+       "head": [
+        "Tanggal",
+        "Versi",
+        "Keputusan",
+        "Scope",
+        "Approver",
+        "Pemicu review"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "pull",
+       "col": "1/13",
+       "text": "Skor bisa dihitung. Keputusan harus ditulis."
+      }
+     ]
+    }
+   ],
+   "note": "Format lengkap Decision Memo ada di KIT-03."
+  },
+  {
+   "page": 116,
+   "content_id": "CH08.05",
+   "layout": "T09H",
+   "layout_name": "Launch handoff",
+   "cls": "paper",
+   "kicker": "08.05 — FROM VALIDATION TO LAUNCH",
+   "title": "Keputusan terbaik tidak selalu GO.",
+   "dek": "REVISE, HOLD atau STOP bisa melindungi modal dan mempercepat belajar. Review Product Opportunity Canvas, Production-ready Plan, Cost Sheet, Income Plan dan Decision Memo lo.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 2,
+       "items": [
+        {
+         "tag": "LAUNCH TERBATAS DISETUJUI",
+         "title": "Bawa ke CH09",
+         "body": "Offer, SKU, quantity, budget, syarat fulfillment dan tanggal review yang disepakati.",
+         "hi": true
+        },
+        {
+         "tag": "BELUM DISETUJUI",
+         "title": "CH09 hanya untuk perencanaan",
+         "body": "Sampai blocker selesai. Tidak ada pembelian yang mengikat."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "boxNavy",
+       "col": "1/13",
+       "label": "PROGRAM 14 HARI",
+       "text": "Hari 12 merencanakan penjualan; hari 13 mereview keputusan sebelum komitmen. Tidak ada janji launch atau penjualan nyata dalam 14 hari."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Satu langkah berikutnya",
+       "rows": [
+        "Next action",
+        "Pengeluaran maksimum",
+        "Owner",
+        "Deadline",
+        "Bukti yang dikumpulkan",
+        "Kondisi stop"
+       ]
+      },
+      {
+       "type": "pull",
+       "col": "8/13",
+       "text": "STOP GUESSING. START DECIDING."
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "next",
+       "col": "1/13",
+       "text": "Part IV dimulai: cari customer pertama dengan scope, budget dan tanggal review yang sudah lo putuskan."
+      }
+     ]
+    }
+   ],
+   "note": "Output Part III: cost sheet, income plan, cash forecast, readiness matrix, risk register dan Decision Memo."
+  }
+ ],
+ "sources": [
+  {
+   "id": "SRC-CH08-01",
+   "org": "IFRS Foundation",
+   "title": "IAS 2 Inventories",
+   "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/",
+   "use": "Konsep persediaan dan penurunan nilai sebagai latar; bukan klaim penerapan untuk setiap UMKM (sama dengan CH06 SRC-001).",
+   "status": "NEEDS_RECHECK",
+   "accessed": "2026-12-17 (register CH06 V01, belum diverifikasi ulang)"
+  }
+ ],
+ "corrections": [
+  {
+   "id": "COR-CH08-01",
+   "page": "106–116",
+   "ref": "DL-018 / XC-01",
+   "change": "Teks pembaca hlm. 106–116 diterjemahkan ke Bahasa Indonesia dengan suara “lo”; substansi dan angka tidak berubah. Kicker tetap berbahasa Inggris sesuai konvensi CH06."
+  },
+  {
+   "id": "COR-CH08-02",
+   "page": 105,
+   "ref": "XC-15",
+   "change": "Halaman 105 dijadikan opener; empat pertanyaan kesiapan dan daftar input jadi daftar."
+  },
+  {
+   "id": "COR-CH08-03",
+   "page": "108, 112",
+   "ref": "Engine CALC-1.1.0 · cashLedger, batchCap",
+   "change": "Saldo terendah tiga skenario (1.582.000 / 64.000 / −1.454.000), gap, dan batas batch 20 unit dihitung fungsi engine; kas akhir dicek terhadap data master."
+  },
+  {
+   "id": "COR-CH08-04",
+   "page": "109, 111",
+   "ref": "Engine CALC-1.1.0",
+   "change": "Ilustrasi “tidak ada yang terjual” (CASE-B kas 2,1 jt, rugi 2 jt, write-down 17,9 jt; CASE-A kas 800 rb, 2,2 jt) dihitung dan dicek engine."
+  },
+  {
+   "id": "COR-CH08-05",
+   "page": "111",
+   "ref": "DL-016",
+   "change": "Alokasi CASE-A tidak diulang lengkap; rujuk ke hlm. 93."
+  },
+  {
+   "id": "COR-CH08-06",
+   "page": "108",
+   "ref": "Editorial notes VIS-CH08 / XC-19",
+   "change": "VIS-CH08-108 (cash gap tiga skenario) dibuat sebagai diagram vektor original dari engine. Status readiness ditulis sebagai teks; tidak ada gauge skor."
+  },
+  {
+   "id": "COR-CH08-07",
+   "page": 114,
+   "ref": "XC-14 / pedoman tools",
+   "change": "Decision Engine diberi label konseptual; pemetaan fitur menunggu audit teknis (X14)."
+  },
+  {
+   "id": "COR-CH08-08",
+   "page": 116,
+   "ref": "DL-019",
+   "change": "Hari 12 = rencana, hari 13 = review keputusan; tidak ada janji launch/penjualan dalam 14 hari."
+  }
+ ]
+}

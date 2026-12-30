@@ -1,0 +1,796 @@
+{
+ "schema": "CLARITY-CONTENT-1.0",
+ "version": "CH00-V01.0",
+ "status": "BATCH B1 PROOF — editorial production from manuscript V01 with logged corrections; not approved for publication",
+ "data_ref": "04_INCOME_SIMULATIONS/06_INCOME_SIMULATION_MASTER_DATA_V01.json",
+ "formula_ref": "04_INCOME_SIMULATIONS/engine/clarity-calc.mjs",
+ "derived_from": "03_MASTER_CONTENT/PART_I/CH00/15_CH00_START_HERE_MANUSCRIPT_V01.md",
+ "chapter": {
+  "id": "CH00",
+  "number": "00",
+  "part": "I",
+  "title": "Start Here",
+  "title_id": "Mulai dari Sini",
+  "framework": [
+   "CF01",
+   "CF02",
+   "CF03",
+   "CF04",
+   "CF05",
+   "CF06",
+   "CF07"
+  ],
+  "stage": null,
+  "paths": [
+   "A",
+   "B",
+   "C"
+  ],
+  "page_range": [
+   1,
+   6
+  ],
+  "customer_question": "Bagaimana menggunakan buku ini sesuai kondisi gue?",
+  "output": "Peta belajar dan baseline bisnis",
+  "kit": "KIT-01",
+  "next": {
+   "id": "CH01",
+   "title": "Making Money in Fashion",
+   "page": 7
+  }
+ },
+ "sections": [
+  {
+   "content_id": "CH00.01",
+   "title": "Cara memakai playbook dan batas janjinya",
+   "short": "Cara memakai",
+   "pages": [
+    1
+   ]
+  },
+  {
+   "content_id": "CH00.02",
+   "title": "Tiga jalur belajar sesuai kondisi bisnis",
+   "short": "Tiga jalur",
+   "pages": [
+    2,
+    3
+   ]
+  },
+  {
+   "content_id": "CH00.03",
+   "title": "The Clarity Framework dan decision gates",
+   "short": "Framework & keputusan",
+   "pages": [
+    4,
+    5
+   ]
+  },
+  {
+   "content_id": "CH00.04",
+   "title": "Baseline bisnis lo",
+   "short": "Baseline",
+   "pages": [
+    6
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "id": "MOD-00A",
+   "name": "Path selector",
+   "page": 3,
+   "scope": "P0 path filter (brief §17): menyorot bagian relevan, semua konten tetap terbuka"
+  },
+  {
+   "id": "MOD-00B",
+   "name": "Business baseline",
+   "page": 6,
+   "scope": "P0 checklist/form: kosong ≠ nol; salin/ekspor sebagai cadangan"
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "content_id": "CH00.01",
+   "layout": "T01",
+   "layout_name": "Chapter opener",
+   "cls": "dark",
+   "opener": {
+    "photo": {
+     "asset": "PH08_clothes_rack",
+     "caption": "Foto ilustratif (CC0). Bukan produk CASE-A/B/C."
+    },
+    "headline": "Lo nggak harus punya brand untuk mulai berpikir seperti pemilik bisnis.",
+    "intro": [
+     "Mungkin lo ingin penghasilan tambahan. Mungkin lo sudah lama ingin bikin brand sendiri, tapi bingung mulai dari desain, vendor atau modal. Atau produk lo sudah laku, tapi lo belum yakin berapa untung yang benar-benar tersisa.",
+     "Tiga titik awal itu butuh urutan kerja yang berbeda. Yang sama: sebelum modal keluar, lo perlu tahu siapa yang mungkin membeli, apa kebutuhannya, berapa biaya untuk memenuhinya, dan risiko apa yang sanggup lo tanggung."
+    ],
+    "pull": "Bukan sekadar bikin produk. Bangun sistem yang bisa menghasilkan."
+   },
+   "lower": {
+    "left": [
+     {
+      "type": "steps",
+      "title": "Cara memakai buku ini",
+      "items": [
+       "Baca untuk memahami keputusan yang sedang lo hadapi.",
+       "Pelajari contoh, lalu ganti asumsinya dengan kondisi lo.",
+       "Kerjakan worksheet dan simpan hasilnya sebagai dokumen kerja.",
+       "Periksa bukti, lalu tentukan tindakan berikutnya."
+      ]
+     },
+     {
+      "type": "promise",
+      "text": "Program 14 hari di CH12 membantu lo menyusun rencana bisnis yang bisa diuji. Program ini tidak menjanjikan penjualan, laba, atau produksi selesai dalam dua minggu. Kalau data belum cukup, menunda keputusan adalah hasil yang valid."
+     }
+    ],
+    "right": [
+     {
+      "type": "access"
+     },
+     {
+      "type": "toc"
+     }
+    ]
+   }
+  },
+  {
+   "page": 2,
+   "content_id": "CH00.02",
+   "layout": "T05",
+   "layout_name": "Three editorial profiles",
+   "kicker": "00.02 — THREE STARTING POINTS",
+   "title": "Pilih jalur berdasarkan kondisi lo hari ini.",
+   "dek": "Tiga bisnis di bawah ini fiktif dan akan muncul lagi sepanjang buku. Pilih yang paling dekat dengan kondisi lo, bukan yang terlihat paling menguntungkan.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "paths",
+       "col": "1/13",
+       "items": [
+        {
+         "code": "A",
+         "name": "START SMALL",
+         "who": "Belum punya produk, atau ingin menguji penghasilan tambahan.",
+         "body": "Lo nggak harus mulai dari desain sendiri. Barang jadi dari supplier, produk kurasi, atau pengadaan berdasarkan pesanan bisa jadi pilihan. Fokus awalnya: paham alasan orang membeli dan berapa modal yang boleh dirisikokan.",
+         "case": {
+          "tag": "CASE-A · AKSESORI",
+          "lines": [
+           [
+            "Modal tersedia",
+            "{{A.capital|w}}"
+           ],
+           [
+            "Target laba / bulan",
+            "{{A.target|w}}"
+           ],
+           [
+            "Kontribusi / unit",
+            "{{A.contribution}}"
+           ],
+           [
+            "Biaya tetap / bulan",
+            "{{A.fixed}}"
+           ],
+           [
+            "Unit untuk target",
+            "{{A.targetUnits}} unit"
+           ],
+           [
+            "Biaya barang {{A.targetUnits}} unit",
+            "{{A.targetGoods|w}}"
+           ]
+          ],
+          "reading": "Biaya barang untuk {{A.targetUnits}} unit lebih besar dari modal. Target dikejar lewat perputaran kas dan batch kecil, bukan dibeli sekaligus. Target bukan ramalan demand."
+         },
+         "photo": {
+          "asset": "PH07_card_checkout",
+          "caption": "Ilustratif (CC0): transaksi."
+         }
+        },
+        {
+         "code": "B",
+         "name": "BUILD YOUR BRAND",
+         "who": "Punya ide produk sendiri, mungkin baru sketsa atau referensi.",
+         "body": "Tantangannya menerjemahkan ide jadi spesifikasi, sample, biaya, kualitas dan proses produksi yang bisa dikendalikan. Mulai hitung biaya sebelum sample selesai.",
+         "case": {
+          "tag": "CASE-B · TAS",
+          "lines": [
+           [
+            "Modal",
+            "{{B.capital|w}}"
+           ],
+           [
+            "Development / setup",
+            "{{B.setup|w}}"
+           ],
+           [
+            "Produksi {{B.qty}} × {{B.product}}",
+            "{{B.stockCost|w}}"
+           ],
+           [
+            "Sisa kas",
+            "{{B.afterStock|w}}"
+           ]
+          ],
+          "reading": "Sisa kas ini belum dipotong biaya jual dan operasional. Kesiapan produk tidak sama dengan kesiapan kas. Alur kasnya dibahas di CH07."
+         },
+         "photo": {
+          "asset": "PH01_satchel",
+          "caption": "Ilustratif (CC0): tas, bukan produk CASE-B."
+         }
+        },
+        {
+         "code": "C",
+         "name": "GROW YOUR PROFIT",
+         "who": "Bisnis sudah berjalan: ada transaksi dan stok.",
+         "body": "Pakai data aktual untuk mencari kebocoran untung sebelum menambah produk, produksi atau budget iklan.",
+         "case": {
+          "tag": "CASE-C · APPAREL",
+          "lines": [
+           [
+            "Terjual",
+            "{{C.base.sold}} unit"
+           ],
+           [
+            "Omzet",
+            "{{C.base.revenue|w}}"
+           ],
+           [
+            "Sebelum optimasi (biaya jual {{Copt.sellBefore}})",
+            "{{Copt.before|w}}"
+           ],
+           [
+            "Kanonik (biaya jual {{Copt.sellAfter}})",
+            "{{Copt.after|w}}"
+           ]
+          ],
+          "reading": "Laba operasional sebelum pajak per bulan, faktor lain tetap. Ini simulasi sensitivitas, bukan hasil brand nyata. Pembahasan lengkap di CH11 hlm. 146."
+         },
+         "photo": {
+          "asset": "PH09_hangers",
+          "caption": "Ilustratif (CC0): apparel."
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-A/B/C fiktif, dari Income Simulation Master Data V01. Laba = laba operasional sebelum pajak."
+  },
+  {
+   "page": 3,
+   "content_id": "CH00.02",
+   "layout": "T07R",
+   "layout_name": "Route map",
+   "cls": "grid-bg",
+   "kicker": "00.02 — YOUR READING ROUTE",
+   "title": "Baca sesuai keputusan yang perlu lo ambil.",
+   "dek": "Ini bukan tiga buku berbeda. Materinya sama; yang berbeda urutan dan kedalaman penerapannya.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "route",
+       "col": "1/13",
+       "paths": [
+        {
+         "code": "A",
+         "name": "START SMALL",
+         "steps": [
+          [
+           "CH01–03",
+           "Peluang, model, produk"
+          ],
+          [
+           "CH04–05",
+           "Sourcing sederhana"
+          ],
+          [
+           "CH06–08",
+           "Harga, modal, risiko"
+          ],
+          [
+           "CH09–10",
+           "Eksperimen penjualan"
+          ],
+          [
+           "CH11–12",
+           "Evaluasi & implementasi"
+          ]
+         ]
+        },
+        {
+         "code": "B",
+         "name": "BUILD YOUR BRAND",
+         "steps": [
+          [
+           "CH01–03",
+           "Peluang & arah produk"
+          ],
+          [
+           "CH04–05",
+           "Brief, sample, vendor"
+          ],
+          [
+           "CH06–08",
+           "Costing & readiness"
+          ],
+          [
+           "CH09–10",
+           "Peluncuran terkendali"
+          ],
+          [
+           "CH11–12",
+           "Evaluasi & implementasi"
+          ]
+         ]
+        },
+        {
+         "code": "C",
+         "name": "GROW YOUR PROFIT",
+         "steps": [
+          [
+           "CH11",
+           "Audit performa aktual"
+          ],
+          [
+           "CH06–07",
+           "Audit biaya & kas"
+          ],
+          [
+           "CH03–05",
+           "Revisi produk/sourcing bila perlu"
+          ],
+          [
+           "CH08",
+           "Validasi perubahan"
+          ],
+          [
+           "CH09–10 · CH12",
+           "Uji perbaikan penjualan, lalu rencana"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "p",
+       "col": "1/7",
+       "texts": [
+        "Reseller tidak perlu memaksakan techpack lengkap kalau spesifikasi dari supplier sudah memadai. Existing owner tidak perlu mengulang riset dari nol kalau punya bukti transaksi yang relevan.",
+        "Tapi setiap komitmen modal baru tetap melewati pemeriksaan risiko, di jalur mana pun."
+       ]
+      },
+      {
+       "type": "toolkit",
+       "col": "7/13",
+       "title": "Toolkit",
+       "kits": [
+        [
+         "KIT-01",
+         "Rencana bisnis"
+        ],
+        [
+         "KIT-02",
+         "Evaluasi vendor"
+        ],
+        [
+         "KIT-03",
+         "Kesiapan produksi"
+        ],
+        [
+         "KIT-04",
+         "Penjualan"
+        ],
+        [
+         "KIT-05",
+         "Roadmap 90 hari"
+        ]
+       ],
+       "tools": [
+        [
+         "VCP",
+         "Visual Clarity Pack",
+         "brief & spesifikasi"
+        ],
+        [
+         "PCC",
+         "Profit Clarity Calculator",
+         "costing & pricing"
+        ],
+        [
+         "DE",
+         "Decision Engine",
+         "evaluasi keputusan"
+        ]
+       ],
+       "caption": "Fitur aktual tools belum diaudit. Setiap tools punya worksheet manual sebagai alternatif."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "action",
+       "col": "1/8",
+       "text": "Pilih jalur A, B atau C, lalu tulis satu keputusan yang paling mendesak. Contoh: “Gue ingin tahu apakah bisa menguji bisnis aksesori tanpa menghabiskan seluruh Rp3 juta.” Jalur boleh diganti kalau kondisi berubah."
+      },
+      {
+       "type": "module",
+       "col": "8/13",
+       "id": "MOD-00A",
+       "text": "Pilihan jalur menyorot bagian yang relevan. Semua konten tetap bisa dibuka."
+      }
+     ]
+    }
+   ],
+   "note": "Jalur belajar tidak mengubah isi buku dan tidak memberi otorisasi pengeluaran."
+  },
+  {
+   "page": 4,
+   "content_id": "CH00.03",
+   "layout": "T08",
+   "layout_name": "Framework diagram",
+   "kicker": "00.03 — THE CLARITY FRAMEWORK",
+   "title": "Tujuh tahap. Satu sistem bisnis.",
+   "dek": "Jangan mulai dari “produk apa yang lagi viral?”. Mulai dari peluang yang ingin lo uji, lalu kurangi asumsi tahap demi tahap sebelum mengambil keputusan.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "framework",
+       "col": "1/13",
+       "stages": [
+        [
+         "CF01",
+         "DISCOVER",
+         "Peluang penghasilan apa yang layak diuji?",
+         "Opportunity card",
+         "CH01–03"
+        ],
+        [
+         "CF02",
+         "DEFINE",
+         "Apa yang dijual, kepada siapa, dan kenapa?",
+         "Product direction",
+         "CH03"
+        ],
+        [
+         "CF03",
+         "DEVELOP",
+         "Bisakah produk dipenuhi sesuai spesifikasi?",
+         "Sourcing / production-ready plan",
+         "CH04–05"
+        ],
+        [
+         "CF04",
+         "CALCULATE",
+         "Bagaimana setiap transaksi menghasilkan kontribusi?",
+         "Cost sheet & income plan",
+         "CH06–07"
+        ],
+        [
+         "CF05",
+         "VALIDATE",
+         "Apakah bukti, kas dan risiko mendukung tindakan?",
+         "Decision memo",
+         "CH07–08"
+        ],
+        [
+         "CF06",
+         "LAUNCH",
+         "Bagaimana mendapatkan dan memenuhi pesanan?",
+         "Sales experiment report",
+         "CH09–10"
+        ],
+        [
+         "CF07",
+         "GROW",
+         "Apa yang perlu diperbaiki atau dikembangkan?",
+         "90-day roadmap",
+         "CH11"
+        ]
+       ],
+       "loops": [
+        {
+         "from": 4,
+         "to": 3,
+         "label": "Quotation berubah → hitung ulang"
+        },
+        {
+         "from": 5,
+         "to": 2,
+         "label": "Customer tidak paham manfaatnya → kembali ke DEFINE"
+        },
+        {
+         "from": 5,
+         "to": 4,
+         "label": "Kas tidak cukup → revisi quantity atau model pengadaan"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 7,
+     "blocks": [
+      {
+       "type": "p",
+       "col": "1/7",
+       "texts": [
+        "Tahapan ini bukan jalur satu arah. Hasil di satu tahap bisa memaksa lo kembali ke tahap sebelumnya, dan itu normal.",
+        "Lakukan costing awal sebelum membayar sample. Setiap kali spesifikasi atau quotation berubah, hitung lagi."
+       ]
+      },
+      {
+       "type": "boxNavy",
+       "col": "7/13",
+       "label": "CASE-B · CONTOH",
+       "text": "Target biaya produk CASE-B {{B.product}}/unit. Kalau harga material atau ongkos jahit berubah, CF04 dan CF05 diperiksa ulang sebelum komitmen produksi. Memperbarui brief saja tidak cukup."
+      }
+     ]
+    }
+   ],
+   "note": "Framework CF01–CF07 (Framework Specification V01). Kolom bab menunjukkan di mana tahap itu dibahas paling dalam."
+  },
+  {
+   "page": 5,
+   "content_id": "CH00.03",
+   "layout": "T10D",
+   "layout_name": "Decision matrix & evidence ladder",
+   "kicker": "00.03 — DECIDE WITH EVIDENCE",
+   "title": "Checklist selesai belum berarti siap mengeluarkan uang.",
+   "dek": "Keputusan yang baik menyebut tindakan yang disetujui, bukti pendukung, batas risiko, penanggung jawab, dan kapan dievaluasi lagi.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "decisions",
+       "col": "1/13",
+       "items": [
+        [
+         "GO",
+         "Lanjut, hanya dalam lingkup yang disetujui.",
+         "Wawancara calon customer, atau uji batch terbatas bila syaratnya terpenuhi."
+        ],
+        [
+         "REVISE",
+         "Perbaiki masalah yang bisa diselesaikan.",
+         "Ubah spesifikasi atau harga setelah costing."
+        ],
+        [
+         "HOLD",
+         "Lengkapi prasyarat penting yang belum ada.",
+         "Tunggu quotation, atau bukti bahwa kas cukup."
+        ],
+        [
+         "STOP",
+         "Hentikan usulan yang tidak layak.",
+         "Batalkan rencana batch yang melampaui batas kerugian."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/13",
+       "label": "GO PUNYA LINGKUP",
+       "text": "GO untuk riset bukan GO untuk produksi. GO untuk sample bukan GO untuk membeli 300 unit. Kalau bukti kritis belum ada, jangan beri GO hanya karena rencananya terlihat menarik."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "ladder",
+       "col": "1/8",
+       "title": "Evidence ladder E01–E06",
+       "rungs": [
+        "Asumsi",
+        "Observasi kompetitor",
+        "Wawancara",
+        "Waitlist",
+        "Pre-order berbayar dengan ketentuan transparan",
+        "Transaksi aktual & pembelian ulang"
+       ],
+       "caption": "Panduan praktis, bukan skor probabilitas. Transaksi aktual pun tidak menjamin permintaan berikutnya. Likes bukan pesanan."
+      },
+      {
+       "type": "record",
+       "col": "8/13",
+       "title": "Format catatan keputusan",
+       "fields": [
+        "Proyek · tahap · versi",
+        "Bukti (tanggal, konteks, jumlah, keterbatasan)",
+        "Asumsi",
+        "Batas tindakan & biaya",
+        "Blocker",
+        "PIC · tanggal review"
+       ],
+       "decision": [
+        "GO",
+        "REVISE",
+        "HOLD",
+        "STOP"
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "action",
+       "col": "1/9",
+       "text": "Isi format catatan keputusan untuk jalur belajar dan baseline lo. Di tahap ini keputusannya belum soal mengeluarkan uang."
+      }
+     ]
+    }
+   ],
+   "note": "Tidak ada skor kesiapan otomatis. Keputusan GO/REVISE/HOLD/STOP selalu diambil oleh lo, dengan bukti yang tercatat."
+  },
+  {
+   "page": 6,
+   "content_id": "CH00.04",
+   "layout": "T09",
+   "layout_name": "Writable worksheet",
+   "cls": "paper",
+   "kicker": "00.04 — YOUR BUSINESS BASELINE",
+   "title": "Tulis kondisi sekarang, bukan kondisi yang lo harapkan.",
+   "dek": "Kalau belum tahu, tulis “belum diketahui”, bukan nol. Pisahkan kas bisnis dari kebutuhan pribadi dan dana yang tidak boleh dirisikokan.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Baseline bisnis · cetak atau salin ke KIT-01",
+       "rows": [
+        "Nama proyek · tanggal review",
+        "Jalur belajar  A / B / C",
+        "Produk atau kategori yang ingin diuji",
+        "Target laba operasional / bulan (sebelum pajak)  Rp",
+        "Kas bisnis yang benar-benar tersedia  Rp",
+        "Batas kerugian yang sanggup ditanggung  Rp",
+        "Cadangan kas yang tidak boleh dipakai  Rp",
+        "Waktu yang bisa dialokasikan / minggu  jam",
+        "Bukti yang sudah ada",
+        "Asumsi terbesar yang belum diuji",
+        "Satu keputusan atau tindakan berikutnya"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "list",
+         "style": "boxchk",
+         "title": "Bisnis sudah berjalan? Tambahkan",
+         "items": [
+          "Omzet periode terakhir",
+          "Kontribusi",
+          "Biaya tetap",
+          "Laba operasional",
+          "Kas dan stok",
+          "Kewajiban pembayaran"
+         ]
+        },
+        {
+         "type": "boxLine",
+         "label": "CONTOH · CASE-A",
+         "text": "A · aksesori urban · target laba {{A.target|w}} · modal {{A.capital|w}} · demand belum teruji · tindakan: cari bukti kebutuhan dan quotation supplier sebelum menentukan jumlah barang. Batas kerugian, cadangan dan waktu ditentukan sendiri, tidak diturunkan dari modal."
+        },
+        {
+         "type": "module",
+         "id": "MOD-00B",
+         "text": "Isi baseline di Playbook App. Kolom kosong tetap kosong, tidak dianggap nol."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "p",
+       "col": "1/8",
+       "texts": [
+        "Target laba bukan otomatis uang yang bisa ditarik owner. Simpan baseline ini di KIT-01; setiap kali rencana berubah, catat versi dan alasannya. Tahap ini berhasil kalau arah lo jelas dan lo tahu informasi apa yang belum tersedia."
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "next",
+       "col": "1/13",
+       "text": "Kita petakan bagaimana kebutuhan customer berubah menjadi transaksi, kontribusi, laba dan kas, lalu menghubungkannya dengan target penghasilan lo."
+      }
+     ]
+    }
+   ],
+   "note": "Output CH00: jalur belajar dan baseline bisnis. Tidak ada otorisasi pengeluaran di bab ini."
+  }
+ ],
+ "sources": [],
+ "corrections": [
+  {
+   "id": "COR-CH00-01",
+   "page": 1,
+   "ref": "XC-07 / DL-020",
+   "change": "Kalimat generik “periksa ketentuan aktivasi” diganti blok akses baku DL-011/DL-012 (register URL, email pembelian, konfirmasi WA, aktivasi manual)."
+  },
+  {
+   "id": "COR-CH00-02",
+   "page": 1,
+   "ref": "XC-15",
+   "change": "Copy-fitting: kalimat “Versi interaktif opsional menggunakan materi yang sama dengan pengalaman belajar dinamis” dihapus (tidak jelas, tumpang tindih dengan blok akses). Caveat 14 hari dipertahankan utuh."
+  },
+  {
+   "id": "COR-CH00-03",
+   "page": 2,
+   "ref": "XC-04 / DL-017",
+   "change": "CASE-C: label “sebelum optimasi (biaya jual Rp40.000)” dan “kanonik (Rp30.000)”; kata baseline tidak dipakai."
+  },
+  {
+   "id": "COR-CH00-04",
+   "page": 2,
+   "ref": "DL-016",
+   "change": "Contoh CASE-C dan kas CASE-B dipersingkat dengan rujukan ke halaman rumah (CH11 hlm. 146, CH07)."
+  },
+  {
+   "id": "COR-CH00-05",
+   "page": 4,
+   "ref": "DL-001",
+   "change": "Judul “Seven stages. One business system.” → “Tujuh tahap. Satu sistem bisnis.”; nama tahap CF tetap bahasa Inggris."
+  },
+  {
+   "id": "COR-CH00-06",
+   "page": 5,
+   "ref": "DL-001",
+   "change": "Kepala tabel Decision/Meaning → keputusan dalam kartu GO/REVISE/HOLD/STOP berbahasa Indonesia."
+  },
+  {
+   "id": "COR-CH00-07",
+   "page": 3,
+   "ref": "DL-109",
+   "change": "Deskripsi VCP/PCC/DE diberi label bahwa fitur aktual belum diaudit."
+  },
+  {
+   "id": "COR-CH00-08",
+   "page": 4,
+   "ref": "Framework V01",
+   "change": "Kolom bab per tahap ditambahkan (CF01 → CH00–03 … CF07 → CH11) dari TOC V02; tidak ada isi baru."
+  },
+  {
+   "id": "COR-CH00-09",
+   "page": 5,
+   "ref": "Framework V01",
+   "change": "Anak tangga bukti diberi kode E01–E06 sesuai Framework V01, agar konsisten dengan CH01, CH03 dan kit."
+  }
+ ]
+}

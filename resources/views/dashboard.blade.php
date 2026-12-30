@@ -439,7 +439,23 @@
     $hasVCP = $isAdmin || in_array('vcp', $accesses);
     $hasPCC = $isAdmin || in_array('pcc', $accesses);
     $hasDE = $isAdmin || in_array('de', $accesses);
-    $ownedCount = ($hasVCP ? 1 : 0) + ($hasPCC ? 1 : 0) + ($hasDE ? 1 : 0);
+    $hasPlaybook = false;
+    $betaState = 'none';
+    $betaLastDay = null;
+    $betaStartDay = null;
+    if (\Illuminate\Support\Facades\Schema::hasTable('clarity_playbook_grants')) {
+        $pbResolver = app(\App\Clarity\Playbook\Services\AccessResolver::class);
+        $pwaStatus = $pbResolver->state($user, 'playbook');
+        $betaStatus = $pbResolver->state($user, 'beta');
+        $hasPlaybook = ($pwaStatus['state'] === 'active');
+        $betaState = $betaStatus['state'];
+        $betaLastDay = $betaStatus['last_day'] ?? null;
+        $betaStartDay = $betaStatus['activation'] ?? null;
+    } else {
+        $hasPlaybook = $isAdmin;
+        $betaState = $isAdmin ? 'active' : 'none';
+    }
+    $ownedCount = ($hasVCP ? 1 : 0) + ($hasPCC ? 1 : 0) + ($hasDE ? 1 : 0) + ($hasPlaybook ? 1 : 0) + (in_array($betaState, ['active', 'scheduled']) ? 1 : 0);
     $orders = \App\Models\Order::where('user_id', $user->id)->with('items.product')->orderBy('created_at', 'desc')->get();
 @endphp
 
@@ -595,6 +611,48 @@
                         <p class="product-desc">Business viability engine — analyze your unit economics and get AI strategic advice.</p>
                     </div>
                     <a href="{{ route('business.index') }}" class="btn-action">Open Decision Engine →</a>
+                </div>
+                @endif
+
+                @if($hasPlaybook)
+                <div class="product-card">
+                    <div class="product-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                            <h3 class="product-name">Playbook App (Full)</h3>
+                            <span class="badge badge-green">{{ $isAdmin ? 'Admin Access' : 'Lifetime' }}</span>
+                        </div>
+                        <p class="product-desc">Interactive guidebook 13 bab (170 halaman), 10 kalkulator/modul, 5 kit &amp; PDF Audit 7 Hari. Bisa di-install jadi shortcut app di HP (offline-ready).</p>
+                    </div>
+                    <a href="{{ url('/playbook') }}" class="btn-action">Open Playbook App →</a>
+                    <p style="font-size:11px; color:var(--t3); text-align:center; margin-top:-10px;">HP: buka di Chrome/Safari → klik <strong>Pasang app</strong> / <strong>Add to Home Screen</strong></p>
+                </div>
+                @endif
+
+                @if(in_array($betaState, ['active', 'scheduled', 'expired']))
+                <div class="product-card">
+                    <div class="product-icon" style="background: rgba(124, 58, 237, 0.12); color: #7c3aed;">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                            <h3 class="product-name">Playbook 7-Day Beta</h3>
+                            @if($betaState === 'active')
+                                <span class="badge badge-green">{{ $isAdmin ? 'Admin Preview' : ('s/d ' . \Carbon\Carbon::parse($betaLastDay)->format('d M')) }}</span>
+                            @elseif($betaState === 'scheduled')
+                                <span class="badge" style="background:#fff7ed; color:#ea580c;">Mulai {{ \Carbon\Carbon::parse($betaStartDay)->format('d M') }}</span>
+                            @else
+                                <span class="badge" style="background:#fee2e2; color:#dc2626;">Export Only</span>
+                            @endif
+                        </div>
+                        <p class="product-desc">Edisi ringkas Founding Readers 7 hari (LEARN · SIMULATE · IMPLEMENT) dengan output harian &amp; mode app mobile terpisah.</p>
+                    </div>
+                    <a href="{{ url('/playbook-beta') }}" class="btn-action" style="background: {{ $betaState === 'expired' ? '#475569' : '#7c3aed' }};">
+                        {{ $betaState === 'expired' ? 'Export Hasil Beta →' : 'Open 7-Day Beta →' }}
+                    </a>
+                    <p style="font-size:11px; color:var(--t3); text-align:center; margin-top:-10px;">HP: buka di Chrome/Safari → klik <strong>Pasang app beta</strong> / <strong>Add to Home Screen</strong></p>
                 </div>
                 @endif
             </div>

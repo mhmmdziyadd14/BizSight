@@ -1,0 +1,662 @@
+{
+  "version": "V01",
+  "currency": "IDR",
+  "status": "illustrative_working_data",
+  "period_days": 30,
+  "cases": [
+    {
+      "id": "CASE-A",
+      "name": "Urban Accessories Business",
+      "path": "Start Small",
+      "capital": 3000000,
+      "price": 149000,
+      "product": 85000,
+      "selling": 24000,
+      "fixed": 500000,
+      "target": 3000000,
+      "qty": 20,
+      "units": [
+        8,
+        12,
+        20
+      ],
+      "breakdown": {
+        "supplier_goods": 80000,
+        "packaging": 3000,
+        "inbound_freight": 2000
+      },
+      "selling_breakdown": {
+        "channel_fee": 12000,
+        "acquisition": 10000,
+        "handling": 2000
+      },
+      "setup": 0,
+      "derived": {
+        "contribution": 40000,
+        "margin_before_selling": 0.42953020134228187,
+        "contribution_margin": 0.2684563758389262,
+        "break_even": 13,
+        "target_units": 88,
+        "target_revenue": 13112000,
+        "target_profit": 3020000,
+        "target_goods_cost": 7480000
+      },
+      "scenarios": [
+        {
+          "sold": 8,
+          "unsold": 12,
+          "revenue": 1192000,
+          "cogs": 680000,
+          "selling_cost": 192000,
+          "contribution": 320000,
+          "operating_profit": -180000,
+          "profit_after_setup": -180000,
+          "inventory_value": 1020000,
+          "cash_delta": -1200000,
+          "closing_cash": 1800000
+        },
+        {
+          "sold": 12,
+          "unsold": 8,
+          "revenue": 1788000,
+          "cogs": 1020000,
+          "selling_cost": 288000,
+          "contribution": 480000,
+          "operating_profit": -20000,
+          "profit_after_setup": -20000,
+          "inventory_value": 680000,
+          "cash_delta": -700000,
+          "closing_cash": 2300000
+        },
+        {
+          "sold": 20,
+          "unsold": 0,
+          "revenue": 2980000,
+          "cogs": 1700000,
+          "selling_cost": 480000,
+          "contribution": 800000,
+          "operating_profit": 300000,
+          "profit_after_setup": 300000,
+          "inventory_value": 0,
+          "cash_delta": 300000,
+          "closing_cash": 3300000
+        }
+      ],
+      "cash_timeline": [
+        {
+          "day": 0,
+          "event": "Buy 20 units",
+          "delta": -1700000,
+          "balance": 1300000
+        },
+        {
+          "day": 7,
+          "event": "Variable selling costs for 12",
+          "delta": -288000,
+          "balance": 1012000
+        },
+        {
+          "day": 14,
+          "event": "Receive 12 sales",
+          "delta": 1788000,
+          "balance": 2800000
+        },
+        {
+          "day": 30,
+          "event": "Monthly fixed costs",
+          "delta": -500000,
+          "balance": 2300000
+        }
+      ],
+      "peak_funding_gap": 0,
+      "minimum_cash": 1012000
+    },
+    {
+      "id": "CASE-B",
+      "name": "Independent Bag Brand",
+      "path": "Build Your Brand",
+      "capital": 20000000,
+      "price": 255000,
+      "product": 159000,
+      "selling": 50600,
+      "fixed": 1000000,
+      "target": 5000000,
+      "qty": 100,
+      "units": [
+        30,
+        60,
+        90
+      ],
+      "breakdown": {
+        "outer_material": 40000,
+        "lining": 15000,
+        "hardware_zipper": 24000,
+        "webbing": 10000,
+        "labor": 50000,
+        "packaging": 8000,
+        "qc": 5000,
+        "inbound_freight": 7000
+      },
+      "selling_breakdown": {
+        "channel_fee": 30600,
+        "acquisition": 20000
+      },
+      "setup": 1000000,
+      "derived": {
+        "contribution": 45400,
+        "margin_before_selling": 0.3764705882352941,
+        "contribution_margin": 0.1780392156862745,
+        "break_even": 23,
+        "target_units": 133,
+        "target_revenue": 33915000,
+        "target_profit": 5038200,
+        "target_goods_cost": 21147000
+      },
+      "scenarios": [
+        {
+          "sold": 30,
+          "unsold": 70,
+          "revenue": 7650000,
+          "cogs": 4770000,
+          "selling_cost": 1518000,
+          "contribution": 1362000,
+          "operating_profit": 362000,
+          "profit_after_setup": -638000,
+          "inventory_value": 11130000,
+          "cash_delta": -11768000,
+          "closing_cash": 8232000
+        },
+        {
+          "sold": 60,
+          "unsold": 40,
+          "revenue": 15300000,
+          "cogs": 9540000,
+          "selling_cost": 3036000,
+          "contribution": 2724000,
+          "operating_profit": 1724000,
+          "profit_after_setup": 724000,
+          "inventory_value": 6360000,
+          "cash_delta": -5636000,
+          "closing_cash": 14364000
+        },
+        {
+          "sold": 90,
+          "unsold": 10,
+          "revenue": 22950000,
+          "cogs": 14310000,
+          "selling_cost": 4554000,
+          "contribution": 4086000,
+          "operating_profit": 3086000,
+          "profit_after_setup": 2086000,
+          "inventory_value": 1590000,
+          "cash_delta": 496000,
+          "closing_cash": 20496000
+        }
+      ],
+      "cash_timeline": [
+        {
+          "day": 0,
+          "event": "Sample / setup expense",
+          "delta": -1000000,
+          "balance": 19000000
+        },
+        {
+          "day": 1,
+          "event": "Vendor deposit 50%",
+          "delta": -7950000,
+          "balance": 11050000
+        },
+        {
+          "day": 15,
+          "event": "Vendor balance 50%",
+          "delta": -7950000,
+          "balance": 3100000
+        },
+        {
+          "day": 20,
+          "event": "Selling costs for 60",
+          "delta": -3036000,
+          "balance": 64000
+        },
+        {
+          "day": 27,
+          "event": "Receive 60 sales",
+          "delta": 15300000,
+          "balance": 15364000
+        },
+        {
+          "day": 30,
+          "event": "Fixed costs",
+          "delta": -1000000,
+          "balance": 14364000
+        }
+      ],
+      "peak_funding_gap": 0,
+      "minimum_cash": 64000
+    },
+    {
+      "id": "CASE-C",
+      "name": "Existing Apparel Brand",
+      "path": "Grow Your Profit",
+      "capital": 20000000,
+      "price": 199000,
+      "product": 100000,
+      "selling": 30000,
+      "fixed": 5000000,
+      "target": 10000000,
+      "qty": 200,
+      "units": [
+        100,
+        150,
+        200
+      ],
+      "breakdown": {
+        "supplier_goods": 95000,
+        "packaging": 3000,
+        "inbound_freight": 2000
+      },
+      "selling_breakdown": {
+        "channel_fee": 18000,
+        "acquisition": 10000,
+        "handling": 2000
+      },
+      "setup": 0,
+      "opening_inventory_paid": true,
+      "derived": {
+        "contribution": 69000,
+        "margin_before_selling": 0.49748743718592964,
+        "contribution_margin": 0.34673366834170855,
+        "break_even": 73,
+        "target_units": 218,
+        "target_revenue": 43382000,
+        "target_profit": 10042000,
+        "target_goods_cost": 21800000
+      },
+      "scenarios": [
+        {
+          "sold": 100,
+          "unsold": 100,
+          "revenue": 19900000,
+          "cogs": 10000000,
+          "selling_cost": 3000000,
+          "contribution": 6900000,
+          "operating_profit": 1900000,
+          "profit_after_setup": 1900000,
+          "inventory_value": 10000000,
+          "cash_delta": 11900000,
+          "closing_cash": 31900000
+        },
+        {
+          "sold": 150,
+          "unsold": 50,
+          "revenue": 29850000,
+          "cogs": 15000000,
+          "selling_cost": 4500000,
+          "contribution": 10350000,
+          "operating_profit": 5350000,
+          "profit_after_setup": 5350000,
+          "inventory_value": 5000000,
+          "cash_delta": 20350000,
+          "closing_cash": 40350000
+        },
+        {
+          "sold": 200,
+          "unsold": 0,
+          "revenue": 39800000,
+          "cogs": 20000000,
+          "selling_cost": 6000000,
+          "contribution": 13800000,
+          "operating_profit": 8800000,
+          "profit_after_setup": 8800000,
+          "inventory_value": 0,
+          "cash_delta": 28800000,
+          "closing_cash": 48800000
+        }
+      ],
+      "cash_timeline": [
+        {
+          "day": 0,
+          "event": "Opening stock already paid",
+          "delta": 0,
+          "balance": 20000000
+        },
+        {
+          "day": 7,
+          "event": "Selling costs for 150",
+          "delta": -4500000,
+          "balance": 15500000
+        },
+        {
+          "day": 14,
+          "event": "Receive 150 sales",
+          "delta": 29850000,
+          "balance": 45350000
+        },
+        {
+          "day": 30,
+          "event": "Fixed costs",
+          "delta": -5000000,
+          "balance": 40350000
+        }
+      ],
+      "peak_funding_gap": 0,
+      "minimum_cash": 15500000
+    }
+  ],
+  "standalone_examples": {
+    "C_optimization": {
+      "units": 150,
+      "baseline_selling": 40000,
+      "current_selling": 30000,
+      "baseline_profit": 3850000,
+      "current_profit": 5350000,
+      "improvement": 1500000
+    },
+    "B_vendor_comparison": {
+      "A_unit": 85000,
+      "A_moq": 300,
+      "B_unit": 95000,
+      "B_moq": 100,
+      "A_commitment": 25500000,
+      "B_commitment": 9500000,
+      "note": "Standalone CH05 illustration; not CASE-B final BOM quote"
+    },
+    "generic_100_unit": {
+      "price": 199000,
+      "product": 100000,
+      "selling": 30000,
+      "qty": 100,
+      "sold": [
+        30,
+        60,
+        90
+      ],
+      "contribution": [
+        2070000,
+        4140000,
+        6210000
+      ],
+      "cash_delta_before_fixed": [
+        -4930000,
+        140000,
+        5210000
+      ]
+    },
+    "income_ladder": [
+      {
+        "target": 1000000,
+        "contribution": 25000,
+        "fixed": 300000,
+        "units": 52
+      },
+      {
+        "target": 3000000,
+        "contribution": 40000,
+        "fixed": 500000,
+        "units": 88
+      },
+      {
+        "target": 5000000,
+        "contribution": 60000,
+        "fixed": 1000000,
+        "units": 100
+      },
+      {
+        "target": 10000000,
+        "contribution": 75000,
+        "fixed": 2000000,
+        "units": 160
+      },
+      {
+        "target": 20000000,
+        "contribution": 100000,
+        "fixed": 5000000,
+        "units": 250
+      }
+    ]
+  },
+  "simulation_registry": [
+    {
+      "id": "SIM01",
+      "chapter": "CH01.03",
+      "title": "Revenue vs profit vs cash",
+      "cases": "all",
+      "visual": "waterfall"
+    },
+    {
+      "id": "SIM02",
+      "chapter": "CH01.04",
+      "title": "Income goal to units",
+      "cases": "all",
+      "visual": "calculator"
+    },
+    {
+      "id": "SIM03",
+      "chapter": "CH02.04",
+      "title": "Business model comparison",
+      "cases": "A,B",
+      "visual": "matrix"
+    },
+    {
+      "id": "SIM04",
+      "chapter": "CH02.05",
+      "title": "Time capacity vs target units",
+      "cases": "A",
+      "visual": "slider"
+    },
+    {
+      "id": "SIM05",
+      "chapter": "CH03.05",
+      "title": "Demand evidence and test budget",
+      "cases": "A,B",
+      "visual": "decision tree"
+    },
+    {
+      "id": "SIM06",
+      "chapter": "CH04.01",
+      "title": "Ready goods vs development costs",
+      "cases": "A,B",
+      "visual": "comparison"
+    },
+    {
+      "id": "SIM07",
+      "chapter": "CH04.03",
+      "title": "Material substitution and unit cost",
+      "cases": "B",
+      "visual": "waterfall"
+    },
+    {
+      "id": "SIM08",
+      "chapter": "CH04.05",
+      "title": "Sample cost and revisions",
+      "cases": "B",
+      "visual": "timeline"
+    },
+    {
+      "id": "SIM09",
+      "chapter": "CH05.02",
+      "title": "Vendor MOQ vs capital",
+      "cases": "B",
+      "visual": "comparison"
+    },
+    {
+      "id": "SIM10",
+      "chapter": "CH05.03",
+      "title": "Deposit and balance timing",
+      "cases": "B",
+      "visual": "timeline"
+    },
+    {
+      "id": "SIM11",
+      "chapter": "CH06.01",
+      "title": "Cost breakdown",
+      "cases": "all",
+      "visual": "stacked bar"
+    },
+    {
+      "id": "SIM12",
+      "chapter": "CH06.02",
+      "title": "Overhead allocation",
+      "cases": "all",
+      "visual": "calculator"
+    },
+    {
+      "id": "SIM13",
+      "chapter": "CH06.03",
+      "title": "Markup vs margin",
+      "cases": "all",
+      "visual": "calculator"
+    },
+    {
+      "id": "SIM14",
+      "chapter": "CH06.04",
+      "title": "Channel fee and ads sensitivity",
+      "cases": "all",
+      "visual": "slider"
+    },
+    {
+      "id": "SIM15",
+      "chapter": "CH06.05",
+      "title": "Discount break-even",
+      "cases": "all",
+      "visual": "calculator"
+    },
+    {
+      "id": "SIM16",
+      "chapter": "CH06.06",
+      "title": "SKU audit",
+      "cases": "C",
+      "visual": "matrix"
+    },
+    {
+      "id": "SIM17",
+      "chapter": "CH07.01",
+      "title": "Income target ladder",
+      "cases": "all",
+      "visual": "calculator"
+    },
+    {
+      "id": "SIM18",
+      "chapter": "CH07.03",
+      "title": "Cash conversion timeline",
+      "cases": "all",
+      "visual": "line chart"
+    },
+    {
+      "id": "SIM19",
+      "chapter": "CH07.05",
+      "title": "Small batch vs upfront purchase",
+      "cases": "A",
+      "visual": "comparison"
+    },
+    {
+      "id": "SIM20",
+      "chapter": "CH08.02",
+      "title": "Three sell-through scenarios",
+      "cases": "all",
+      "visual": "dynamic chart"
+    },
+    {
+      "id": "SIM21",
+      "chapter": "CH08.04",
+      "title": "Inventory and capital exposure",
+      "cases": "all",
+      "visual": "slider"
+    },
+    {
+      "id": "SIM22",
+      "chapter": "CH09.05",
+      "title": "First sales test",
+      "cases": "A,B",
+      "visual": "tracker"
+    },
+    {
+      "id": "SIM23",
+      "chapter": "CH10.05",
+      "title": "Advertising unit economics",
+      "cases": "all",
+      "visual": "calculator"
+    },
+    {
+      "id": "SIM24",
+      "chapter": "CH11.04",
+      "title": "Restock decision",
+      "cases": "C",
+      "visual": "decision tree"
+    },
+    {
+      "id": "SIM25",
+      "chapter": "CH11.05",
+      "title": "Scaling stress test",
+      "cases": "B,C",
+      "visual": "scenario comparison"
+    }
+  ],
+  "module_fixtures": {
+    "SIM04": {
+      "minutes_per_day": 120,
+      "minutes_per_order": 15,
+      "working_days": 25,
+      "capacity_orders": 200
+    },
+    "SIM07": {
+      "material_delta": 5000,
+      "product_cost": 164000,
+      "contribution": 40400
+    },
+    "SIM08": {
+      "setup_base": 1000000,
+      "revision_extra": 250000,
+      "setup_revised": 1250000
+    },
+    "SIM12": {
+      "fixed": 1000000,
+      "planned_units": 100,
+      "allocated_per_unit": 10000
+    },
+    "SIM13": {
+      "markup": 0.6037735849056604,
+      "margin": 0.3764705882352941
+    },
+    "SIM14": {
+      "fee_rate": 0.15,
+      "contribution": 37750
+    },
+    "SIM15": {
+      "discount_rate": 0.1,
+      "fee_rate": 0.12,
+      "net_price": 229500,
+      "contribution": 22960,
+      "break_even": 44
+    },
+    "SIM19": {
+      "batch_goods_cost": 1700000,
+      "upfront_target_goods_cost": 7480000
+    },
+    "SIM23": {
+      "ad_spend": 500000,
+      "units": 15,
+      "orders": 15,
+      "customers": 15,
+      "price": 199000,
+      "contribution_before_ads_per_unit": 69000,
+      "roas": 5.97,
+      "cpa": 33333.333333333336,
+      "contribution_after_ads": 535000
+    },
+    "SIM24": {
+      "demand": 150,
+      "safety_stock": 20,
+      "remaining": 50,
+      "inbound": 0,
+      "suggested_units_before_validation": 120,
+      "goods_cost": 12000000
+    },
+    "SIM25": {
+      "base_qty": 100,
+      "expanded_qty": 200,
+      "base_goods_cost": 15900000,
+      "expanded_goods_cost": 31800000
+    }
+  }
+}

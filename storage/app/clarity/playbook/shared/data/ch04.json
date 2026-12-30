@@ -1,0 +1,2114 @@
+{
+ "schema": "CLARITY-CONTENT-1.0",
+ "version": "CH04-V01.0",
+ "status": "BATCH B2 PROOF — editorial production from manuscript V01 with logged corrections; not approved for publication",
+ "data_ref": "04_INCOME_SIMULATIONS/06_INCOME_SIMULATION_MASTER_DATA_V01.json",
+ "formula_ref": "04_INCOME_SIMULATIONS/engine/clarity-calc.mjs",
+ "derived_from": "03_MASTER_CONTENT/PART_II/CH04/19_CH04_PRODUCT_DEVELOPMENT_SYSTEM_MANUSCRIPT_V01.md",
+ "chapter": {
+  "id": "CH04",
+  "number": "04",
+  "part": "II",
+  "title": "Product Development System",
+  "title_id": "Sistem Pengembangan Produk",
+  "framework": [
+   "CF03"
+  ],
+  "stage": "DEVELOP",
+  "paths": [
+   "A",
+   "B",
+   "C"
+  ],
+  "page_range": [
+   41,
+   56
+  ],
+  "customer_question": "Bisakah produk ini dibuat sama setiap kali, dengan biaya yang masuk akal?",
+  "output": "Brief, spesifikasi, BOM dan rencana sample yang siap diteruskan ke sourcing",
+  "kit": "KIT-03 · VCP opsional",
+  "next": {
+   "id": "CH05",
+   "title": "Production & Supply Chain",
+   "page": 57
+  }
+ },
+ "sections": [
+  {
+   "content_id": "CH04.01",
+   "title": "Produk adalah kumpulan keputusan: beli jadi atau kembangkan",
+   "short": "Beli jadi vs develop",
+   "pages": [
+    41,
+    42
+   ]
+  },
+  {
+   "content_id": "CH04.02",
+   "title": "Product brief dan menerjemahkan kebutuhan jadi persyaratan",
+   "short": "Brief & persyaratan",
+   "pages": [
+    43,
+    44
+   ]
+  },
+  {
+   "content_id": "CH04.03",
+   "title": "Material, konstruksi, komponen dan trade-off biaya",
+   "short": "Material & konstruksi",
+   "pages": [
+    45,
+    46,
+    47
+   ]
+  },
+  {
+   "content_id": "CH04.04",
+   "title": "Techpack, BOM, ukuran, toleransi dan versi",
+   "short": "Techpack & BOM",
+   "pages": [
+    48,
+    49,
+    50
+   ]
+  },
+  {
+   "content_id": "CH04.05",
+   "title": "Sample dengan tujuan, evaluasi dan biaya revisi",
+   "short": "Sample & revisi",
+   "pages": [
+    51,
+    52,
+    53
+   ]
+  },
+  {
+   "content_id": "CH04.06",
+   "title": "Kualitas, packaging dan handoff pengembangan",
+   "short": "Kualitas & handoff",
+   "pages": [
+    54,
+    55,
+    56
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "id": "MOD-01A",
+   "sim": "SIM07",
+   "name": "Fashion Income Planner",
+   "page": 47,
+   "scope": "Hitung ulang kontribusi dan break-even setelah biaya material berubah (P0)"
+  }
+ ],
+ "pages": [
+  {
+   "page": 41,
+   "content_id": "CH04.01",
+   "layout": "T01",
+   "layout_name": "Chapter opener",
+   "opener": {
+    "photo": {
+     "asset": "PH11_buttons",
+     "caption": "Foto ilustratif (CC0). Bukan komponen CASE-A/B/C."
+    },
+    "headline": "Gambar yang bagus belum jadi produk. Produk adalah kumpulan keputusan.",
+    "intro": [
+     "Lo sudah punya arah produk dari CH03. Tugas sekarang bukan bikin gambar yang lebih bagus, tapi mengubah arah itu jadi barang yang bisa disediakan secara konsisten.",
+     "Gambar tidak menyampaikan seluruh informasi tentang ukuran, material, konstruksi atau kualitas. Dua vendor bisa membaca gambar yang sama dan menghasilkan barang yang berbeda."
+    ],
+    "pull": "Yang ditulis dan diukur bisa diulang. Yang cuma digambar, ditebak."
+   },
+   "lower": {
+    "left": [
+     {
+      "type": "outputs",
+      "title": "Empat pertanyaan pembuka",
+      "items": [
+       "Fungsi apa yang wajib dipenuhi?",
+       "Apa yang bisa dibeli jadi?",
+       "Apa yang perlu dikembangkan?",
+       "Berapa biaya yang sanggup ditanggung bisnis?"
+      ]
+     }
+    ],
+    "right": [
+     {
+      "type": "toc"
+     },
+     {
+      "type": "outputs",
+      "title": "Output bab",
+      "items": [
+       "Product brief + spesifikasi (KIT-03)",
+       "BOM, measurement sheet dan sample plan",
+       "Handoff ke sourcing dan costing (CH05–06)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "page": 42,
+   "content_id": "CH04.01",
+   "layout": "T06S",
+   "layout_name": "SIM06 route comparison",
+   "kicker": "04.01 — SIM06: BUY READY OR DEVELOP?",
+   "title": "Beli jadi, atau kembangkan sendiri?",
+   "dek": "Ada dua rute utama. Private label ada di antaranya, tergantung ruang perubahan yang diizinkan vendor. Jangan bikin techpack lengkap kalau spesifikasi supplier yang sudah diverifikasi sudah cukup.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "ledger",
+       "col": "1/7",
+       "title": "CASE-A · phone lanyard jadi",
+       "lines": [
+        [
+         "Barang {{A.qty}} × {{A.product}}",
+         "{{A.stockCost}}",
+         false
+        ],
+        [
+         "Biaya tetap",
+         "{{A.fixed}}",
+         false
+        ],
+        [
+         "Anggaran biaya jual",
+         "{{D06.A.sellBudget}}",
+         false
+        ],
+        [
+         "Cadangan",
+         "{{D06.A.reserve}}",
+         false
+        ]
+       ],
+       "total": [
+        "Modal",
+        "{{A.capital}}"
+       ]
+      },
+      {
+       "type": "ledger",
+       "col": "7/13",
+       "title": "CASE-B · tas yang dikembangkan",
+       "lines": [
+        [
+         "Modal",
+         "{{B.capital}}",
+         false
+        ],
+        [
+         "Development",
+         "{{B.setup}}",
+         true
+        ],
+        [
+         "Barang {{B.qty}} × {{B.product}}",
+         "{{B.stockCost}}",
+         true
+        ]
+       ],
+       "total": [
+        "Sisa sebelum biaya jual & tetap",
+        "{{B.afterStock}}"
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "p",
+       "col": "1/13",
+       "texts": [
+        "Komitmen CASE-B {{D06.B.commit|w}} dari modal {{B.capital|w}}. Ini dua bisnis berbeda, bukan dua penawaran setara untuk produk yang sama. Biaya development bukan biaya rutin bulanan, dan margin tidak bisa dibandingkan tanpa memperhitungkan fungsi dan risiko."
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "head": [
+        "Rute",
+        "Fokus pemeriksaan",
+        "Bukti yang diperlukan",
+        "Biaya awal",
+        "Ketidakpastian utama"
+       ],
+       "rows": [
+        [
+         "Ready goods (sourcing)",
+         "Barang aktual, konsistensi lot, restock, hak jual, info produk",
+         "Barang nyata, quotation, QC, restock",
+         "Pembelian + biaya terkait",
+         "Konsistensi dan ketersediaan"
+        ],
+        [
+         "Private label",
+         "Ruang perubahan yang diizinkan vendor",
+         "Spesifikasi vendor + perubahan tertulis",
+         "Pembelian + perubahan",
+         "Batas modifikasi, MOQ"
+        ],
+        [
+         "Development",
+         "Brief, pattern, sample, revisi, approval",
+         "Brief, sample, quotation, rencana pilot",
+         "Setup + biaya barang",
+         "Revisi, lead time, kualitas"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/8",
+       "title": "Bandingkan dua alternatif · kebutuhan customer yang sama",
+       "cls": "blank",
+       "head": [
+        "Parameter",
+        "Alternatif 1",
+        "Alternatif 2"
+       ],
+       "rows": [
+        [
+         "Quantity",
+         "",
+         ""
+        ],
+        [
+         "Biaya produk lengkap",
+         "",
+         ""
+        ],
+        [
+         "Setup / development",
+         "",
+         ""
+        ],
+        [
+         "Biaya jual · waktu sampai siap jual",
+         "",
+         ""
+        ],
+        [
+         "Sisa kas sebelum biaya lain",
+         "",
+         ""
+        ],
+        [
+         "Batas risiko · keputusan eksplorasi",
+         "",
+         ""
+        ]
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "action",
+         "text": "Ambil Product Opportunity Canvas. Tulis fungsi wajib, target biaya, alternatif sourcing, bukti yang kurang, dan batas biaya eksperimen. Target cost belum ada? Kembali ke CH03 hlm. 36."
+        },
+        {
+         "type": "warn",
+         "label": "BELUM ADA IZIN PRODUKSI",
+         "text": "Tahap ini hanya eksplorasi. Tidak ada pembayaran bulk atau produksi massal."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "SIM06 · BUSINESS SIMULATION · CASE-A dan CASE-B fiktif, Income Simulation Master Data V01. Rincian batch CASE-A ada di CH07 hlm. 93 (DL-016)."
+  },
+  {
+   "page": 43,
+   "content_id": "CH04.02",
+   "layout": "T09B",
+   "layout_name": "Product brief",
+   "kicker": "04.02 — THE PRODUCT BRIEF",
+   "title": "Brief adalah kesepakatan, bukan daftar fitur.",
+   "dek": "Tulis siapa pengguna, situasi pemakaian, ukuran/fit, fungsi wajib, preferensi visual, batas biaya, quantity indikatif, bukti kualitas, dan hal yang tidak boleh diubah. Cantumkan versi dan tanggal.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/8",
+       "title": "Contoh konseptual · CASE-B",
+       "head": [
+        "Field",
+        "Isi",
+        "Status"
+       ],
+       "rows": [
+        [
+         "Pengguna / use case",
+         "Urban daily carry",
+         "UNKNOWN · hipotesis, perlu diuji"
+        ],
+        [
+         "Fungsi wajib",
+         "Akses kompartemen utama, organisasi barang",
+         "TARGET"
+        ],
+        [
+         "Target harga bersih",
+         "{{B.price}}",
+         "TARGET"
+        ],
+        [
+         "Target biaya produk",
+         "{{B.product}}",
+         "TARGET · fixture, belum quotation nyata"
+        ],
+        [
+         "Bukti",
+         "Hasil ukur, uji pakai, quote, foto sample",
+         "UNKNOWN · belum ada"
+        ],
+        [
+         "Batas development",
+         "{{B.setup|w}} di skenario awal",
+         "TARGET"
+        ]
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "cards",
+         "cols": 1,
+         "items": [
+          {
+           "tag": "TARGET",
+           "title": "Yang ingin dicapai",
+           "body": "Angka atau kondisi yang ditetapkan sebelum sample."
+          },
+          {
+           "tag": "ACTUAL",
+           "title": "Yang sudah terbukti",
+           "body": "Hasil ukur, quotation tertulis, foto sample dengan ID.",
+           "hi": true
+          },
+          {
+           "tag": "UNKNOWN",
+           "title": "Yang belum diketahui",
+           "body": "Ditulis “belum diketahui”, bukan nol atau asumsi diam-diam."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "p",
+       "col": "1/6",
+       "texts": [
+        "Konsep tas urban harian belum berarti harus punya banyak kompartemen. Tanyakan barang apa yang dibawa, bagaimana pengguna mengaksesnya, dan batas ukuran yang relevan.",
+        "Jangan mengarang kapasitas atau kemampuan menahan beban. Itu klaim yang butuh metode dan bukti."
+       ]
+      },
+      {
+       "type": "worksheet",
+       "col": "6/13",
+       "title": "Product brief · versi ___ · tanggal ___",
+       "rows": [
+        "Pengguna · situasi pemakaian",
+        "Ukuran / fit",
+        "Fungsi wajib (MUST)",
+        "Preferensi visual",
+        "Target harga bersih · target biaya",
+        "Quantity indikatif",
+        "Bukti kualitas yang diminta",
+        "Tidak boleh diubah tanpa approval"
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "action",
+       "col": "1/13",
+       "text": "Isi brief dengan target dan cara membuktikannya. Tandai TARGET, ACTUAL dan UNKNOWN secara berbeda, supaya vendor tahu mana yang sudah pasti."
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-B fiktif. Isi brief adalah contoh konseptual, bukan spesifikasi final."
+  },
+  {
+   "page": 44,
+   "content_id": "CH04.02",
+   "layout": "T07R",
+   "layout_name": "Requirement map",
+   "kicker": "04.02 — TRANSLATE NEEDS INTO REQUIREMENTS",
+   "title": "Terjemahkan kebutuhan jadi persyaratan.",
+   "dek": "“Nyaman dipakai” terlalu luas untuk vendor. Ubah jadi kondisi pemakaian, cara pemeriksaan dan hasil yang bisa diterima.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "nodes",
+       "col": "1/13",
+       "items": [
+        [
+         "NEED",
+         "Apa yang dibutuhkan pengguna"
+        ],
+        [
+         "REQUIREMENT",
+         "Kondisi yang harus dipenuhi produk"
+        ],
+        [
+         "VERIFICATION",
+         "Cara memeriksanya"
+        ],
+        [
+         "ACCEPTANCE",
+         "Batas lolos yang disepakati"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "head": [
+        "Need",
+        "Requirement",
+        "Verification",
+        "Acceptance"
+       ],
+       "rows": [
+        [
+         "Akses mudah",
+         "Letak bukaan sesuai gambar",
+         "Demo pakai dengan barang representatif",
+         "Kriteria disepakati: ___"
+        ],
+        [
+         "Fit",
+         "Titik ukur dan toleransi",
+         "Ukur sample",
+         "___"
+        ],
+        [
+         "Visual",
+         "Warna dan finishing",
+         "Bandingkan dengan swatch",
+         "___"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "defs",
+       "col": "1/13",
+       "items": [
+        [
+         "Tas",
+         "Bag",
+         "Bukaan, organisasi, jalur beban strap."
+        ],
+        [
+         "Apparel",
+         "Apparel",
+         "Fit dan titik ukur di kondisi ukur yang disepakati."
+        ],
+        [
+         "Footwear",
+         "Footwear",
+         "Fit dan pemeriksaan konstruksi sesuai metode kategori."
+        ],
+        [
+         "Aksesori",
+         "Accessories",
+         "Kompatibilitas dan cara pemakaian."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 3,
+       "items": [
+        {
+         "tag": "MUST",
+         "title": "Tanpa ini fungsi utama gagal",
+         "hi": true
+        },
+        {
+         "tag": "NICE",
+         "title": "Menambah nilai kalau biayanya masuk"
+        },
+        {
+         "tag": "DEFER",
+         "title": "Ditunda ke versi berikutnya"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/7",
+       "label": "BATAS TEKNIS",
+       "text": "Batas teknis ditetapkan sesuai risiko oleh pihak yang kompeten, bukan angka universal. Setiap fitur baru perlu alasan, biaya dan dampaknya ke konstruksi."
+      },
+      {
+       "type": "action",
+       "col": "7/13",
+       "text": "Pilih tiga fungsi wajib dan satu fitur yang ditunda. Tentukan siapa yang berhak menyetujui perubahan."
+      }
+     ]
+    }
+   ],
+   "note": "Contoh persyaratan bersifat ilustratif. Angka acceptance diisi sesuai produk lo."
+  },
+  {
+   "page": 45,
+   "content_id": "CH04.03",
+   "layout": "T06M",
+   "layout_name": "Material specification",
+   "kicker": "04.03 — MATERIAL IS NOT JUST A NAME",
+   "title": "Material lebih dari sekadar nama.",
+   "dek": "Spesifikasi kain perlu lebih dari nama dagang: komposisi serat, konstruksi, kode supplier, warna, finishing/coating, lebar efektif, berat bila relevan, lot, dan kebutuhan performa.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "defs",
+       "col": "1/13",
+       "items": [
+        [
+         "Denier",
+         "Linear density",
+         "Massa benang dalam gram per 9.000 meter. Bukan ukuran langsung kekuatan kain: D600 dan D1000 tidak otomatis bisa diranking dari angka itu saja. [SRC-CH04-01]"
+        ],
+        [
+         "GSM",
+         "Mass per area",
+         "Gram per meter persegi. Bukan indikator langsung ketahanan."
+        ],
+        [
+         "Konstruksi & finishing",
+         "Construction & finish",
+         "Ikut menentukan kecocokan, bersama hasil uji yang relevan."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/8",
+       "title": "Yang perlu diperiksa per kategori",
+       "head": [
+        "Kategori",
+        "Material / komponen"
+       ],
+       "rows": [
+        [
+         "Tas",
+         "Outer, lining, reinforcement, webbing, zipper, hardware"
+        ],
+        [
+         "Apparel",
+         "Kain utama, rib/interlining, benang, kancing/zipper"
+        ],
+        [
+         "Footwear",
+         "Upper, lining, insole, outsole, sambungan"
+        ],
+        [
+         "Aksesori",
+         "Strap, attachment, komponen kontak kulit, finishing"
+        ]
+       ]
+      },
+      {
+       "type": "photo",
+       "col": "8/13",
+       "asset": "PH13_linen",
+       "caption": "Foto ilustratif (CC0). Tekstur kain tidak menunjukkan spesifikasi.",
+       "h": 44
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "list",
+       "col": "1/7",
+       "style": "boxchk",
+       "title": "Spesifikasi material yang dicatat",
+       "items": [
+        "Komposisi serat dan konstruksi",
+        "Kode supplier dan warna",
+        "Finishing / coating",
+        "Lebar efektif · berat bila relevan",
+        "Nomor lot",
+        "Kebutuhan performa dan buktinya"
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "7/13",
+       "blocks": [
+        {
+         "type": "warn",
+         "label": "NAMA MEREK MATERIAL",
+         "text": "Jangan pakai nama merek material untuk bahan generik. Klaim performa butuh bukti yang sesuai klaimnya."
+        },
+        {
+         "type": "action",
+         "text": "Minta swatch berlabel, spesifikasi tertulis, dan bukti yang sesuai dengan klaim."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "SRC-CH04-01 · NEEDS_RECHECK sebelum rilis (XC-02b)."
+  },
+  {
+   "page": 46,
+   "content_id": "CH04.03",
+   "layout": "T07X",
+   "layout_name": "Construction map",
+   "kicker": "04.03 — CONSTRUCTION & COMPONENTS",
+   "title": "Konstruksi dan komponen.",
+   "dek": "Material bagus belum cukup kalau konstruksinya tidak sesuai. Periksa jalur beban, sambungan, titik lipat, bukaan, dan komponen yang bergerak.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "bagMap",
+       "id": "VIS-CH04-06",
+       "caption": "Peta komponen tas generik, bukan produk CASE-B. Ilustrasi original; perlu review teknis sebelum rilis."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "p",
+       "col": "1/7",
+       "texts": [
+        "Tas: sambungan strap, dasar, zipper dan penguatan. Apparel: sambungan dan fit saat bergerak. Footwear: sambungan upper dan sole, serta kecocokan pemakaian.",
+        "Zipper dipilih berdasarkan kebutuhan pemakaian, kompatibilitas dan cara pemasangan. Panduan produsen zipper memberi contoh pentingnya pemilihan dan uji fungsi komponen [SRC-CH04-02, 03]. Itu tidak membuktikan produk tertentu memakai komponen merek itu, atau otomatis berkualitas tinggi."
+       ]
+      },
+      {
+       "type": "warn",
+       "col": "7/13",
+       "label": "ANGKA BEBAN",
+       "text": "Jangan menetapkan angka beban aman atau ketahanan tanpa metode dan verifikasi yang relevan."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Lembar komponen · isi",
+       "cls": "blank",
+       "head": [
+        "Komponen",
+        "Fungsi",
+        "Supplier / kode",
+        "Mode kegagalan",
+        "Pemeriksaan",
+        "Kriteria",
+        "Bukti · PIC"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 3,
+     "blocks": [
+      {
+       "type": "sources",
+       "col": "1/13"
+      }
+     ]
+    }
+   ],
+   "note": "Foto detail dan diagram penampang boleh dipakai, tapi tandai sebagai ilustrasi konseptual."
+  },
+  {
+   "page": 47,
+   "content_id": "CH04.03",
+   "layout": "T06T",
+   "layout_name": "SIM07 material trade-off",
+   "kicker": "04.03 — SIM07: MATERIAL TRADE-OFF",
+   "title": "Material naik Rp5.000. Apa yang berubah?",
+   "dek": "CASE-B mempertimbangkan outer yang lebih mahal. Hitung dampaknya ke kontribusi, break-even dan komitmen batch sebelum memutuskan.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "chain",
+       "col": "1/13",
+       "cls": "light",
+       "items": [
+        {
+         "label": "Harga jual",
+         "token": "B.price"
+        },
+        {
+         "label": "Biaya produk baru",
+         "token": "D07.product",
+         "minus": true
+        },
+        {
+         "label": "Fee 12%",
+         "token": "B.sell.channel_fee",
+         "minus": true
+        },
+        {
+         "label": "Iklan / unit",
+         "token": "B.sell.acquisition",
+         "minus": true
+        },
+        {
+         "label": "Kontribusi baru",
+         "token": "D07.contribution",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/8",
+       "title": "Baseline vs alternatif",
+       "head": [
+        "Parameter",
+        "Baseline",
+        "Alternatif"
+       ],
+       "rows": [
+        [
+         "Outer",
+         "{{B.bom.outer_material}}",
+         "{{D07.outer}}"
+        ],
+        [
+         "Biaya produk",
+         "{{B.product}}",
+         "{{D07.product}}"
+        ],
+        [
+         "Kontribusi / unit",
+         "{{B.contribution}}",
+         "{{D07.contribution}}"
+        ],
+        [
+         "Break-even (biaya tetap {{B.fixed}})",
+         "{{B.be}} unit",
+         "{{D07.be}} unit"
+        ],
+        [
+         "Unit untuk target laba {{B.target|w}}",
+         "{{B.targetUnits}}",
+         "{{D07.tu}}"
+        ],
+        [
+         "Komitmen barang {{B.qty}} unit",
+         "{{B.stockCost}}",
+         "+{{D07.batchDelta}}"
+        ]
+       ]
+      },
+      {
+       "type": "bars",
+       "col": "8/13",
+       "title": "Kontribusi per unit",
+       "items": [
+        {
+         "label": "Baseline",
+         "token": "B.contribution"
+        },
+        {
+         "label": "Outer +{{D07.delta}}",
+         "token": "D07.contribution",
+         "hi": true
+        }
+       ],
+       "caption": "Turun {{D07.delta}} atau {{D07.dropPct}}. Kalau 100 unit terjual semua, selisih kontribusi {{D07.batchDelta}}."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/7",
+       "label": "TIDAK DIASUMSIKAN",
+       "text": "Material lebih mahal tidak otomatis menaikkan demand atau kualitas. Bandingkan secara setara: fungsi, bukti, sample dan lead time."
+      },
+      {
+       "type": "module",
+       "col": "7/13",
+       "id": "MOD-01A",
+       "text": "Ubah biaya produk untuk melihat kontribusi, break-even dan target unit yang baru."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Catatan substitusi material",
+       "rows": [
+        "Komponen · material lama → baru",
+        "Alasan substitusi",
+        "Bukti fungsi (sample, uji, spesifikasi)",
+        "Selisih biaya / unit · per batch",
+        "Pengaruh ke sample dan lead time",
+        "Keputusan · approver · tanggal"
+       ]
+      },
+      {
+       "type": "action",
+       "col": "8/13",
+       "text": "Bandingkan secara setara. Kalau perubahan disetujui, revisi brief dan costing, lalu cek ulang kontribusi di Income Planner."
+      }
+     ]
+    }
+   ],
+   "note": "SIM07 · BUSINESS SIMULATION · CASE-B fiktif, Income Simulation Master Data V01. Target unit untuk alternatif dihitung engine CALC-1.1.0."
+  },
+  {
+   "page": 48,
+   "content_id": "CH04.04",
+   "layout": "T07P",
+   "layout_name": "Techpack anatomy",
+   "kicker": "04.04 — TECHPACK: THE SOURCE OF PRODUCT TRUTH",
+   "title": "Techpack: satu sumber kebenaran produk.",
+   "dek": "Techpack adalah paket komunikasi spesifikasi produk. Detailnya tergantung kategori dan vendor. Gambar referensi menjelaskan arah; gambar teknis menjelaskan bagian yang perlu dibuat.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 3,
+       "title": "Anatomi techpack",
+       "items": [
+        {
+         "tag": "01",
+         "title": "Gambar teknis",
+         "body": "Depan, belakang, detail. Hak pakai gambar dan desain jelas."
+        },
+        {
+         "tag": "02",
+         "title": "Ukuran & toleransi",
+         "body": "Titik ukur, metode, rentang."
+        },
+        {
+         "tag": "03",
+         "title": "BOM",
+         "body": "Material, komponen, satuan, kode supplier."
+        },
+        {
+         "tag": "04",
+         "title": "Konstruksi",
+         "body": "Metode sambungan dan penguatan."
+        },
+        {
+         "tag": "05",
+         "title": "Warna, label, packaging",
+         "body": "Swatch, label, isi kemasan."
+        },
+        {
+         "tag": "06",
+         "title": "Testing & revisi",
+         "body": "Catatan uji dan riwayat versi.",
+         "hi": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/8",
+       "title": "Register dokumen · isi",
+       "cls": "blank",
+       "head": [
+        "Dokumen",
+        "ID / versi",
+        "Pemilik",
+        "Status"
+       ],
+       "rows": [
+        [
+         "Brief",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Technical drawing",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Measurement sheet",
+         "",
+         "",
+         ""
+        ],
+        [
+         "BOM",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Sample log",
+         "",
+         "",
+         ""
+        ]
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "8/13",
+       "blocks": [
+        {
+         "type": "boxLine",
+         "label": "RESELLER",
+         "text": "Simpan spesifikasi supplier, foto barang aktual dan acceptance criteria sebagai pengganti techpack."
+        },
+        {
+         "type": "boxNavy",
+         "label": "KONSEPTUAL · VCP",
+         "text": "VCP bisa membantu merapikan brief. Fitur aktual VCP belum diaudit; format manual di halaman ini tetap bisa dipakai."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "action",
+       "col": "1/13",
+       "text": "Simpan satu master, bukan gambar yang tersebar di chat. Minta vendor mengonfirmasi versi yang mereka terima."
+      }
+     ]
+    }
+   ],
+   "note": "Techpack lengkap tidak selalu perlu. Sesuaikan dengan rute dan risiko produk."
+  },
+  {
+   "page": 49,
+   "content_id": "CH04.04",
+   "layout": "T06B",
+   "layout_name": "BOM & cost reconciliation",
+   "kicker": "04.04 — BOM & COST RECONCILIATION",
+   "title": "BOM dan rekonsiliasi biaya.",
+   "dek": "BOM mencatat komponen fisik: satuan, consumption, allowance, kode supplier, harga. Lembar costing menggabungkan BOM dengan jasa dan biaya produk lain. Biaya yang sudah termasuk quotation jangan dimasukkan lagi.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/7",
+       "title": "CASE-B · alokasi per unit (bukan consumption aktual)",
+       "cls": "tight",
+       "head": [
+        "Komponen / biaya",
+        "Rp/unit"
+       ],
+       "rows": [
+        [
+         "Outer",
+         "{{B.bom.outer_material}}"
+        ],
+        [
+         "Lining",
+         "{{B.bom.lining}}"
+        ],
+        [
+         "Zipper / hardware",
+         "{{B.bom.hardware_zipper}}"
+        ],
+        [
+         "Webbing",
+         "{{B.bom.webbing}}"
+        ],
+        [
+         "Packaging",
+         "{{B.bom.packaging}}"
+        ],
+        [
+         "Labor",
+         "{{B.bom.labor}}"
+        ],
+        [
+         "QC",
+         "{{B.bom.qc}}"
+        ],
+        [
+         "Inbound",
+         "{{B.bom.inbound_freight}}"
+        ],
+        [
+         "Total biaya produk",
+         "{{B.product}}"
+        ]
+       ]
+      },
+      {
+       "type": "stack",
+       "col": "7/13",
+       "blocks": [
+        {
+         "type": "bars",
+         "title": "Komposisi biaya produk",
+         "items": [
+          {
+           "label": "Material fisik + packaging",
+           "token": "D49.physical"
+          },
+          {
+           "label": "Jasa + inbound",
+           "token": "D49.services"
+          }
+         ],
+         "max": 159000
+        },
+        {
+         "type": "warn",
+         "label": "JANGAN DOBEL",
+         "text": "Allowance dihitung sekali. Vendor barang jadi yang memberi harga lengkap (mis. CASE-A {{A.product}}) tidak perlu dipecah dengan angka karangan."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "formulas",
+       "col": "1/13",
+       "items": [
+        [
+         "Extended cost per komponen",
+         "consumption × harga per satuan yang kompatibel, allowance hanya sekali"
+        ]
+       ],
+       "caption": "Catat juga yang belum diketahui (unknown) dan apa saja yang sudah termasuk (inclusions)."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "BOM kosong · isi",
+       "cls": "blank tall",
+       "head": [
+        "Part",
+        "Satuan",
+        "Consumption",
+        "Allowance",
+        "Supplier",
+        "Harga / satuan",
+        "Extended cost",
+        "Bukti"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-B fiktif. Total {{B.product}} = {{D49.physical}} + {{D49.services}}."
+  },
+  {
+   "page": 50,
+   "content_id": "CH04.04",
+   "layout": "T07M",
+   "layout_name": "Measurement & version",
+   "kicker": "04.04 — MEASURE, TOLERATE, VERSION",
+   "title": "Ukur, beri toleransi, beri versi.",
+   "dek": "Spesifikasi ukuran harus menyebut titik ukur, metode dan toleransi. Contoh di bawah adalah dimensi tas fiktif, bukan CASE-B final.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "measure",
+       "id": "VIS-CH04-10",
+       "caption": "Ilustrasi: target 42 cm ±0,5 cm. 42,3 cm memenuhi rentang 41,5–42,5 cm; 42,8 cm tidak. Toleransi ini bukan standar."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "p",
+       "col": "1/7",
+       "texts": [
+        "Apparel butuh titik ukur yang konsisten pada kondisi ukur yang disepakati. Footwear perlu ukuran dan fit sesuai metode kategorinya. Tetapkan toleransi berdasarkan fungsi dan proses."
+       ]
+      },
+      {
+       "type": "matrix",
+       "col": "7/13",
+       "cls": "blank",
+       "head": [
+        "Titik ukur",
+        "Target",
+        "Toleransi",
+        "Actual",
+        "Status"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "nodes",
+       "col": "1/13",
+       "title": "Version control",
+       "items": [
+        [
+         "V01",
+         "Draft"
+        ],
+        [
+         "V02",
+         "Revisi + alasan"
+        ],
+        [
+         "V03",
+         "Approved untuk scope tertentu"
+        ]
+       ],
+       "caption": "Setiap perubahan mencatat alasan, dampak ke material/biaya/fit/lead time, approver dan tanggal. Jangan timpa spesifikasi yang sudah disetujui: arsipkan, minta acknowledgement vendor, dan buka lagi gate yang terdampak."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Change log · isi",
+       "cls": "blank",
+       "head": [
+        "Versi",
+        "Perubahan",
+        "Alasan",
+        "Dampak material / biaya / fit / lead time",
+        "Approver",
+        "Tanggal"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Contoh dimensi dan toleransi fiktif (XC-22). Diagram adalah ilustrasi konseptual original."
+  },
+  {
+   "page": 51,
+   "content_id": "CH04.05",
+   "layout": "T07S",
+   "layout_name": "Sample flow",
+   "kicker": "04.05 — SAMPLE WITH A PURPOSE",
+   "title": "Sample dibuat untuk menjawab pertanyaan.",
+   "dek": "Bukan sekadar mendapat produk yang bagus difoto. Satu sample bisa menjawab beberapa pertanyaan, tapi tidak membuktikan konsistensi produksi massal.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "nodes",
+       "col": "1/13",
+       "items": [
+        [
+         "01",
+         "Brief"
+        ],
+        [
+         "02",
+         "Quote awal"
+        ],
+        [
+         "03",
+         "Sample"
+        ],
+        [
+         "04",
+         "Evaluasi"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 3,
+     "blocks": [
+      {
+       "type": "nodes",
+       "col": "1/13",
+       "items": [
+        [
+         "05",
+         "Revisi"
+        ],
+        [
+         "06",
+         "Review sample final"
+        ],
+        [
+         "07",
+         "Quote final"
+        ],
+        [
+         "08",
+         "Approval scope terbatas"
+        ]
+       ],
+       "caption": "Mulai costing sementara sebelum sample. Setujui lingkup dan biaya sample secara terpisah."
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 3,
+       "title": "Tujuan sample · pilih yang mau dijawab",
+       "items": [
+        {
+         "tag": "PROPORSI",
+         "title": "Bentuk dan skala"
+        },
+        {
+         "tag": "FIT",
+         "title": "Ukuran di badan / barang"
+        },
+        {
+         "tag": "FUNGSI",
+         "title": "Dipakai sesuai use case",
+         "hi": true
+        },
+        {
+         "tag": "KONSTRUKSI",
+         "title": "Sambungan dan penguatan"
+        },
+        {
+         "tag": "MATERIAL",
+         "title": "Tampilan dan perilaku bahan"
+        },
+        {
+         "tag": "PROSES",
+         "title": "Kesiapan dibuat berulang"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "stack",
+       "col": "1/7",
+       "blocks": [
+        {
+         "type": "warn",
+         "label": "JANGAN LOLOSKAN KARENA CANTIK",
+         "text": "Kalau material tidak sesuai, sample tidak lolos hanya karena tampilannya bagus. Barang jadi: periksa barang aktual dan konsistensi batch; sample katalog belum tentu identik dengan pesanan."
+        }
+       ]
+      },
+      {
+       "type": "worksheet",
+       "col": "7/13",
+       "title": "Sample plan",
+       "rows": [
+        "Sample ID · versi brief",
+        "Pertanyaan uji",
+        "Biaya · target tanggal",
+        "Bukti yang dikumpulkan",
+        "Batas revisi · PIC"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Alur sample adalah usulan metode, bukan prosedur vendor tertentu."
+  },
+  {
+   "page": 52,
+   "content_id": "CH04.05",
+   "layout": "T09L",
+   "layout_name": "Revision log",
+   "kicker": "04.05 — SAMPLE EVALUATION & REVISION LOG",
+   "title": "Evaluasi sample terhadap kriteria, bukan selera.",
+   "dek": "Periksa sample terhadap kriteria yang sudah disepakati. Dokumentasikan foto dengan ID, hasil ukur, uji fungsi dan masalah yang ditemukan.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Log evaluasi",
+       "head": [
+        "Issue",
+        "Requirement",
+        "Observasi",
+        "Severity",
+        "Koreksi",
+        "Recheck"
+       ],
+       "rows": [
+        [
+         "EX-01",
+         "Bukaan sesuai gambar",
+         "Slider tersendat (fiktif)",
+         "Major (ilustratif)",
+         "Periksa pemasangan / komponen",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       "cls": "blank tall"
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 2,
+       "items": [
+        {
+         "tag": "CACAT",
+         "title": "Tidak memenuhi requirement",
+         "body": "Perbaikan jadi tanggung jawab yang disepakati. Catat penyebab dan recheck seluruh area terdampak.",
+         "hi": true
+        },
+        {
+         "tag": "PREFERENSI",
+         "title": "Requirement tetap terpenuhi, selera berubah",
+         "body": "Ini perubahan desain. Butuh versi baru brief, biaya dan timeline yang disepakati dulu."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/7",
+       "label": "BUKAN UJI LAB",
+       "text": "Hindari klaim laboratorium dari pengujian informal. Kalau risiko keselamatan atau performa butuh uji profesional, tahan keputusan sampai buktinya ada."
+      },
+      {
+       "type": "action",
+       "col": "7/13",
+       "text": "Sepakati tanggung jawab biaya dan timeline sebelum revisi. Review ulang seluruh area yang terdampak, bukan hanya titik yang diperbaiki."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "photo",
+       "col": "1/13",
+       "asset": "PH02_bag_zipper",
+       "caption": "Foto ilustratif (CC0). Bukan sample CASE-B dan bukan bukti cacat.",
+       "h": 36
+      }
+     ]
+    }
+   ],
+   "note": "EX-01 adalah contoh fiktif. Severity ditentukan sesuai risiko produk lo."
+  },
+  {
+   "page": 53,
+   "content_id": "CH04.05",
+   "layout": "T06C",
+   "layout_name": "SIM08 revision cost",
+   "kicker": "04.05 — SIM08: THE COST OF ONE MORE REVISION",
+   "title": "Satu revisi lagi, berapa harganya?",
+   "dek": "Anggaran development CASE-B {{B.setup|w}}. Satu revisi tambahan {{D08.extra}} dibayar sebelum settlement. Ini varian simulasi, bukan perubahan baseline.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "head": [
+        "",
+        "Baseline",
+        "+ satu revisi"
+       ],
+       "rows": [
+        [
+         "Setup / development",
+         "{{B.setup}}",
+         "{{D08.setup}}"
+        ],
+        [
+         "Komitmen development + {{B.qty}} unit",
+         "{{D06.B.commit}}",
+         "{{D08.commit}}"
+        ],
+        [
+         "Sisa kas sebelum biaya jual",
+         "{{B.afterStock}}",
+         "{{D08.left}}"
+        ],
+        [
+         "Laba setelah development (60 unit terjual)",
+         "{{B.base.afterSetup}}",
+         "{{D08.after60}}"
+        ],
+        [
+         "Saldo kas terendah (hari 20)",
+         "{{T10.b3}}",
+         "{{D08.min}}"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "diagram",
+       "col": "1/13",
+       "kind": "cashTimeline",
+       "opts": {
+        "variant": "revision"
+       },
+       "id": "VIS-CH04-13",
+       "caption": "Garis navy: jadwal CASE-B baseline. Garis oranye: dengan revisi tambahan. Laba operasi rutin {{B.base.profit}} di 60 unit tidak berubah; yang berubah setup dan saldo terendah."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "p",
+       "col": "1/7",
+       "texts": [
+        "Satu revisi bisa diperlukan untuk memperbaiki fungsi. Keputusannya bukan selalu menghindari revisi, tapi memahami biaya, manfaat dan pendanaannya."
+       ]
+      },
+      {
+       "type": "action",
+       "col": "7/13",
+       "text": "Catat revisi wajib, biaya tambahan, tanggal bayar, hasil yang diharapkan, dan apakah cadangan masih cukup. Dana tidak cukup? HOLD."
+      }
+     ]
+    }
+   ],
+   "note": "SIM08 · BUSINESS SIMULATION · CASE-B fiktif. Jadwal kas lengkap di CH05 hlm. 63."
+  },
+  {
+   "page": 54,
+   "content_id": "CH04.06",
+   "layout": "T09Q",
+   "layout_name": "Quality specification",
+   "kicker": "04.06 — QUALITY IS A SPECIFICATION",
+   "title": "Kualitas adalah spesifikasi.",
+   "dek": "Kualitas perlu definisi yang bisa diperiksa: karakteristik, metode, alat, jumlah pemeriksaan dan kriteria penerimaan, semua ditetapkan sebelum produksi.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "matrix",
+       "col": "1/13",
+       "title": "Rencana kualitas · isi",
+       "cls": "blank tall",
+       "head": [
+        "Requirement",
+        "Metode",
+        "Acceptance",
+        "Bukti",
+        "PIC"
+       ],
+       "rows": [
+        [
+         "Dimensi",
+         "Alat ukur: ___",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Fungsi",
+         "Prosedur disepakati: ___",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Material",
+         "Bandingkan dengan swatch / bukti: ___",
+         "",
+         "",
+         ""
+        ],
+        [
+         "Finishing",
+         "Inspeksi visual: ___",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 3,
+       "title": "Klasifikasi sesuai risiko produk",
+       "items": [
+        {
+         "tag": "CRITICAL",
+         "title": "Risiko serius, mis. keselamatan",
+         "body": "HOLD. Tidak bisa ditutupi skor rata-rata.",
+         "hi": true
+        },
+        {
+         "tag": "MAJOR",
+         "title": "Mengganggu fungsi atau kesesuaian penting"
+        },
+        {
+         "tag": "MINOR",
+         "title": "Penyimpangan ringan sesuai kesepakatan"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/7",
+       "label": "KLAIM BUTUH BUKTI",
+       "text": "Waterproof, ketahanan beban atau ramah lingkungan butuh bukti yang sesuai. Uji material tidak otomatis membuktikan performa produk jadi. Inspeksi internal bukan sertifikasi."
+      },
+      {
+       "type": "photo",
+       "col": "7/13",
+       "asset": "PH04_thread",
+       "caption": "Foto ilustratif (CC0).",
+       "h": 40
+      }
+     ]
+    }
+   ],
+   "note": "Contoh klasifikasi bukan standar universal."
+  },
+  {
+   "page": 55,
+   "content_id": "CH04.06",
+   "layout": "T07K",
+   "layout_name": "Packaging",
+   "kicker": "04.06 — PACKAGING IS PART OF THE PRODUCT",
+   "title": "Packaging bagian dari produk.",
+   "dek": "Packaging melindungi, memudahkan identifikasi, memberi informasi, dan mendukung fulfillment. Aturan label, keselamatan dan klaim berbeda per kategori dan pasar.",
+   "rows": [
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "cards",
+       "col": "1/13",
+       "cols": 4,
+       "items": [
+        {
+         "tag": "01",
+         "title": "Melindungi",
+         "body": "Dari rusak selama simpan dan kirim."
+        },
+        {
+         "tag": "02",
+         "title": "Identifikasi",
+         "body": "Label SKU / barcode bila dipakai."
+        },
+        {
+         "tag": "03",
+         "title": "Informasi",
+         "body": "Instruksi pakai dan perawatan yang benar."
+        },
+        {
+         "tag": "04",
+         "title": "Fulfillment",
+         "body": "Ukuran, isi paket, kondisi kirim."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "stack",
+       "col": "1/7",
+       "blocks": [
+        {
+         "type": "boxLine",
+         "label": "CASE-B",
+         "text": "Packaging dialokasikan {{B.bom.packaging}}/unit di dalam biaya produk {{B.product}}. Kalau supplier sudah memasukkannya, jangan dihitung lagi. Ongkir ke customer dan handling yang terpisah dicatat di biaya jual."
+        },
+        {
+         "type": "warn",
+         "label": "REGULASI",
+         "text": "Desain packaging belum tentu memenuhi regulasi. Verifikasi aturan yang berlaku untuk kategori dan pasar lo sebelum rilis."
+        }
+       ]
+      },
+      {
+       "type": "photo",
+       "col": "7/13",
+       "asset": "PH06_packing",
+       "caption": "Foto ilustratif (CC0).",
+       "h": 58
+      }
+     ]
+    },
+    {
+     "mt": 6,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/13",
+       "title": "Packaging spec",
+       "rows": [
+        "Versi packaging · material",
+        "Dimensi · isi paket",
+        "Label · informasi wajib (sudah diverifikasi?)",
+        "Rencana uji · biaya",
+        "Foto approved"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "BUSINESS SIMULATION · CASE-B fiktif."
+  },
+  {
+   "page": 56,
+   "content_id": "CH04.06",
+   "layout": "T09H",
+   "layout_name": "Development handoff",
+   "cls": "paper",
+   "kicker": "04.06 — PRODUCT DEVELOPMENT HANDOFF",
+   "title": "Serahkan spesifikasi, bukan sekadar sample.",
+   "dek": "Output bab ini adalah brief, spesifikasi dan sample plan yang bisa diteruskan ke sourcing dan costing. Persetujuan sample berbeda dari persetujuan pilot dan produksi massal.",
+   "rows": [
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "worksheet",
+       "col": "1/8",
+       "title": "Development handoff · simpan di KIT-03",
+       "rows": [
+        "Project ID · SKU",
+        "Versi brief · status",
+        "BOM · measurement sheet",
+        "Material swatch · bukti",
+        "Sample ID · status",
+        "Scope quote · target cost",
+        "Test plan · packaging",
+        "Risiko utama",
+        "PIC · tanggal review",
+        "GO / REVISE / HOLD / STOP · alasan"
+       ]
+      },
+      {
+       "type": "cards",
+       "col": "8/13",
+       "cols": 1,
+       "title": "Keputusan",
+       "items": [
+        {
+         "tag": "GO",
+         "title": "Hanya untuk scope pengembangan / costing",
+         "body": "Bukti dan quote kredibel.",
+         "hi": true
+        },
+        {
+         "tag": "REVISE",
+         "title": "Spesifikasi atau biaya belum cocok"
+        },
+        {
+         "tag": "HOLD",
+         "title": "Bukti penting belum tersedia"
+        },
+        {
+         "tag": "STOP",
+         "title": "Tidak layak dalam batas risiko"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "warn",
+       "col": "1/13",
+       "label": "BELUM BAYAR BULK",
+       "text": "Jangan membayar komitmen bulk sebelum CF05. Hubungkan KIT-03 dan VCP bila tersedia; ekspor atau salin manual kalau akses tools berakhir."
+      }
+     ]
+    },
+    {
+     "mt": 5,
+     "blocks": [
+      {
+       "type": "pull",
+       "col": "1/13",
+       "text": "Produk yang bisa dibuat belum tentu produk yang layak diproduksi dalam jumlah besar."
+      }
+     ]
+    },
+    {
+     "mt": 4,
+     "blocks": [
+      {
+       "type": "next",
+       "col": "1/13",
+       "text": "Berikutnya: periksa vendor, quotation, MOQ, kapasitas dan jadwal kas sebelum ada komitmen."
+      }
+     ]
+    }
+   ],
+   "note": "Bukti kritis yang hilang memblokir GO. Persetujuan sample, pilot dan produksi massal adalah tiga keputusan berbeda."
+  }
+ ],
+ "sources": [
+  {
+   "id": "SRC-CH04-01",
+   "org": "AMANN",
+   "title": "Textile numbering systems",
+   "url": "https://www.amann.com/knowledgehub/learn/deep-dives/sewing-embroidery-thread-technology/sewing-thread-numbering/textile-numbering-systems/",
+   "use": "Definisi denier (linear density).",
+   "status": "NEEDS_RECHECK",
+   "accessed": "2026-12-17 (penulis naskah V01, cuplikan hasil pencarian)"
+  },
+  {
+   "id": "SRC-CH04-02",
+   "org": "YKK Thailand",
+   "title": "Proper of Use",
+   "url": "https://www.ykk.co.th/quality/proper-of-use/",
+   "use": "Pemilihan dan pemasangan komponen zipper.",
+   "status": "NEEDS_RECHECK",
+   "accessed": "2026-12-17 (penulis naskah V01, cuplikan hasil pencarian)"
+  },
+  {
+   "id": "SRC-CH04-03",
+   "org": "YKK",
+   "title": "Craftsmanship vol. 5",
+   "url": "https://www.ykk.com/english/ykk/tech/05.html",
+   "use": "Contoh uji fungsi zipper.",
+   "status": "NEEDS_RECHECK",
+   "accessed": "2026-12-17 (penulis naskah V01, cuplikan hasil pencarian)"
+  }
+ ],
+ "corrections": [
+  {
+   "id": "COR-CH04-01",
+   "page": "41–56",
+   "ref": "DL-001 / konvensi CH06",
+   "change": "Judul halaman berbahasa Indonesia; header tabel berbahasa Inggris diterjemahkan kecuali istilah teknis (Need, Requirement, BOM)."
+  },
+  {
+   "id": "COR-CH04-02",
+   "page": 41,
+   "ref": "XC-15",
+   "change": "Halaman 41 dijadikan opener; dua rute dan action dipindah ke hlm. 42."
+  },
+  {
+   "id": "COR-CH04-03",
+   "page": 42,
+   "ref": "DL-016",
+   "change": "SIM06 tetap di sini sebagai perbandingan modal; rincian batch CASE-A dirujuk ke CH07 hlm. 93. Rute private label dijadikan baris tabel (sebelumnya hanya kalimat)."
+  },
+  {
+   "id": "COR-CH04-04",
+   "page": 43,
+   "ref": "Brief §11 (unknown ≠ 0)",
+   "change": "Kolom status TARGET/ACTUAL/UNKNOWN ditambahkan pada contoh brief CASE-B, sesuai instruksi naskah untuk membedakan ketiganya."
+  },
+  {
+   "id": "COR-CH04-05",
+   "page": 46,
+   "ref": "XC-02b / pedoman merek",
+   "change": "“panduan produsen YKK” diubah jadi “panduan produsen zipper” di teks; nama merek tetap di register sumber."
+  },
+  {
+   "id": "COR-CH04-06",
+   "page": 47,
+   "ref": "Engine CALC-1.1.0",
+   "change": "Baris target unit (133 → 149) ditambahkan dari engine; angka manuskrip lain tidak berubah. Modul Income Planner dirujuk (P0, tanpa scope baru)."
+  },
+  {
+   "id": "COR-CH04-07",
+   "page": 50,
+   "ref": "XC-22 / XC-18",
+   "change": "Diagram ukur diberi label ilustrasi; contoh footwear dipertahankan di teks."
+  },
+  {
+   "id": "COR-CH04-08",
+   "page": 53,
+   "ref": "Audit V03 · rekonsiliasi CASE-B timeline",
+   "change": "Saldo terendah SIM08 dihitung ulang lewat cashLedger engine: −Rp186.000 cocok dengan naskah."
+  },
+  {
+   "id": "COR-CH04-09",
+   "page": "41–56",
+   "ref": "Editorial notes VIS-CH04",
+   "change": "VIS-CH04-06, -10, -13 dibuat sebagai diagram vektor original; visual lain memakai komponen layout. Semua diagram teknis menunggu review teknis (X16)."
+  }
+ ]
+}
