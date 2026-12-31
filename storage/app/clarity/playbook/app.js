@@ -385,41 +385,100 @@ const views = {
   penanda() {
     panel.innerHTML = `<div class="wrap"><div class="kicker">PENANDA</div><h2 class="title">Halaman yang lo tandai.</h2>${state.bm.length ? `<div class="bm-list blk">${state.bm.filter((n) => PG[n]).map((n) => `<a href="#/baca/${n}"><span>HLM. ${n}</span><span>${R(PG[n].title || PG[n].ch.chapter.title)}<small>${esc(secOf(n).content_id)} · ${esc(PG[n].ch.chapter.title)}</small></span></a>`).join('')}</div>` : '<p class="empty">Belum ada penanda. Ketuk ikon penanda di pojok halaman atau di bar atas.</p>'}</div>`;
   },
-  tools() {
+  async tools() {
+    const acc = await loadAccount();
     const ta = shared.tools_access;
-    panel.innerHTML = `<div class="wrap"><div class="kicker">TOOLS</div><h2 class="title">VCP · PCC · DE, satu akun.</h2>
-      <div class="blk navybox"><b>AKSES TOOLS</b>${esc(ta.note)}<p style="margin:12px 0 0"><a class="btn" href="${esc(ta.url)}" target="_blank" rel="noopener">${esc(ta.label)} ↗</a></p><p class="mono" style="margin:8px 0 0;font-size:13px;color:var(--n15)">${esc(ta.url.replace(/^https:\/\//, ''))}</p></div>
-      <h4 class="bh blk">Cara aktivasi</h4><ol class="numlist blk">${ta.steps.map((x) => `<li><span>${esc(x)}</span></li>`).join('')}</ol>${waBlock('tools')}
-      <div class="tile-grid">${TOOLS.map((t) => `<div class="tile"><span class="t">${t.stage} · ${t.ch}</span><h3>${t.id}</h3><p>${esc(t.role)}</p></div>`).join('')}</div>
-      <p class="cap blk">${esc(shared.labels.conceptual)} (AUD-13). Semua langkah di buku bisa dikerjakan tanpa tools: pakai worksheet, kalkulator di app ini, Income Planner dan lembar manual (cost sheet CH06 di <a href="#/baca/87">hlm. 87</a>).</p></div>`;
-    $$('[data-wa]', panel).forEach(waUpdate);
+    const isConnected = !!acc;
+    const toolCards = TOOLS.map((t) => {
+      const info = acc?.tools?.[t.id];
+      const active = info && ['lifetime', 'trial', 'admin'].includes(info.status);
+      const badge = info
+        ? `<span class="status ${active ? 'on' : info.status === 'expired' ? 'warn' : 'off'}" style="margin-bottom:8px;display:inline-block;">${esc(info.label)}${info.expires_at ? ' · s/d ' + esc(fmtShortDate(info.expires_at)) : ''}</span>`
+        : '';
+      const action = info
+        ? `<p style="margin:12px 0 0"><a class="btn ${active ? 'navy' : 'ghost'}" href="${esc(info.url)}">${active ? 'Buka ' + t.id + ' →' : 'Lihat Paket →'}</a></p>`
+        : '';
+      return `<div class="tile"><span class="t">${t.stage} · ${t.ch}</span><h3>${t.id}</h3>${badge}<p>${esc(t.role)}</p>${action}</div>`;
+    }).join('');
+    panel.innerHTML = `<div class="wrap"><div class="kicker">TOOLS · TERHUBUNG KE AKUN WEB</div><h2 class="title">VCP · PCC · DE, satu akun.</h2>
+      <div class="blk navybox"><b>${isConnected ? 'AKUN TERHUBUNG' : 'AKSES TOOLS'}</b>${isConnected ? `Login sebagai <strong>${esc(acc.user.name)}</strong> (${esc(acc.user.email)}). Status akses di bawah diambil langsung dari database claritylab.id.` : esc(ta.note)}
+        <p style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0"><a class="btn" href="${esc(acc?.urls?.dashboard || '/dashboard')}">Buka Dashboard →</a><a class="btn ghost" href="${esc(acc?.urls?.products || '/products')}">Lihat Katalog Produk</a></p>
+      </div>
+      <div class="tile-grid">${toolCards}</div>
+      <p class="cap blk">Semua langkah di buku juga tetap bisa dikerjakan manual lewat worksheet, kalkulator di app ini, Income Planner, dan lembar cost sheet CH06 (<a href="#/baca/87">hlm. 87</a>).</p></div>`;
   },
-  akses() {
-    const RV = globalThis.CL_REVIEW || null; // staging: synthetic review account (simulation)
-    const s = store.get('acc', RV ? { act: RV.activated || new Date().toISOString().slice(0, 10), bump1: !!RV.bump1, bump2: !!RV.bump2 } : { act: new Date().toISOString().slice(0, 10), bump1: false, bump2: true });
-    const draw = () => {
-      const days = s.bump1 ? 30 : 14, start = new Date(s.act + 'T00:00:00'), end = new Date(start.getTime() + days * 864e5), last = new Date(start.getTime() + (days - 1) * 864e5), left = Math.ceil((end - Date.now()) / 864e5);
-      const st = left > 3 ? ['on', `AKTIF · ${left} HARI LAGI`] : left > 0 ? ['warn', `${left} HARI LAGI`] : ['off', 'BERAKHIR'];
-      const fmtD = (d) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-      $('#acc-out').innerHTML = `<div class="tbl"><table class="cl-table acc-table"><thead><tr><th>Produk</th><th>Status (simulasi)</th><th>Keterangan</th></tr></thead><tbody>
-        <tr><td><b>Playbook PDF + 5 kit</b></td><td><span class="status on">PERMANEN</span></td><td>Bagian dari pembelian utama Rp149.000.</td></tr>
-        <tr><td><b>Playbook App (PWA)</b></td><td><span class="status ${s.bump2 ? 'on' : 'off'}">${s.bump2 ? 'AKTIF' : 'TIDAK DIBELI'}</span></td><td>Bump 02 Rp49.000 · permanen untuk edisi 2027 yang dibeli (DL-010).</td></tr>
-        ${['VCP', 'PCC', 'DE'].map((t) => `<tr><td><b>${t}</b></td><td><span class="status ${st[0]}">${st[1]}</span></td><td>${days} hari sejak aktivasi: hari ke-1 ${fmtD(start)}, berakhir ${fmtD(last)} pukul 23.59 WIB${s.bump1 ? ' · termasuk Bump 01' : ''}.</td></tr>`).join('')}</tbody></table></div>
-        <h4 class="bh blk">Perpanjang atau upgrade (harga yang disetujui)</h4>
-        <div class="tbl"><table class="cl-table"><thead><tr><th>Paket</th><th class="n">30 hari</th><th class="n">Lifetime</th></tr></thead><tbody>
-          <tr class="hi"><td>All Access (VCP + PCC + DE)</td><td class="n">Rp99.000</td><td class="n">Rp399.000</td></tr>
-          <tr><td>VCP</td><td class="n">Rp39.000</td><td class="n">Rp149.000</td></tr><tr><td>PCC</td><td class="n">Rp39.000</td><td class="n">Rp149.000</td></tr><tr><td>DE</td><td class="n">Rp59.000</td><td class="n">Rp249.000</td></tr></tbody></table></div>
-        <p class="blk"><span class="btn" aria-disabled="true">Checkout belum terhubung (Scalev · AUD-13)</span></p>
-        <p class="cap">Tidak ada perpanjangan otomatis tanpa persetujuan. Aturan akses (DL-010): masa tools dihitung sejak aktivasi, hari ke-1 = tanggal aktivasi, berakhir 23.59 WIB di hari terakhir. Daftar dan kirim konfirmasi WA paling lambat hari ke-30, dihitung dari tanggal pembayaran sebagai hari ke-1 (POL-21); aktivasi oleh tim boleh sesudahnya. Lewat batas itu tanpa pendaftaran, hak tools hangus, sedangkan PDF, kit dan app tetap bisa dipakai. Akses aktif yang sudah lo punya tidak ditumpuk dan tidak dipendekkan (tanggal berakhir paling lambat yang berlaku); lifetime tetap berlaku.</p>`;
-    };
-    panel.innerHTML = `<div class="wrap"><div class="kicker">STATUS AKSES</div><h2 class="title">Akses lo, dalam satu layar.</h2>
-      <div class="sim-banner blk">SIMULASI ANTARMUKA — ini bukan status akun lo. Login, entitlement dan checkout belum dihubungkan karena source code aplikasi belum tersedia (AUD-13).${RV ? ` Akun review: <b>${esc(RV.email)}</b> · <a href="akun/">buka portal akun review</a>.` : ''}</div>
-      <div class="blk mod-form"><div class="fld"><label for="acc-act">Tanggal aktivasi (simulasi)</label><div class="in"><input type="date" id="acc-act" value="${s.act}"></div></div>
-        <div class="fld"><label class="chk" style="margin-top:22px"><input type="checkbox" id="acc-b1" ${s.bump1 ? 'checked' : ''}> Bump 01 · tools 30 hari total (+Rp39.000)</label></div>
-        <div class="fld"><label class="chk" style="margin-top:22px"><input type="checkbox" id="acc-b2" ${s.bump2 ? 'checked' : ''}> Bump 02 · Playbook App (+Rp49.000)</label></div></div>
-      <div id="acc-out" class="blk"></div></div>`;
-    const upd = () => { s.act = $('#acc-act').value || s.act; s.bump1 = $('#acc-b1').checked; s.bump2 = $('#acc-b2').checked; store.set('acc', s); draw(); };
-    ['#acc-act', '#acc-b1', '#acc-b2'].forEach((q) => $(q).addEventListener('change', upd)); draw();
+  async akses() {
+    panel.innerHTML = `<div class="wrap"><div class="kicker">STATUS AKSES</div><h2 class="title">Akses &amp; pembelian lo.</h2><p class="dek">Mengambil status terbaru dari database claritylab.id…</p></div>`;
+    const acc = await loadAccount(true);
+    if (!acc) {
+      panel.innerHTML = `<div class="wrap"><div class="kicker">STATUS AKSES</div><h2 class="title">Akses &amp; pembelian lo.</h2>
+        <div class="blk warn"><b>MODE OFFLINE</b>Tidak bisa terhubung ke server claritylab.id saat ini. Pastikan koneksi internet aktif untuk melihat status pembelian terbaru.</div>
+        <p class="blk"><button type="button" class="btn navy" onclick="location.reload()">Muat Ulang</button></p></div>`;
+      return;
+    }
+    const pbActive = acc.playbook?.state === 'active';
+    const betaState = acc.beta?.state || 'none';
+    const toolRows = ['VCP', 'PCC', 'DE'].map((code) => {
+      const t = acc.tools?.[code];
+      if (!t) return '';
+      const cls = ['lifetime', 'admin'].includes(t.status) ? 'on' : t.status === 'trial' ? 'warn' : 'off';
+      const note = t.status === 'admin'
+        ? 'Akses penuh administrator.'
+        : t.status === 'lifetime'
+          ? 'Akses permanen terhubung dengan akun.'
+          : t.status === 'trial'
+            ? (t.expires_at ? `Aktif s/d ${fmtShortDate(t.expires_at)} (23.59 WIB).` : 'Masa trial aktif.')
+            : t.status === 'expired'
+              ? `Masa trial berakhir ${t.expires_at ? fmtShortDate(t.expires_at) : ''}.`
+              : 'Belum aktif di akun ini.';
+      const btn = ['lifetime', 'trial', 'admin'].includes(t.status)
+        ? `<a href="${esc(t.url)}">Buka →</a>`
+        : `<a href="${esc(acc.urls.products)}">Beli →</a>`;
+      return `<tr><td><b>${esc(t.name)} (${code})</b></td><td><span class="status ${cls}">${esc(t.label)}</span></td><td>${esc(note)} ${btn}</td></tr>`;
+    }).join('');
+
+    const orderRows = (acc.orders || []).length
+      ? acc.orders.map((o) => `<tr><td class="mono">${esc(o.id)}</td><td>${esc(fmtShortDate(o.date))}</td><td>${esc((o.items || []).join(', ') || 'Produk')}</td><td class="n">Rp${Number(o.amount || 0).toLocaleString('id-ID')}</td><td><span class="status ${['PAID', 'SUCCESS'].includes(o.status) ? 'on' : 'warn'}">${esc(o.status)}</span></td></tr>`).join('')
+      : `<tr><td colspan="5" style="text-align:center;color:var(--n50);">Belum ada riwayat transaksi tercatat di akun ini.</td></tr>`;
+
+    const betaLabel = betaState === 'active'
+      ? ['on', acc.beta?.source === 'admin' ? 'ADMIN PREVIEW' : 'AKTIF']
+      : betaState === 'scheduled'
+        ? ['warn', 'TERJADWAL']
+        : betaState === 'expired'
+          ? ['off', 'EXPIRED']
+          : ['off', 'NONAKTIF'];
+
+    const installSection = isStandaloneApp()
+      ? `<p class="cap blk" style="color:#16a34a;font-weight:700;">App ini sudah terpasang di perangkat lo sebagai aplikasi.</p>`
+      : `<div class="blk navybox"><b>PASANG SEBAGAI APLIKASI HP</b>Supaya bisa dibuka langsung dari layar utama HP (tanpa buka browser dulu):
+          <ul style="margin:8px 0 12px 18px;font-size:14px;line-height:1.5;">
+            <li><b>Android (Chrome):</b> tekan tombol <b>Pasang App</b> di bawah atau menu <b>⋮ → Install app / Add to Home Screen</b>.</li>
+            <li><b>iPhone (Safari):</b> tap ikon <b>Share (□↑)</b> → pilih <b>Add to Home Screen</b>.</li>
+          </ul>
+          ${deferred ? `<button type="button" class="btn" id="acc-install-btn">Pasang App Sekarang</button>` : ''}
+        </div>`;
+
+    panel.innerHTML = `<div class="wrap"><div class="kicker">STATUS AKSES · LIVE DATABASE</div><h2 class="title">${esc(acc.user.name)}</h2>
+      <p class="dek">${esc(acc.user.email)}${acc.user.is_admin ? ' · <b>Admin</b>' : ''} — data tersinkron langsung dari database claritylab.id.</p>
+      <div class="blk tbl"><table class="cl-table acc-table"><thead><tr><th>Produk</th><th>Status</th><th>Keterangan</th></tr></thead><tbody>
+        <tr><td><b>Playbook App (Full)</b></td><td><span class="status ${pbActive ? 'on' : 'off'}">${pbActive ? (acc.playbook?.source === 'admin' ? 'ADMIN AKTIF' : 'LIFETIME') : 'NONAKTIF'}</span></td><td>Edisi lengkap 13 bab (170 halaman) + PDF Audit 7 Hari.</td></tr>
+        <tr><td><b>Playbook 7-Day Beta</b></td><td><span class="status ${betaLabel[0]}">${betaLabel[1]}</span></td><td>${acc.beta?.last_day ? `Periode s/d ${esc(fmtShortDate(acc.beta.last_day))} (23.59 WIB).` : 'Edisi ringkas Founding Readers 7 hari.'}</td></tr>
+        ${toolRows}
+      </tbody></table></div>
+      <div class="blk" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn navy" href="${esc(acc.urls.dashboard)}">Buka Dashboard Web →</a>
+        <a class="btn ghost" href="${esc(acc.urls.products)}">Beli / Upgrade Produk</a>
+      </div>
+      ${installSection}
+      <h4 class="bh blk">Riwayat Pembelian Akun</h4>
+      <div class="blk tbl"><table class="cl-table"><thead><tr><th>Order</th><th>Tanggal</th><th>Produk</th><th class="n">Total</th><th>Status</th></tr></thead><tbody>${orderRows}</tbody></table></div>
+      <p class="cap">Catatan: progres baca &amp; catatan worksheet tersimpan di perangkat ini (localStorage) agar tetap bisa dibuka offline. Status pembelian &amp; akses selalu mengikuti akun claritylab.id saat online.</p></div>`;
+
+    const ib = $('#acc-install-btn');
+    if (ib && deferred) {
+      ib.onclick = async () => { deferred.prompt(); await deferred.userChoice; deferred = null; ib.remove(); $('#btn-install').hidden = true; };
+    }
   },
 };
 const VIEW_TITLES = { kit: 'Implementation Kits', modul: 'Modul interaktif', progres: 'Progres', penanda: 'Penanda', tools: 'Tools', akses: 'Status akses' };
@@ -471,11 +530,80 @@ sQ.addEventListener('input', () => {
   sRes.innerHTML = hits.slice(0, 15).map(({ d, pos }) => { const a = Math.max(0, pos - 60), snip = (a ? '…' : '') + d.text.slice(a, a + 170) + '…'; return `<li><a href="#/baca/${d.n}"><div class="t"><span>${d.ch} · HLM. ${d.n}</span>${esc(d.title)}</div><div class="s">${esc(snip).replace(re, '<mark>$1</mark>')}</div></a></li>`; }).join('');
 });
 
+/* ---------- account sync (live from web database) ---------- */
+let ACCOUNT_CACHE = null;
+const isStandaloneApp = () => window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
+const fmtShortDate = (ymd) => {
+  if (!ymd) return '';
+  try {
+    return new Date(ymd + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+  } catch { return ymd; }
+};
+async function loadAccount(force = false) {
+  if (!force && ACCOUNT_CACHE) return ACCOUNT_CACHE;
+  try {
+    const r = await fetch('account.json', { cache: 'no-store', credentials: 'same-origin' });
+    if (!r.ok) return null;
+    ACCOUNT_CACHE = await r.json();
+    return ACCOUNT_CACHE;
+  } catch {
+    return null;
+  }
+}
+
 /* ---------- PWA ---------- */
 let deferred = null;
-addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; $('#btn-install').hidden = false; });
-$('#btn-install').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('#btn-install').hidden = true; };
+addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferred = e;
+  const bi = $('#btn-install');
+  if (bi) bi.hidden = false;
+  showInstallBanner();
+});
+$('#btn-install').onclick = async () => {
+  if (!deferred) return;
+  deferred.prompt();
+  await deferred.userChoice;
+  deferred = null;
+  $('#btn-install').hidden = true;
+  document.getElementById('cl-install-banner')?.remove();
+};
+function showInstallBanner() {
+  if (isStandaloneApp()) return;
+  if (document.getElementById('cl-install-banner')) return;
+  try { if (sessionStorage.getItem('cl.install.dismissed') === '1') return; } catch {}
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (!deferred && !isIOS) return;
+
+  const bar = document.createElement('div');
+  bar.id = 'cl-install-banner';
+  bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:70px;z-index:60;background:#0B192C;color:#fff;border:1px solid #F05423;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 28px rgba(0,0,0,.35);font-family:var(--f-display,system-ui,sans-serif);';
+  bar.innerHTML = `<div style="flex:1;min-width:0;">
+      <div style="font-size:13px;font-weight:800;">Pasang Playbook di HP</div>
+      <div style="font-size:11.5px;color:#dfe3e8;line-height:1.35;">${isIOS ? 'Tap ikon <b>Share</b> di Safari → <b>Add to Home Screen</b>' : 'Buka seperti aplikasi native &amp; tetap lancar saat offline.'}</div>
+    </div>
+    ${!isIOS ? '<button type="button" data-cl-inst style="background:#F05423;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;">Pasang</button>' : ''}
+    <button type="button" data-cl-close aria-label="Tutup" style="background:transparent;color:#94a3b8;border:0;font-size:18px;line-height:1;padding:4px;cursor:pointer;">×</button>`;
+  document.body.appendChild(bar);
+  bar.querySelector('[data-cl-close]').onclick = () => {
+    try { sessionStorage.setItem('cl.install.dismissed', '1'); } catch {}
+    bar.remove();
+  };
+  const btn = bar.querySelector('[data-cl-inst]');
+  if (btn) {
+    btn.onclick = async () => {
+      if (!deferred) return;
+      deferred.prompt();
+      await deferred.userChoice;
+      deferred = null;
+      $('#btn-install').hidden = true;
+      bar.remove();
+    };
+  }
+}
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 route(); renderNav(); onScroll();
+// Show iOS install hint banner when opened in Safari browser (not standalone)
+setTimeout(showInstallBanner, 1200);
 window.__CL_READY = true; // used by the automated QA run

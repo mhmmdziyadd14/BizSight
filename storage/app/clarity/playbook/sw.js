@@ -21,7 +21,9 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.pathname.endsWith('/account.json')) return; // always live from database
   if (req.mode === 'navigate') {
     // only the app entry ("./") is refreshed from navigations; other pages in scope (e.g. a staging portal) are never stored under the app key
     const sp = new URL(self.registration.scope).pathname, pn = new URL(req.url).pathname; const isEntry = pn === sp || pn === sp + 'index.html'; // deploy: entry is index.html (Laravel turns "/playbook/" into "/playbook")

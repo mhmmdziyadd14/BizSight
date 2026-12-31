@@ -19,6 +19,7 @@ Route::middleware('web')->group(function () {
         }
         if ($key === 'playbook') {
             Route::get("/$p/bundle.json", [GateController::class, 'bundle'])->middleware('auth')->name("clarity.$key.bundle");
+            Route::get("/$p/account.json", [GateController::class, 'account'])->middleware('auth')->name("clarity.$key.account");
         }
         $mw = ['auth'];
         if ($t = config('clarity_playbook.throttle')) {

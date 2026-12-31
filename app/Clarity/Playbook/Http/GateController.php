@@ -139,6 +139,116 @@ class GateController extends Controller
         ], 200, $this->baseHeaders(false) + ['Cache-Control' => 'private, no-cache']);
     }
 
+    /**
+     * Return the logged-in user's REAL account status, tool entitlements, and order history
+     * from the web database so the Playbook PWA stays connected to claritylab.id.
+     */
+    public function account(Request $request)
+    {
+        $user = $request->user();
+        $isAdmin = method_exists($user, 'isAdmin') && $user->isAdmin();
+
+        $pbState = $this->access->state($user, 'playbook');
+        $betaState = $this->access->state($user, 'beta');
+
+        $toolDefs = [
+            'VCP' => ['name' => 'Visual Clarity Pack', 'url' => route('clarity.visual')],
+            'PCC' => ['name' => 'Profit Clarity Calculator', 'url' => route('hpp.index')],
+            'DE' => ['name' => 'Decision Engine', 'url' => route('business.index')],
+        ];
+
+        $accesses = \App\Models\UserAccess::where('user_id', $user->id)
+            ->get()
+            ->keyBy(fn ($a) => strtoupper($a->feature_code));
+
+        $tools = [];
+        foreach ($toolDefs as $code => $meta) {
+            if ($isAdmin) {
+                $tools[$code] = [
+                    'code' => $code,
+                    'name' => $meta['name'],
+                    'status' => 'admin',
+                    'label' => 'ADMIN AKTIF',
+                    'expires_at' => null,
+                    'url' => $meta['url'],
+                ];
+                continue;
+            }
+
+            $row = $accesses->get($code);
+            if (! $row) {
+                $tools[$code] = [
+                    'code' => $code,
+                    'name' => $meta['name'],
+                    'status' => 'none',
+                    'label' => 'BELUM AKTIF',
+                    'expires_at' => null,
+                    'url' => route('products.index'),
+                ];
+            } elseif (! $row->is_trial) {
+                $tools[$code] = [
+                    'code' => $code,
+                    'name' => $meta['name'],
+                    'status' => 'lifetime',
+                    'label' => 'LIFETIME',
+                    'expires_at' => null,
+                    'url' => $meta['url'],
+                ];
+            } elseif ($row->expires_at && now()->greaterThan($row->expires_at)) {
+                $tools[$code] = [
+                    'code' => $code,
+                    'name' => $meta['name'],
+                    'status' => 'expired',
+                    'label' => 'BERAKHIR',
+                    'expires_at' => $row->expires_at->setTimezone('Asia/Jakarta')->toDateString(),
+                    'url' => route('products.index'),
+                ];
+            } else {
+                $tools[$code] = [
+                    'code' => $code,
+                    'name' => $meta['name'],
+                    'status' => 'trial',
+                    'label' => 'TRIAL AKTIF',
+                    'expires_at' => $row->expires_at ? $row->expires_at->setTimezone('Asia/Jakarta')->toDateString() : null,
+                    'url' => $meta['url'],
+                ];
+            }
+        }
+
+        $orders = \App\Models\Order::where('user_id', $user->id)
+            ->with('items.product')
+            ->orderByDesc('created_at')
+            ->limit(20)
+            ->get()
+            ->map(function ($order) {
+                return [
+                    'id' => '#'.strtoupper(substr((string) $order->id, 0, 8)),
+                    'date' => $order->created_at ? $order->created_at->setTimezone('Asia/Jakarta')->toDateString() : '',
+                    'amount' => (int) $order->total_amount,
+                    'status' => strtoupper((string) $order->status),
+                    'items' => $order->items->map(fn ($it) => $it->product?->name ?? 'Produk')->values()->all(),
+                ];
+            })->values()->all();
+
+        return response()->json([
+            'server_time' => now()->utc()->toIso8601ZuluString(),
+            'user' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'is_admin' => $isAdmin,
+            ],
+            'playbook' => $pbState,
+            'beta' => $betaState,
+            'tools' => $tools,
+            'orders' => $orders,
+            'urls' => [
+                'dashboard' => route('dashboard'),
+                'products' => route('products.index'),
+            ],
+        ], 200, $this->baseHeaders(false) + ['Cache-Control' => 'private, no-store']);
+    }
+
     private function expiredPath(array $app, string $path): ?string
     {
         foreach ($app['expired_allow'] ?? [] as $pattern) {
