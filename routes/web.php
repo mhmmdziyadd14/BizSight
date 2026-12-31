@@ -113,4 +113,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/products', [\App\Http\Controllers\ProductController::class, 'index'])->name('products.index');
 });
 
+// Clarity Playbook PWA routes (/playbook & /playbook-beta)
+if (file_exists(app_path('Clarity/Playbook/routes.php'))) {
+    require app_path('Clarity/Playbook/routes.php');
+}
+
 require __DIR__ . '/auth.php';

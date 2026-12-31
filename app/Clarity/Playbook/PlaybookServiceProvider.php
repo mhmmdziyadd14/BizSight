@@ -28,8 +28,6 @@ class PlaybookServiceProvider extends ServiceProvider
         if ($this->app->runningInConsole()) {
             $this->commands([GrantCommand::class, BetaActivateCommand::class, RevokeCommand::class, StatusCommand::class]);
         }
-        if (is_array(config('clarity_playbook.apps')) && ! $this->app->routesAreCached()) {
-            require __DIR__.'/routes.php';
-        }
+        // Routes are registered in routes/web.php so they stay loaded even if bootstrap/cache/services.php is stale.
     }
 }
