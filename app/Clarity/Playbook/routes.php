@@ -17,6 +17,9 @@ Route::middleware('web')->group(function () {
         if ($key === 'beta') {
             Route::get("/$p/access.json", [GateController::class, 'access'])->middleware('auth')->name("clarity.$key.access");
         }
+        if ($key === 'playbook') {
+            Route::get("/$p/bundle.json", [GateController::class, 'bundle'])->middleware('auth')->name("clarity.$key.bundle");
+        }
         $mw = ['auth'];
         if ($t = config('clarity_playbook.throttle')) {
             $mw[] = 'throttle:'.$t;

@@ -100,6 +100,45 @@ class GateController extends Controller
         return response()->json($body, $code, $this->baseHeaders(false) + ['Cache-Control' => 'private, no-store']);
     }
 
+    /**
+     * Serve all Playbook JSON data in ONE authenticated response so shared hosting
+     * doesn't reject 18 simultaneous parallel PHP requests with 503/508.
+     */
+    public function bundle(Request $request)
+    {
+        $app = $this->app($request);
+        $st = $this->access->state($request->user(), $app['key']);
+        if ($st['state'] !== 'active') {
+            return $this->deny($request, $app, $st);
+        }
+
+        $root = realpath($app['root']);
+        abort_unless($root, 404);
+
+        $readJson = function (string $rel) use ($root) {
+            $full = realpath($root.DIRECTORY_SEPARATOR.str_replace('/', DIRECTORY_SEPARATOR, $rel));
+            abort_unless($full && str_starts_with($full, $root.DIRECTORY_SEPARATOR) && is_file($full), 404);
+            return json_decode(file_get_contents($full), true);
+        };
+
+        $list = $readJson('shared/data/chapters.json') ?: [];
+        $chapters = [];
+        foreach ($list as $file) {
+            if (is_string($file) && preg_match('/^[A-Za-z0-9._-]+\.json$/', $file)) {
+                $chapters[] = $readJson('shared/data/'.$file);
+            }
+        }
+
+        return response()->json([
+            'sim' => $readJson('shared/data/sim.json'),
+            'shared' => $readJson('shared/data/shared.json'),
+            'list' => $list,
+            'photos' => $readJson('shared/photos/meta.json'),
+            'kits' => $readJson('shared/data/kits.json'),
+            'chapters' => $chapters,
+        ], 200, $this->baseHeaders(false) + ['Cache-Control' => 'private, no-cache']);
+    }
+
     private function expiredPath(array $app, string $path): ?string
     {
         foreach ($app['expired_allow'] ?? [] as $pattern) {

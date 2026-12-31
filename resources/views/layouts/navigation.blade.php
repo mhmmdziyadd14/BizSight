@@ -67,15 +67,15 @@
     
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-20">
+        <div class="flex items-center justify-between gap-4 h-20">
             <!-- Logo -->
-            <div class="flex items-center gap-4">
-                <a href="{{ route('welcome') }}" class="flex items-center gap-2 group">
+            <div class="flex items-center shrink-0">
+                <a href="{{ route('welcome') }}" class="flex items-center gap-2 group whitespace-nowrap shrink-0">
                     <!-- Tampil di Light Mode (Logo Dark) -->
-                    <img src="{{ asset('images/ClarityLabs_Light.svg') }}" alt="ClarityLabs" class="h-10 w-auto block dark:hidden group-hover:scale-105 transition-transform duration-300">
+                    <img src="{{ asset('images/ClarityLabs_Light.svg') }}" alt="ClarityLabs" class="h-9 w-auto shrink-0 block dark:hidden group-hover:scale-105 transition-transform duration-300">
                     <!-- Tampil di Dark Mode (Logo Light) -->
-                    <img src="{{ asset('images/ClarityLabs_Dark.svg') }}" alt="ClarityLabs" class="h-10 w-auto hidden dark:block group-hover:scale-105 transition-transform duration-300">
-                    <span class="text-xl font-extrabold tracking-tight text-navy-900 dark:text-white transition-colors duration-300 clarity-labs-brand">
+                    <img src="{{ asset('images/ClarityLabs_Dark.svg') }}" alt="ClarityLabs" class="h-9 w-auto shrink-0 hidden dark:block group-hover:scale-105 transition-transform duration-300">
+                    <span class="text-lg font-extrabold tracking-tight text-navy-900 dark:text-white transition-colors duration-300 whitespace-nowrap clarity-labs-brand">
                         <span class="text-gradient-orange">Clarity</span> Labs
                     </span>
                 </a>
@@ -102,61 +102,61 @@
             @endphp
 
             <!-- Desktop Navigation Links -->
-            <div class="hidden lg:flex items-center gap-6">
-                <a href="{{ route('dashboard') }}" class="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 transition-colors nav-link">
+            <div class="hidden lg:flex items-center justify-center flex-1 min-w-0" style="gap: 1.15rem;">
+                <a href="{{ route('dashboard') }}" class="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 transition-colors nav-link whitespace-nowrap shrink-0">
                     Dashboard
                 </a>
-                <a href="{{ route('products.index') }}" class="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 transition-colors nav-link">
-                    Our Products
+                <a href="{{ route('products.index') }}" class="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 transition-colors nav-link whitespace-nowrap shrink-0" title="Our Products">
+                    Products
                 </a>
                 @if($hasPCC)
-                <a href="{{ route('hpp.index') }}" class="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 transition-colors nav-link">
-                    Clarity Profit
+                <a href="{{ route('hpp.index') }}" class="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 transition-colors nav-link whitespace-nowrap shrink-0" title="Clarity Profit">
+                    Profit
                 </a>
                 @endif
                 @if($hasDE)
-                <a href="{{ route('business.index') }}" class="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 transition-colors nav-link">
-                    Clarity Decision
+                <a href="{{ route('business.index') }}" class="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 transition-colors nav-link whitespace-nowrap shrink-0" title="Clarity Decision">
+                    Decision
                 </a>
                 @endif
                 @if($hasVCP)
-                <a href="{{ route('clarity.visual') }}" class="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 transition-colors nav-link">
-                    Clarity Visual
+                <a href="{{ route('clarity.visual') }}" class="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 transition-colors nav-link whitespace-nowrap shrink-0" title="Clarity Visual">
+                    Visual
                 </a>
                 @endif
                 @if($hasPlaybookNav)
-                <a href="{{ url('/playbook') }}" class="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 transition-colors nav-link">
-                    Playbook App
+                <a href="{{ url('/playbook') }}" class="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 transition-colors nav-link whitespace-nowrap shrink-0" title="Playbook App">
+                    Playbook
                 </a>
                 @endif
                 @if($hasBetaNav && !$hasPlaybookNav)
-                <a href="{{ url('/playbook-beta') }}" class="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 transition-colors nav-link">
-                    Beta 7 Hari
+                <a href="{{ url('/playbook-beta') }}" class="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 transition-colors nav-link whitespace-nowrap shrink-0" title="Playbook 7-Day Beta">
+                    Beta 7D
                 </a>
                 @endif
                 @if($isAdmin)
-                <a href="{{ route('admin.dashboard') }}" class="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 transition-colors nav-link">
-                    Admin Panel
+                <a href="{{ route('admin.dashboard') }}" class="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 transition-colors nav-link whitespace-nowrap shrink-0" title="Admin Panel">
+                    Admin
                 </a>
-                <a href="{{ route('admin.notifications') }}" class="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 transition-colors nav-link">
+                <a href="{{ route('admin.notifications') }}" class="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 transition-colors nav-link whitespace-nowrap shrink-0" title="Waitlist Database">
                     Waitlist
                 </a>
                 @endif
             </div>
 
             <!-- User Menu -->
-            <div class="flex items-center gap-3">
-                <div class="hidden sm:flex items-center gap-2">
+            <div class="flex items-center gap-3 shrink-0">
+                <div class="hidden sm:flex items-center gap-2 shrink-0">
                     <x-dropdown align="right" width="48">
                         <x-slot name="trigger">
-                            <button class="dropdown-trigger inline-flex items-center gap-2 px-4 py-2 text-sm leading-4 font-medium rounded-xl text-white focus:outline-none transition-all group">
-                                <div class="user-avatar w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold shadow-md">
+                            <button class="dropdown-trigger inline-flex items-center gap-2 px-3 py-2 text-sm leading-4 font-medium rounded-xl focus:outline-none transition-all group whitespace-nowrap shrink-0">
+                                <div class="user-avatar w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold shadow-md shrink-0">
                                     {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
                                 </div>
-                                <div class="hidden md:block text-gray-800 dark:text-white">
+                                <div class="hidden md:block text-gray-800 dark:text-white truncate" style="max-width: 140px;">
                                     <span class="font-semibold">{{ Auth::user()->name }}</span>
                                 </div>
-                                <svg class="fill-current h-4 w-4 transition-transform group-hover:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                <svg class="fill-current h-4 w-4 text-gray-600 dark:text-gray-300 shrink-0 transition-transform group-hover:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
                                 </svg>
                             </button>

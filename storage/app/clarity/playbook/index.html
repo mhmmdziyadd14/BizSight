@@ -80,7 +80,12 @@
 
 
 <main id="main" tabindex="-1">
-  <div id="view-read" class="view" aria-live="off"></div>
+  <div id="view-read" class="view" aria-live="off">
+    <div style="padding:48px 20px;text-align:center;font-family:var(--f-display,system-ui,sans-serif);color:#3C4756;">
+      <div style="font-weight:800;font-size:18px;color:#0B192C;margin-bottom:6px;">Memuat Playbook…</div>
+      <div style="font-size:13px;">Mohon tunggu sebentar.</div>
+    </div>
+  </div>
   <div id="view-panel" class="view panel" hidden></div>
 </main>
 
@@ -95,6 +100,24 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:24px">Playbook App butuh JavaScript. Versi PDF tetap bisa dibaca penuh tanpa aplikasi.</p></noscript>
+<script>
+window.__clShowErr = function(msg){
+  var el = document.getElementById('view-read');
+  if (el && !window.__CL_READY) {
+    el.innerHTML = '<div style="max-width:460px;margin:48px auto;padding:24px;border:2px solid #0B192C;border-radius:12px;font-family:system-ui,sans-serif;background:#F3F0E9;">' +
+      '<div style="font-size:11px;font-weight:800;letter-spacing:.12em;color:#F05423;text-transform:uppercase;margin-bottom:6px;">Playbook Error</div>' +
+      '<h2 style="margin:0 0 8px;font-size:18px;color:#0B192C;">Gagal memuat aplikasi</h2>' +
+      '<p style="margin:0 0 14px;font-size:13px;color:#3C4756;word-break:break-word;">' + String(msg || 'Unknown error').replace(/[<>]/g,'') + '</p>' +
+      '<button type="button" onclick="location.reload(true)" style="background:#F05423;color:#fff;border:0;padding:10px 18px;border-radius:8px;font-weight:800;cursor:pointer;">Muat Ulang</button></div>';
+  }
+};
+window.addEventListener('error', function(e){
+  if (window.__CL_READY) return;
+  if (e.target && e.target.tagName === 'IMG') return;
+  window.__clShowErr(e.message || (e.target && e.target.src ? 'Gagal memuat: ' + e.target.src : 'Error tidak diketahui'));
+}, true);
+window.addEventListener('unhandledrejection', function(e){ if (!window.__CL_READY) window.__clShowErr(e.reason && (e.reason.message || e.reason)); });
+</script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

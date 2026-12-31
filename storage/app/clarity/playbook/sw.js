@@ -1,7 +1,20 @@
-// Offline-first service worker for the Playbook App. Cache name changes whenever any file changes (tools/sync-app.mjs).
+// Offline-first service worker for the Playbook App. Cache name changes whenever any file changes.
 importScripts('precache.js');
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(self.CL_CACHE).then((c) => c.addAll(self.CL_PRECACHE)).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    const c = await caches.open(self.CL_CACHE);
+    // Precache in small batches so shared hosting PHP workers are not flooded
+    const urls = [...self.CL_PRECACHE];
+    for (let i = 0; i < urls.length; i += 3) {
+      await Promise.allSettled(urls.slice(i, i + 3).map(async (u) => {
+        try {
+          const r = await fetch(u, { credentials: 'same-origin' });
+          if (r.ok && !r.redirected) await c.put(u, r);
+        } catch {}
+      }));
+    }
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => (k.startsWith('cl-app-') || k.startsWith('cl-part1-')) && k !== self.CL_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));

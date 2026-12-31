@@ -26,9 +26,56 @@ const toastEl = $('#toast'); let toastT;
 const toast = (m) => { toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2600); };
 
 /* ---------- data ---------- */
-const getJ = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
-const [sim, shared, list, photos, KITS] = await Promise.all(['shared/data/sim.json', 'shared/data/shared.json', 'shared/data/chapters.json', 'shared/photos/meta.json', 'shared/data/kits.json'].map(getJ));
-const CHS = await Promise.all(list.map((f) => getJ('shared/data/' + f)));
+const bootEl = $('#view-read');
+if (bootEl) bootEl.innerHTML = '<div style="padding:48px 20px;text-align:center;font-family:var(--f-display,system-ui,sans-serif);color:#3C4756;"><div style="font-weight:800;font-size:18px;color:#0B192C;margin-bottom:6px;">Memuat Playbook…</div><div style="font-size:13px;">Menyiapkan 13 bab &amp; 170 halaman interaktif.</div></div>';
+
+const getJ = async (u, tries = 3) => {
+  let lastErr;
+  for (let i = 0; i < tries; i++) {
+    try {
+      const r = await fetch(u, { credentials: 'same-origin' });
+      if (!r.ok) throw new Error(`${u} (HTTP ${r.status})`);
+      return await r.json();
+    } catch (err) {
+      lastErr = err;
+      if (i < tries - 1) await new Promise((res) => setTimeout(res, 250 * (i + 1)));
+    }
+  }
+  throw lastErr;
+};
+
+let sim, shared, list, photos, KITS, CHS;
+try {
+  // Single bundled request first (prevents shared hosting 503/508 from 18 parallel PHP requests)
+  try {
+    const bundle = await getJ('bundle.json', 2);
+    ({ sim, shared, list, photos, kits: KITS, chapters: CHS } = bundle);
+  } catch {
+    [sim, shared, list, photos, KITS] = await Promise.all([
+      'shared/data/sim.json',
+      'shared/data/shared.json',
+      'shared/data/chapters.json',
+      'shared/photos/meta.json',
+      'shared/data/kits.json',
+    ].map((u) => getJ(u)));
+    CHS = [];
+    for (let i = 0; i < list.length; i += 3) {
+      const chunk = await Promise.all(list.slice(i, i + 3).map((f) => getJ('shared/data/' + f)));
+      CHS.push(...chunk);
+    }
+  }
+} catch (err) {
+  console.error('Playbook load error:', err);
+  if (bootEl) {
+    bootEl.innerHTML = `<div style="max-width:460px;margin:48px auto;padding:24px;border:2px solid #0B192C;border-radius:12px;font-family:var(--f-display,system-ui,sans-serif);background:#F3F0E9;">
+      <div style="font-size:11px;font-weight:800;letter-spacing:.12em;color:#F05423;text-transform:uppercase;margin-bottom:6px;">Gagal Memuat</div>
+      <h2 style="margin:0 0 8px;font-size:20px;color:#0B192C;">Isi Playbook belum berhasil dimuat</h2>
+      <p style="margin:0 0 14px;font-size:14px;color:#3C4756;line-height:1.5;">${esc(err?.message || 'Koneksi terputus atau sesi habis.')}</p>
+      <button type="button" onclick="location.reload()" style="background:#F05423;color:#fff;border:0;padding:10px 18px;border-radius:8px;font-weight:800;cursor:pointer;">Coba Lagi</button>
+    </div>`;
+  }
+  throw err;
+}
 const C06 = CHS.find((c) => c.chapter.id === 'CH06');
 if (C06) C06.chapter = { ...C06.chapter, part: (/PART (\w+)/.exec(C06.chapter.part) || [])[1] || C06.chapter.part };
 const X = createRenderer(sim);
